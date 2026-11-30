@@ -1,0 +1,1301 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>기업 승계 사례</title>
+<meta name="description" content="삼성·SK·현대차·LG 등 국내 대기업과 미국·일본·유럽 기업의 승계·지배구조 변동 사례 조회, 연도별 이벤트 타임라인">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<style>
+:root{
+  --bg:#f4f5f7; --panel:#ffffff; --panel2:#fafbfc; --soft:#eef2f8; --hover:#f3f6fb;
+  --ink:#18202b; --ink2:#4a5566; --ink3:#8792a2; --line:#e3e6eb; --line2:#cfd5dd;
+  --navy:#16325c; --navyink:#16325c; --accent:#c8102e; --link:#1f6feb;
+  --top:#16325c; --chipbg:#eef2f8; --chipink:#16325c; --gold:#f3efe6; --goldink:#7a5a20; --shadow:rgba(16,24,40,.08);
+  --s1:#16325c; --s2:#e08a00; --grid:#eef0f3; --rowalt:#fafbfd;
+}
+html.dark{
+  --bg:#0e131a; --panel:#151c26; --panel2:#121821; --soft:#1d2733; --hover:#1c2532;
+  --ink:#e6ebf2; --ink2:#b3bdcb; --ink3:#7d8898; --line:#263142; --line2:#33404f;
+  --navy:#3f6fb8; --navyink:#9fc0f0; --accent:#ff5a6e; --link:#6ea8ff;
+  --top:#0b1017; --chipbg:#1f2a3a; --chipink:#9fc0f0; --gold:#2c2619; --goldink:#d9b878; --shadow:rgba(0,0,0,.4);
+  --s1:#6ea8ff; --s2:#f0a83a; --grid:#1c2431; --rowalt:#17202b;
+}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:var(--bg);color:var(--ink);font-family:Pretendard,"Apple SD Gothic Neo","Malgun Gothic","맑은 고딕",sans-serif;font-size:14px;-webkit-font-smoothing:antialiased}
+button{font:inherit;cursor:pointer;color:inherit}
+input,select,textarea{font:inherit;color:var(--ink)}
+a{color:var(--link);text-decoration:none} a:hover{text-decoration:underline}
+#app{display:flex;flex-direction:column;height:100vh}
+.top{display:flex;align-items:center;gap:12px;padding:0 20px;height:58px;background:var(--top);color:#fff;flex:none;position:relative;z-index:30}
+.brand{display:flex;align-items:center;gap:10px;font-weight:700;font-size:16px;cursor:pointer;white-space:nowrap}
+.brand .mk{width:32px;height:32px;border-radius:8px;background:linear-gradient(135deg,#c8102e,#e08a00);display:grid;place-items:center;box-shadow:0 0 0 1px rgba(255,255,255,.25)}
+.brand .mk svg{width:20px;height:20px}
+.brand small{font-weight:400;opacity:.65;font-size:12px}
+.sbox{position:relative;flex:1;max-width:520px;margin-left:auto}
+.sbox input{width:100%;height:38px;border-radius:9px;border:0;padding:0 14px 0 38px;background:rgba(255,255,255,.12);color:#fff;outline:none}
+.sbox input::placeholder{color:rgba(255,255,255,.6)}
+.sbox input:focus{background:var(--panel);color:var(--ink)}
+.sbox .ico{position:absolute;left:12px;top:10px;width:18px;height:18px;opacity:.7;pointer-events:none}
+.results{position:absolute;top:44px;left:0;right:0;background:var(--panel);color:var(--ink);border-radius:10px;box-shadow:0 12px 40px rgba(0,0,0,.25);max-height:70vh;overflow:auto;display:none;border:1px solid var(--line)}
+.results.on{display:block}
+.results .hd{padding:10px 14px;font-size:12px;color:var(--ink3);border-bottom:1px solid var(--line)}
+.res{display:flex;gap:10px;padding:9px 14px;border-bottom:1px solid var(--line);cursor:pointer;align-items:flex-start}
+.res:hover,.res.sel{background:var(--hover)}
+.res .nm{font-weight:700} .res em{font-style:normal;background:#ffe9a8;color:#18202b}
+.res .sub{font-size:12px;color:var(--ink2);margin-top:2px;line-height:1.45}
+.res .fam{margin-left:auto;font-size:11px;color:var(--ink3);white-space:nowrap}
+.navbtn{background:transparent;border:1px solid rgba(255,255,255,.3);color:#fff;border-radius:8px;height:34px;padding:0 12px;white-space:nowrap}
+.navbtn:hover{background:rgba(255,255,255,.1)} .navbtn.on{background:rgba(255,255,255,.18)}
+.mode{display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;border-radius:8px;border:1px solid rgba(255,255,255,.3);background:transparent;color:#fff;font-size:16px}
+.main{flex:1;min-height:0;display:flex;position:relative}
+.view{flex:1;min-width:0;display:flex;flex-direction:column;overflow:hidden}
+.home{overflow:auto;padding:26px 32px 48px}
+.home h1{font-size:24px;margin:0;letter-spacing:-.4px}
+.hrow{display:flex;align-items:center;gap:12px;margin-bottom:8px;flex-wrap:wrap}
+.lead{color:var(--ink2);font-size:13px;line-height:1.6;margin:4px 0 16px}
+.tlbtn{height:36px;border-radius:9px;border:1px solid var(--navy);background:var(--navy);color:#fff;padding:0 16px;font-weight:700}
+.tlbtn.o{background:transparent;color:var(--navyink);border-color:var(--line2)}
+.tlbtn:hover{filter:brightness(1.1)}
+.frow{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin:8px 0}
+.frow .lbl{font-size:12px;color:var(--ink3);font-weight:700;min-width:44px}
+.fchip{border:1px solid var(--line2);background:var(--panel);border-radius:999px;padding:4px 11px;font-size:12px;color:var(--ink2)}
+.fchip.on{background:var(--navy);border-color:var(--navy);color:#fff}
+.fchip .n{opacity:.7;margin-left:3px;font-size:11px}
+.stats{display:flex;gap:10px;flex-wrap:wrap;margin:16px 0 18px}
+.stat{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:10px 16px;min-width:110px}
+.stat b{display:block;font-size:20px} .stat span{font-size:12px;color:var(--ink3)}
+.sect{font-size:15px;font-weight:800;margin:22px 0 10px;display:flex;align-items:center;gap:8px;color:var(--navyink)}
+.sect small{font-weight:500;color:var(--ink3);font-size:12px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:14px}
+.gcard{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px 16px;cursor:pointer;transition:.15s;display:flex;flex-direction:column;gap:9px;position:relative;border-top:3px solid var(--cc,#16325c)}
+.gcard:hover{border-color:var(--navy);box-shadow:0 6px 20px var(--shadow);transform:translateY(-1px)}
+.gcard h3{margin:0;font-size:16px;display:flex;align-items:center;gap:6px}
+.gcard h3 .no{font-size:11px;color:var(--ink3);font-weight:600;border:1px solid var(--line);border-radius:5px;padding:0 5px}
+.gcard .hl{font-size:13px;color:var(--ink);font-weight:600;line-height:1.45}
+.gcard .ps{font-size:12px;color:var(--ink2);line-height:1.5}
+.gcard .cnt{display:flex;gap:10px;font-size:11.5px;color:var(--ink3);margin-top:auto;border-top:1px solid var(--line);padding-top:8px;flex-wrap:wrap}
+.gcard .cnt b{color:var(--ink2)}
+.star{position:absolute;right:12px;top:10px;font-size:11px;font-weight:800;color:#b45309;background:#fff4e0;border-radius:999px;padding:2px 8px}
+html.dark .star{background:#3a2a10;color:#f0b35a}
+.cis{display:flex;flex-wrap:wrap;gap:6px}
+.ci{display:inline-flex;align-items:center;gap:6px;height:28px;padding:0 9px 0 5px;border:1px solid var(--line);border-radius:7px;background:#fff;font-size:12px;font-weight:600;color:#18202b;white-space:nowrap}
+a.ci.cil{text-decoration:none;cursor:pointer} a.ci.cil:hover{border-color:var(--link);box-shadow:0 0 0 2px rgba(31,111,235,.15)}
+.ci img{width:18px;height:18px;object-fit:contain;border-radius:3px}
+.lt{width:18px;height:18px;border-radius:4px;color:#fff;font-size:9px;font-weight:800;display:grid;place-items:center;letter-spacing:-.5px;flex:none}
+.ci.sm{height:22px;font-size:11px;padding:0 7px 0 4px} .ci.sm img,.ci.sm .lt{width:14px;height:14px;font-size:7.5px}
+.ci.lg{height:36px;font-size:14px;padding:0 12px 0 7px} .ci.lg img,.ci.lg .lt{width:24px;height:24px;font-size:10px}
+.tags{display:flex;flex-wrap:wrap;gap:5px}
+.tag{font-size:11px;background:var(--chipbg);color:var(--chipink);border-radius:999px;padding:2px 9px;font-weight:600}
+.tag.g{background:var(--gold);color:var(--goldink)} .tag.r{background:rgba(200,16,46,.12);color:var(--accent)}
+.fhead{background:var(--panel);border-bottom:1px solid var(--line);padding:14px 22px 0;flex:none}
+.fhead .row1{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.fhead h2{margin:0;font-size:21px;display:flex;align-items:center;gap:8px}
+.fhead .subt{color:var(--ink2);font-size:13px;margin-top:6px;font-weight:600}
+.fhead .ps{color:var(--ink3);font-size:12.5px;margin-top:4px}
+.famsel{margin-left:auto;height:34px;border:1px solid var(--line2);border-radius:8px;padding:0 10px;background:var(--panel);color:var(--ink);max-width:280px}
+.tabs{display:flex;gap:2px;margin-top:12px;overflow-x:auto;white-space:nowrap}
+.tab{flex:none;border:0;background:transparent;padding:9px 14px;font-weight:600;color:var(--ink3);border-bottom:2px solid transparent}
+.tab.on{color:var(--navyink);border-bottom-color:var(--navyink)}
+.tab .n{font-weight:500;font-size:11px;margin-left:4px;color:var(--ink3)}
+.pane{flex:1;min-height:0;overflow:auto;padding:18px 22px 40px;background:var(--bg)}
+.wrap{max-width:1100px}
+.box{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px 18px;margin-bottom:14px}
+.box h4{margin:0 0 10px;font-size:13px;color:var(--ink3);font-weight:800;display:flex;align-items:center;gap:8px}
+.box ul{margin:0;padding-left:18px;line-height:1.75}
+.box li{margin-bottom:3px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.kv{display:grid;grid-template-columns:72px 1fr;gap:6px 10px;font-size:13px;line-height:1.5}
+.kv dt{color:var(--ink3)} .kv dd{margin:0;font-weight:600}
+.bo{border-left:3px solid var(--cc,#16325c);background:var(--panel2);border-radius:0 9px 9px 0;padding:10px 14px;margin-bottom:10px}
+.bo b{display:block;font-size:13px;margin-bottom:4px;color:var(--navyink)}
+.bo p{margin:0;line-height:1.7;font-size:13.5px;color:var(--ink2)}
+.imp{background:linear-gradient(135deg,rgba(200,16,46,.07),rgba(224,138,0,.07));border:1px solid rgba(200,16,46,.25);border-radius:12px;padding:14px 18px;margin-bottom:14px}
+.imp b{color:var(--accent);font-size:13px;display:block;margin-bottom:5px}
+.imp p{margin:0;line-height:1.7;font-size:14px}
+.charts{display:grid;grid-template-columns:repeat(auto-fill,minmax(440px,1fr));gap:14px}
+.chart{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+.chart h5{margin:0 0 4px;font-size:14px}
+.chart .cn{font-size:11.5px;color:var(--ink3);margin-top:6px}
+.chart svg{display:block;width:100%;height:auto;overflow:visible}
+.chart svg text{font-family:inherit}
+.legend{display:flex;gap:12px;flex-wrap:wrap;font-size:12px;color:var(--ink2);margin:6px 0 4px}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:5px;vertical-align:-1px}
+.steps{display:flex;flex-wrap:wrap;align-items:stretch;gap:6px;margin-top:8px}
+.steps .st{flex:1 1 140px;background:var(--panel2);border:1px solid var(--line2);border-radius:9px;padding:10px;font-size:12.5px;line-height:1.5;position:relative;border-top:3px solid var(--cc,#16325c)}
+.steps .st small{display:block;color:var(--ink3);font-weight:700;font-size:10.5px;margin-bottom:3px}
+.steps .ar{align-self:center;color:var(--ink3);font-weight:800}
+.vtl{position:relative;margin-left:8px;padding-left:22px;border-left:2px solid var(--line2)}
+.vtl .ev{position:relative;margin-bottom:12px;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:9px 12px}
+.vtl .ev:before{content:"";position:absolute;left:-29px;top:13px;width:12px;height:12px;border-radius:3px;transform:rotate(45deg);background:var(--kc,#16325c);box-shadow:0 0 0 3px var(--bg)}
+.vtl .ev .w{font-weight:800;color:var(--navyink);font-size:13px;margin-right:8px}
+.kind{display:inline-block;font-size:11px;padding:1px 8px;border-radius:999px;color:#fff;font-weight:700;background:var(--kc,#16325c);white-space:nowrap}
+.srch{display:inline-block;margin-left:8px;font-size:11.5px;border:1px solid var(--line2);border-radius:999px;padding:0 8px;color:var(--link);text-decoration:none;vertical-align:1px}.srch:hover{border-color:var(--link);text-decoration:none}
+.vtl .ev p{margin:4px 0 0;font-size:13.5px;line-height:1.55}
+.lk{display:flex;align-items:center;gap:10px;padding:9px 12px;border:1px solid var(--line);border-radius:9px;background:var(--panel);margin-bottom:7px}
+.lk:hover{border-color:var(--navyink);background:var(--hover)}
+.lk .u{font-size:11.5px;color:var(--ink3);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:420px}
+.lk .ttl{font-weight:700;font-size:13.5px}
+.lk .m{font-size:12px;color:var(--ink2);margin-top:2px;white-space:pre-line}
+.lk .ex{margin-left:auto;font-size:12px;color:var(--ink3)}
+.lk .del{margin-left:auto;border:1px solid var(--line2);background:var(--panel);border-radius:7px;height:28px;padding:0 9px;color:var(--ink3);font-size:12px}
+.lk .del:hover{color:var(--accent);border-color:var(--accent)}
+.lk .fav{width:18px;height:18px;flex:none;border-radius:3px}
+.form{display:grid;grid-template-columns:1fr 1.4fr;gap:8px}
+.form input,.form textarea,.form select{border:1px solid var(--line2);border-radius:8px;padding:8px 10px;background:var(--panel);width:100%}
+.form textarea{grid-column:1/-1;min-height:56px;resize:vertical}
+.form .act{grid-column:1/-1;display:flex;gap:8px;align-items:center}
+.btn{height:34px;border-radius:8px;border:1px solid var(--navy);background:var(--navy);color:#fff;padding:0 14px;font-weight:700}
+.btn.o{background:transparent;color:var(--navyink);border-color:var(--line2)}
+.note{font-size:12px;color:var(--ink3);line-height:1.6}
+.warn{background:#fff4e0;color:#8a4b00;border:1px solid #f3d19c;border-radius:9px;padding:8px 12px;font-size:12.5px;margin-bottom:10px}
+html.dark .warn{background:#3a2a10;color:#f0c27a;border-color:#5a4520}
+.empty{padding:30px;text-align:center;color:var(--ink3)}
+.toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%);background:#18202b;color:#fff;padding:10px 18px;border-radius:9px;font-size:13px;z-index:90;opacity:0;transition:.25s;pointer-events:none}
+.toast.on{opacity:1}
+/* timeline */
+#tlv{flex:1;min-height:0;display:flex;flex-direction:column}
+#tlv .tlhead{display:flex;align-items:center;gap:12px;padding:12px 20px 0;background:var(--panel);flex-wrap:wrap}
+#tlv .tlhead h2{margin:0;font-size:19px} #tlv .tlhead small{color:var(--ink3);font-size:12px}
+#tlv .ctrl{background:var(--panel);border-bottom:1px solid var(--line);padding:8px 20px 10px;display:flex;flex-direction:column;gap:6px;flex:none}
+#tlv .row{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+#tlv .lbl{font-size:12px;color:var(--ink3);font-weight:700;min-width:56px}
+#tlv .kc{display:inline-flex;align-items:center;gap:5px;border:1px solid var(--line2);background:var(--panel);border-radius:999px;padding:3px 10px;font-size:12px;color:var(--ink2)}
+#tlv .kc i{width:9px;height:9px;border-radius:2px;transform:rotate(45deg)}
+#tlv .kc.off{opacity:.38}
+#tlv input[type=number],#tlv select{height:28px;border:1px solid var(--line2);border-radius:7px;padding:0 8px;background:var(--panel)}
+#tlv input[type=number]{width:74px}
+#tlv input[type=range]{accent-color:var(--navy)}
+#tlv .yr{font-size:19px;font-weight:800;color:var(--accent);min-width:66px;text-align:center}
+#tlv .tb{height:28px;border:1px solid var(--line2);background:var(--panel);border-radius:7px;padding:0 10px;color:var(--ink2);font-size:12.5px}
+#tlv .tb:hover{border-color:var(--navyink);color:var(--navyink)}
+#tlv .tnote{font-size:11.5px;color:var(--ink3)}
+#tlv .tmain{flex:1;min-height:0;display:flex}
+#tlv .sc{flex:1;overflow:auto;position:relative;background:var(--panel)}
+#tlv .axis{position:sticky;top:0;z-index:5;display:flex;background:var(--panel);border-bottom:1px solid var(--line2)}
+#tlv .body{display:flex;position:relative}
+#tlv .lab{position:sticky;left:0;z-index:4;background:var(--panel);border-right:1px solid var(--line2);flex:none}
+#tlv .lab .r{height:30px;display:flex;align-items:center;gap:6px;padding:0 8px;font-size:12.5px;white-space:nowrap;overflow:hidden;cursor:pointer;border-bottom:1px solid var(--line)}
+#tlv .lab .r:hover{background:var(--soft)}
+#tlv .lab .r b{font-weight:700;overflow:hidden;text-overflow:ellipsis}
+#tlv .tci{display:inline-flex;flex:none} #tlv .tci img,#tlv .tci .lt{width:16px;height:16px;font-size:7px}
+#tlv .lab .r .rg{font-size:9.5px;font-weight:800;border-radius:4px;padding:0 4px;line-height:15px;color:#fff;flex:none}
+#tlv .lab .gh{height:26px;display:flex;align-items:center;padding:0 10px;font-weight:800;font-size:12px;background:var(--soft);color:var(--navyink);border-bottom:1px solid var(--line)}
+#tlv .lab .ax{height:34px;display:flex;align-items:flex-end;padding:0 10px 6px;font-size:11px;color:var(--ink3)}
+#tlv .side{width:350px;flex:none;border-left:1px solid var(--line);background:var(--panel);overflow:auto;padding:16px 18px}
+#tlv .side h2{margin:0 0 2px;font-size:24px;color:var(--accent)}
+#tlv .side h3{font-size:13px;margin:16px 0 8px;display:flex;align-items:center;gap:6px;color:var(--navyink)}
+#tlv .side h3 .cnt{font-size:12px;color:var(--ink3);font-weight:500;margin-left:auto}
+#tlv .sev{font-size:12.5px;line-height:1.55;margin:6px 0;padding:7px 10px 7px 10px;border-left:3px solid var(--kc,#16325c);background:var(--panel2);border-radius:0 8px 8px 0;cursor:pointer}
+#tlv .sev:hover{background:var(--hover)}
+#tlv .sev .co{font-weight:800}
+#tlv .sev .d{font-size:11px;color:var(--ink3);margin-left:4px}
+#tlv .stt{display:flex;gap:8px;align-items:flex-start;font-size:12px;line-height:1.5;padding:6px 0;border-bottom:1px dashed var(--line);cursor:pointer}
+#tlv .stt:hover{background:var(--hover)}
+#tlv .stt .co{font-weight:800;min-width:84px;flex:none}
+#tlv .stt .d{color:var(--ink3);font-size:11px}
+#tlv .detail{background:var(--panel2);border:1px solid var(--line2);border-radius:10px;padding:12px;margin-bottom:10px}
+#tlv .detail h4{margin:4px 0;font-size:16px}
+#tlv .detail p{margin:6px 0;line-height:1.6;font-size:13px}
+#tltip{position:fixed;z-index:60;pointer-events:none;background:var(--panel);border:1px solid var(--line2);border-radius:8px;box-shadow:0 8px 24px var(--shadow);padding:8px 10px;font-size:12px;line-height:1.5;display:none;max-width:320px;white-space:pre-line;color:var(--ink)}
+.gcard.cf{border:2px solid var(--accent);border-top:5px solid var(--accent);box-shadow:0 0 0 3px rgba(200,16,46,.08)}
+.cfb{position:absolute;right:12px;top:12px;font-size:11px;font-weight:800;color:#fff;background:var(--accent);border-radius:999px;padding:2px 9px;vertical-align:middle}
+.fchip.cfchip{border-color:var(--accent);color:var(--accent)} .fchip.cfchip.on{background:var(--accent);color:#fff}
+#tlv .lab .r.cfr{box-shadow:inset 3px 0 0 var(--accent)}
+.ftb{display:flex;gap:6px;flex-wrap:wrap}
+.ftlink{display:inline-flex;align-items:center;height:30px;padding:0 11px;border:1px solid var(--link);border-radius:8px;font-size:12.5px;font-weight:700;color:var(--link)}
+.ftlink:hover{background:var(--hover);text-decoration:none}
+a.pl{color:inherit;border-bottom:1.5px solid var(--link);text-decoration:none} a.pl:hover{color:var(--link)}
+.snav{display:flex;gap:6px} .snav a{color:#fff;border:1px solid rgba(255,255,255,.3);border-radius:8px;height:34px;padding:0 12px;display:inline-flex;align-items:center;white-space:nowrap;font-size:13.5px} .snav a:hover{background:rgba(255,255,255,.1);text-decoration:none} .snav a.cur{background:rgba(255,255,255,.2);font-weight:700} .snav a.soon{opacity:.5}
+@media (max-width:900px){ #tlv .side{display:none} .brand small{display:none} .home{padding:20px 16px} .two{grid-template-columns:1fr} .charts{grid-template-columns:1fr} .form{grid-template-columns:1fr} }
+@media (max-width:640px){ .brand .tx{display:none} .top{gap:8px;padding:0 10px} .navbtn{padding:0 8px;font-size:12px} .famsel{margin-left:0;width:100%;max-width:none} }
+@media print{ .top,.tabs,.famsel{display:none} .pane{overflow:visible} #app{height:auto} }
+</style>
+</head>
+<body>
+<div id="app">
+  <div class="top">
+    <div class="brand" id="goHome">
+      <span class="mk"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v6"/><path d="M12 9 6 15M12 9l6 6"/><circle cx="12" cy="3" r="1.6" fill="#fff"/><circle cx="6" cy="17" r="2.2"/><circle cx="18" cy="17" r="2.2"/></svg></span>
+      <span class="tx">기업 승계 사례 <small>Corporate Succession Cases</small></span>
+    </div>
+    <div class="sbox">
+      <input id="q" type="search" placeholder="기업 · 인물 · 키워드 검색 (예: 상속세, 계열분리, 공개매수, 구광모)" autocomplete="off">
+      <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      <div class="results" id="results"></div>
+    </div>
+    <span id="siteNav"></span>
+    <button class="mode" id="modeBtn" title="다크 모드 전환">☾</button>
+    <button class="navbtn" id="nTL">연도별 타임라인</button>
+    <button class="navbtn" id="nHome">사례 목록</button>
+  </div>
+  <div class="main"><div class="view" id="view"></div></div>
+</div>
+<div id="tltip"></div>
+<div class="toast" id="toast"></div>
+<input type="file" id="impFile" accept="application/json,.json" style="display:none">
+<script src="site.js"></script>
+<script>
+// ===== 국내 사례집 1~18 =====
+const DATA = [];
+const W = q => 'https://ko.wikipedia.org/w/index.php?search=' + encodeURIComponent(q);
+const NW = q => 'https://namu.wiki/Search?q=' + encodeURIComponent(q);
+const NV = q => 'https://search.naver.com/search.naver?where=news&query=' + encodeURIComponent(q);
+const EW = q => 'https://en.wikipedia.org/w/index.php?search=' + encodeURIComponent(q);
+const GN = q => 'https://news.google.com/search?q=' + encodeURIComponent(q);
+const std = (kw, site) => [['공식 홈페이지', site], ['위키백과', W(kw)], ['나무위키', NW(kw)], ['네이버 뉴스: 승계·지배구조', NV(kw + ' 승계 지배구조')]];
+const stdG = (kw, site) => [['Official site', site], ['Wikipedia (EN)', EW(kw)], ['Google News', GN(kw + ' succession')], ['네이버 뉴스', NV(kw + ' 승계')]];
+
+DATA.push({
+ id:'samsung', no:1, n:'삼성', r:'KR', cat:'case', ci:[['삼성','samsung.com','#1428a0']], color:'#1428a0',
+ hl:'핵심 연결고리(생명)에 집중, 나머지는 법대로', types:['집중상속형','재단·사회환원'],
+ pre:'故 이건희 회장 (2020 별세)', suc:'이재용 회장',
+ sum:[
+  '선대: 故 이건희 회장(2020년 별세). 상속 대상은 삼성전자·삼성생명·삼성물산 등 계열사 주식(약 26조 원 규모).',
+  '이재용 회장이 지배구조의 핵인 삼성생명 지분(이건희 회장 보유분 4,151만여 주)의 정확히 절반을 상속받았고, 이부진 약 33.3%·이서현 약 16.7%로 차등 배분. 홍라희 여사는 삼성생명 상속에서 제외.',
+  '반면 삼성전자·삼성물산·삼성SDS는 법정비율(배우자 9분의 3, 자녀 각 9분의 2)대로 상속.',
+  '홍라희 여사가 개인 상속분을 양보해 아들의 지배력을 뒷받침, 상속세는 5년 연부연납과 대출로 해결.'],
+ bo:[
+  ['핵심 메커니즘','"지배의 목줄"에 해당하는 한 개 회사(삼성생명)에만 지분을 몰고, 나머지는 법정비율로 처리해 분쟁 여지를 없앴다. 전 계열사를 균등 분할하는 방식과 정반대의 설계다.'],
+  ['비용·부담','유족 전체 상속세는 12조 원대(주식분만 약 11조 원)로 알려져 있으며 연부연납(5년, 6회 분납)으로 처리. 배당·주식담보대출·일부 지분 매각이 재원으로 동원됐다.'],
+  ['재단의 위치','삼성생명공익재단·삼성문화재단 이사장직 승계가 후계 확정의 상징적 절차로 작동. 재단에 지분을 대량 출연하는 "발렌베리형" 승계는 여론과 규제 부담으로 사실상 선택되지 않았고, 1조 원대 사회환원(감염병 대응·소아암 및 희귀질환 지원)과 미술품 국가 기증 형태를 택했다.'],
+  ['2026년 완납','2026년 4월 마지막 분납으로 12조 원 상속세 납부 종료. 이재용 회장은 지분 매각 없이 배당·금융 조달로 납부했고, 세 모녀는 계열사 지분 매각으로 재원을 마련했다. 그 결과 이 회장의 삼성물산·삼성생명 지분은 오히려 확대됐다.']],
+ imp:'지분을 "얼마나" 나누느냐보다 "어느 회사의" 지분을 몰아주느냐가 승계의 성패를 가른다. 승계 설계는 지배의 핵심 고리가 되는 회사를 특정하는 데서 출발해야 한다.',
+ charts:[
+  {t:'bar', title:'故 이건희 삼성생명 보유분 상속 배분', unit:'%', note:'이건희 회장 보유분(4,151만여 주) 대비 배분 비율', data:[['이재용',50],['이부진',33.3],['이서현',16.7],['홍라희',0]]},
+  {t:'compare', title:'이재용 회장 계열사 지분율 변화 (2021.4 → 2026.4)', unit:'%', s:['2021.4','2026.4'], data:[['삼성물산',17.33,22.01],['삼성생명',0.06,10.44],['삼성전자',0.70,1.67]], note:'IB토마토(2026.4) 보도 기준'}],
+ ev:[[1938,3,'창업','이병철, 대구에서 삼성상회 창업'],[1987,11,'경영승계','이병철 별세 → 이건희 회장 취임'],[1991,null,'계열분리','한솔(이인희)·신세계(이명희) 분리 착수 — 1990년대 CJ 포함 순차 분리'],[2012,2,'소송','이맹희, 이건희 상대 상속재산 반환 소송 제기'],[2014,2,'소송','이맹희 측 상고 포기로 상속소송 종결'],[2015,9,'합병','삼성물산–제일모직 합병(승계 관련 논란)'],[2020,10,'상속','이건희 회장 별세, 약 26조 원 유산 상속 개시'],[2021,4,'세금','상속세 12조 원대 신고·연부연납(5년 6회) 신청, 1조 원대 사회환원·미술품 기증 발표'],[2021,4,'상속','삼성생명 50%(이재용)·33.3%·16.7% 차등, 타 계열사는 법정비율 상속'],[2022,10,'경영승계','이재용 회장 취임'],[2026,4,'세금','상속세 마지막 분납 — 12조 원 완납']],
+ links:[...std('삼성그룹','https://www.samsung.com/sec/'),['뉴시스: 12조 상속세 완납(2026.4)','https://mobile.newsis.com/view/NISX20260405_0003578214'],['IB토마토: 상속세 끝낸 삼성가 3남매','https://newstomato.com/ReadNews.aspx?no=1297440'],['뉴시스: 26조 유산·12조 상속세 6회 분할납부','https://www.newsis.com/view/NISX20260119_0003482371'],['비즈워치: 12조 상속세 완납','https://news.bizwatch.co.kr/article/industry/2026/04/06/0005']]
+});
+
+DATA.push({
+ id:'sk', no:2, n:'SK', r:'KR', cat:'case', ci:[['SK','sk.com','#ea002c']], color:'#ea002c',
+ hl:'가족 합의를 통한 만장일치 단독 상속', types:['가족합의형','혼인관계 리스크'],
+ pre:'故 최종현 회장 (1998 별세)', suc:'최태원 회장',
+ sum:['선대: 故 최종현 회장(1998년 별세). ㈜SK(당시 SK상사 등) 지분 전량이 대상.','최태원 회장이 단독 상속하고 최재원 등 형제는 상속을 포기, 단독 경영권 승계.','IMF 외환위기 당시 "지분이 분산되면 그룹이 공중분해된다"는 위기감을 공유한 대승적 합의였고, 이후 사촌 경영으로 화합을 유지.'],
+ bo:[['핵심 메커니즘','법적 장치가 아니라 위기 국면에서 형성된 가족 합의가 지분 집중을 만들었다. 재현하기 가장 어려운 유형이다.'],['취약점','합의는 문서가 아니라 관계에 의존한다. 이후 SK는 창업 2세의 이혼 재산분할 소송에서 지주회사 지분이 분할 대상으로 다투어지는 상황을 겪었다. 승계 설계에서 형제·자녀뿐 아니라 배우자·혼인관계 변동을 별도 변수로 다뤄야 한다.'],['대법원 파기환송','2025년 10월 16일 대법원은 1조 3,808억 원 재산분할을 명한 2심을 파기환송했다. 노태우 전 대통령 300억 원 지원은 기여로 볼 수 없다고 판단했으나, 회사 주식도 분할 대상이 된다는 부분은 유지했다. 위자료 20억 원과 이혼은 확정.'],['파기환송심 (2026.7)','2026년 7월 24일 서울고법 가사1부는 최 회장이 노 관장에게 재산분할금 9,440억 원을 현금으로 지급하라고 선고했다. 분할 비율은 노 관장 3분의 1, 최 회장 3분의 2이며, SK㈜ 주식도 부부 공동재산으로 보아 분할 대상에 포함했다.']],
+ imp:'"형제가 양보하기로 했다"는 합의는 반드시 지분 이전, 주주간계약, 공증 등 되돌릴 수 없는 형태로 고정시켜야 한다.',
+ charts:[{t:'bar', title:'최태원–노소영 재산분할 판단 경과', unit:'억원', data:[['1심(2022.12)',665],['2심(2024.5)',13808],['파기환송심(2026.7)',9440]], note:'2025.10 대법원 파기환송 후 서울고법 재산정 결과'}],
+ ev:[[1953,4,'창업','최종건, 선경직물 창업'],[1973,11,'경영승계','최종건 별세 → 동생 최종현 회장'],[1998,8,'상속','최종현 별세 — 형제 상속 포기, 최태원 단독 상속'],[1998,9,'경영승계','최태원 회장 취임'],[2003,4,'분쟁','소버린자산운용, SK㈜ 지분 매집·경영권 공격'],[2007,7,'지주전환','SK㈜ 지주회사 체제 전환'],[2015,8,'합병','SK C&C–SK㈜ 합병(지배구조 단순화)'],[2017,7,'소송','최태원, 이혼 조정 신청'],[2024,5,'소송','항소심, 재산분할 1조 3,808억 원 선고'],[2025,10,'소송','대법원 재산분할 부분 파기환송'],[2026,7,'소송','파기환송심, 재산분할금 현금 9,440억 원 선고 — SK㈜ 주식도 분할 대상']],
+ links:[...std('SK그룹','https://www.sk.com'),['법률신문: 최태원-노소영 상고심','https://www.lawtimes.co.kr/news/articleViewAmp.html?idxno=212292'],['한국경제: 파기환송심 9,440억 판결(2026.7)','https://www.hankyung.com/article/2026072449701'],['뉴시스: 결혼부터 파기환송심까지 일지','https://www.newsis.com/view/NISX20260724_0003721533'],['뉴시스: 대법원 파기환송(2025.10)','https://www.newsis.com/view/NISX20251016_0003365060']]
+});
+
+DATA.push({
+ id:'hyundai', no:3, n:'현대차', r:'KR', cat:'case', ci:[['현대자동차그룹','hyundaimotorgroup.com','#002c5f']], color:'#002c5f',
+ hl:'상속보다는 자수성가형 우회 승계', types:['우회승계형(후계자 회사)','형제분쟁(왕자의 난)','소액주주 관문'],
+ pre:'정몽구 명예회장 (생존)', suc:'정의선 회장',
+ sum:['정몽구 명예회장 생존 상태에서 정의선 회장이 현대글로비스 대주주 지위를 지렛대로 현금을 확보하고 계열 지분을 사들여 지배력을 강화.','정몽구 보유 지분(현대모비스 7.19%, 현대차 5.33% 등)은 향후 상속 시 세금 부담과 함께 넘어올 예정.'],
+ bo:[['핵심 메커니즘','"부친 지분을 물려받는다"가 아니라 "내가 키운 회사의 가치로 부친 회사 지분을 산다". 상속세 과세 대상을 늘리지 않으면서 지배력을 옮기는 방식이다.'],['제약','2018년 현대모비스 분할·합병을 통한 지배구조 개편은 행동주의 펀드(엘리엇)와 의결권 자문사의 반대로 철회됐다. 상장 계열사가 얽힌 승계 설계는 소액주주라는 관문을 반드시 통과해야 한다.'],['왕자의 난','2000년 정주영 창업주 생전 정몽구–정몽헌 형제가 그룹 경영권을 놓고 충돌(이른바 "왕자의 난")했고, 그 결과 자동차 부문이 현대그룹에서 떨어져 나와 현대자동차그룹이 출범했다.']],
+ imp:'후계자 개인 소유 회사를 성장시켜 승계 재원을 만드는 방식은 유효하지만, 그 회사와 본체 사이 거래가 일감몰아주기 규제와 세무 이슈에 노출된다.',
+ charts:[{t:'bar', title:'정몽구 명예회장 보유 지분 (향후 상속 대상)', unit:'%', data:[['현대모비스',7.19],['현대차',5.33]]}],
+ ev:[[1967,12,'창업','현대자동차 설립(정주영)'],[2000,3,'분쟁','"왕자의 난" — 정몽구·정몽헌 형제 경영권 충돌'],[2000,9,'계열분리','현대자동차그룹, 현대그룹에서 계열분리(2000~2002 현대중공업그룹 등 순차 분리)'],[2001,2,'기타','현대글로비스 설립(정의선 대주주) — 승계 재원 회사'],[2001,3,'기타','정주영 창업주 별세'],[2018,3,'분할','현대모비스 분할·글로비스 합병 개편안 발표'],[2018,5,'분쟁','엘리엇·의결권 자문사 반대로 개편안 철회'],[2020,10,'경영승계','정의선 회장 취임']],
+ links:[...std('현대자동차그룹','https://www.hyundaimotorgroup.com')]
+});
+
+DATA.push({
+ id:'lg', no:4, n:'LG', r:'KR', cat:'case', ci:[['LG','lg.co.kr','#a50034']], color:'#a50034',
+ hl:'철저한 장자 승계(지분 몰아주기)', types:['장자승계형','상속분쟁'],
+ pre:'故 구본무 회장 (2018 별세)', suc:'구광모 회장 (장남·양자)',
+ sum:['선대: 故 구본무 회장(2018년 별세). ㈜LG 지분 11.28%가 대상.','구광모 회장(장남, 양자)이 8.76%를 상속해 경영권 지분을 집중, 구연경 2.01%·구연수 0.51%.','딸들의 경영 배제 불문율이 존재했으나, 상속회복 청구 소송으로 70여 년 무분쟁 전통에 균열.'],
+ bo:[['핵심 메커니즘','"경영권은 장자에게"라는 규범이 지분 배분의 근거가 됐다. 규범이 강할수록 문서가 얇아지는데, 이 사건의 핵심 쟁점이 바로 상속재산 분할협의 절차의 유효성이었다.'],['소송 경과','2023년 2월 김영식 여사와 두 딸이 "법정상속비율에 맞춰 다시 나누자"며 상속회복 청구 소송을 냈다. 1심(2026.2.12, 서울서부지법)은 2018년 상속재산 분할협의서가 유효하고 기망행위도 없었다며 청구를 기각했고, 원고 측이 항소해 항소심이 진행 중이다(2026.9.4 첫 변론준비기일). 2024년 11월 김 여사가 청구한 재판상 파양은 2026년 9월 3일 1심에서 기각됐다.'],['균열의 원인','규범은 세대가 바뀌거나 구성원이 규범 자체에 동의하지 않으면 무너진다. 1심이 분할협의서의 유효성을 인정한 근거는 재무관리팀의 반복 보고와 상속인의 구체적 의사표시였다. 합의 당시 절차를 얼마나 갖춰뒀는지가 방어의 관건이 됐다.']],
+ imp:'"집안 관행"은 법적 방어수단이 아니다. 분할협의서, 설명 기록, 독립적 조언 이력을 남겨야 한다.',
+ charts:[{t:'pie', title:'故 구본무 ㈜LG 지분 11.28% 상속 배분', unit:'%', data:[['구광모',8.76],['구연경',2.01],['구연수',0.51]], total:11.28}],
+ ev:[[1947,1,'창업','구인회, 락희화학공업사 창업(허만정 동업)'],[1970,1,'경영승계','구자경 회장 취임'],[1995,2,'경영승계','구본무 회장 취임'],[2003,3,'지주전환','지주회사 ㈜LG 출범'],[2004,12,'경영승계','구광모, 구본무 양자 입적'],[2005,null,'계열분리','GS그룹 계열분리'],[2018,5,'상속','구본무 별세'],[2018,6,'경영승계','구광모 회장 취임'],[2018,11,'상속','㈜LG 11.28% 중 8.76% 구광모 상속(분할협의), 상속세 약 9,215억 원 5년 분납'],[2021,5,'계열분리','LX홀딩스 출범(구본준 계열)'],[2023,2,'소송','김영식·구연경·구연수, 상속회복 청구 소송'],[2024,11,'소송','김영식, 재판상 파양 청구'],[2026,2,'소송','상속회복 1심 기각(2.12, 서울서부지법) — 분할협의서 유효'],[2026,9,'소송','파양 1심 기각(9.3), 상속회복 항소심 첫 변론준비기일(9.4)']],
+ links:[...std('LG그룹','https://www.lg.co.kr'),['머니투데이: 상속분쟁 1심 구광모 승소','https://www.mt.co.kr/society/2026/02/12/2026021211333342229'],['위키트리: 파양소송 1심 기각','https://www.wikitree.co.kr/articles/1157059'],['더팩트: 75년 만의 첫 상속분쟁 1심','https://news.tf.co.kr/read/economy/2292704.htm'],['세계일보: 세 모녀 항소심','https://www.segye.com/newsView/20260904512424']]
+});
+
+DATA.push({
+ id:'lotte', no:5, n:'롯데', r:'KR', cat:'case', ci:[['롯데','lotte.co.kr','#da291c']], color:'#da291c',
+ hl:'유언장 부재가 부른 형제의 난', types:['형제분쟁','해외 최상위법인'],
+ pre:'故 신격호 명예회장 (2020 별세)', suc:'신동빈 회장',
+ sum:['선대: 故 신격호 명예회장(2020년 별세, 분쟁은 2015년 시작). 지배구조 정점인 일본 롯데홀딩스 지분이 핵심.','신동빈이 종업원지주회 등 우호지분을 확보해 과반 지지를 얻었고, 장자 승계를 주장한 신동주는 주주 설득에 실패.','혈통보다 경영 능력을 중시한 주주 선택으로 결론이 났으나, 긴 법적 공방으로 그룹 이미지가 훼손됨.'],
+ bo:[['핵심 메커니즘','실질 지배력은 한국이 아니라 비상장·해외 최상위 법인(일본 롯데홀딩스)의 의결권 구조에서 결정됐다. 종업원지주회·임원지주회가 캐스팅보트를 쥐었다.'],['후속','한국 측은 2017년 롯데지주 출범으로 순환출자를 정리했고, 신동주 측은 이후에도 반복적으로 주주제안·이사 해임안을 제출했으나 계속 부결됐다. 분쟁은 "끝"이 아니라 "장기 소모전"으로 이어진다.']],
+ imp:'지분율표만 보면 안 된다. 실제 표를 쥔 주체(종업원지주회, 자사주, 우호주주)가 어디에 있는지 확인해야 한다.',
+ charts:[],
+ ev:[[1948,6,'창업','신격호, 일본 ㈜롯데 설립'],[1967,4,'창업','한국 롯데제과 설립'],[2015,7,'분쟁','형제의 난 — 신동주 측 "일본행 해임" 시도'],[2015,8,'분쟁','롯데홀딩스 주총, 신동빈 측 승리'],[2017,10,'지주전환','롯데지주 출범, 순환출자 정리'],[2020,1,'상속','신격호 명예회장 별세'],[2020,6,'분쟁','롯데홀딩스 주총, 신동주 제안 부결(이후 반복 부결)']],
+ links:[...std('롯데그룹','https://www.lotte.co.kr')]
+});
+
+DATA.push({
+ id:'hanwha', no:6, n:'한화', r:'KR', cat:'case', ci:[['한화','hanwha.co.kr','#f37321']], color:'#f37321',
+ hl:'3형제 역할 분담과 비상장사(에너지) 활용', types:['역할분담형','우회승계형(후계자 회사)','생전 증여'],
+ pre:'김승연 회장 (생존)', suc:'김동관·김동원·김동선',
+ sum:['김승연 회장 생존 하에 김동관(태양광·방산·우주), 김동원(금융), 김동선(유통·로봇)으로 사업 영역을 명확히 구분.','3형제가 지분 100%를 보유한 한화에너지가 지주사 ㈜한화 지분을 매입하며 지배력을 확대하는 것이 승계의 핵심 키.'],
+ bo:[['핵심 메커니즘','2024년 한화에너지가 ㈜한화 주식을 공개매수해 지주사 지분을 끌어올렸다. 후계자들이 100% 소유한 비상장사를 "사다리"로 삼아 지주사 지배력을 사들이는 국내 승계의 표준 문법이다.'],['2025년 승계 완료','2025년 3월 김승연 회장이 보유하던 ㈜한화 지분 22.65%의 절반인 11.32%를 세 아들에게 증여(김동관 4.86%, 김동원 3.23%, 김동선 3.23%). 증여 후 ㈜한화 지분율은 한화에너지 22.16%, 김승연 11.33%, 김동관 9.77%, 김동원·김동선 각 5.37%. 세 아들이 한화에너지 지분 100%를 보유하므로 합산 지배력은 42.67%로 승계가 사실상 완료. 증여세는 약 2,218억 원.'],['타이밍의 의미','한화 측은 한화에어로스페이스 유상증자와 한화오션 지분 인수가 승계와 연관됐다는 시장의 의심을 차단하기 위해 증여를 결정했다고 설명. 승계 작업이 다른 경영 판단의 발목을 잡는 국면에서는, 논란을 끌기보다 세금을 내고 매듭짓는 편이 낫다는 판단이다.'],['논란','공개매수 가격의 적정성, 소액주주 이익 침해 여부를 두고 시장의 문제 제기가 있었다. 상법 개정으로 이사의 충실의무 대상에 주주가 포함되면서 이런 거래의 법적 부담이 커졌다.']],
+ imp:'사업 영역을 형제별로 나누는 것과 지분을 나누는 것은 별개다. 한화는 "역할은 분리, 지주사 지분은 공동"이라는 구조여서 향후 형제간 정리 과제가 남는다.',
+ charts:[{t:'pie', title:'㈜한화 지분 구조 (2025.3 증여 후)', unit:'%', data:[['한화에너지(3형제 100%)',22.16],['김승연',11.33],['김동관',9.77],['김동원',5.37],['김동선',5.37]], total:100, rest:'기타 주주'},{t:'bar', title:'2025.3 김승연 → 세 아들 증여 (㈜한화 지분)', unit:'%p', data:[['김동관',4.86],['김동원',3.23],['김동선',3.23]]}],
+ ev:[[1952,10,'창업','김종희, 한국화약 설립'],[1981,7,'경영승계','김종희 별세 → 김승연 회장(29세) 취임'],[2024,null,'지분변동','한화에너지, ㈜한화 공개매수로 지주사 지분 확대'],[2025,3,'증여','김승연, ㈜한화 11.32% 세 아들 증여 — 합산 지배력 42.67%, 증여세 약 2,218억']],
+ links:[...std('한화그룹','https://www.hanwha.co.kr')]
+});
+
+DATA.push({
+ id:'gs', no:7, n:'GS', r:'KR', cat:'case', ci:[['GS','gs.co.kr','#00a0e2']], color:'#0089c7',
+ hl:'가족회의로 추대하는 사촌 경영', types:['사촌경영형','분산소유'],
+ pre:'허창수 회장 (용퇴)', suc:'허태수 회장',
+ sum:['허씨 일가 50여 명이 ㈜GS 지분을 분산 소유하며, 대부분 1~2% 내외를 균등 보유해 상호 견제.','허창수 회장 용퇴 후 가족회의를 통해 허태수 부회장을 회장으로 추대(본인 지분은 2%대).','"능력 있는 사람이 순환 경영"한다는 원칙 하에 4세 경쟁이 진행 중.'],
+ bo:[['핵심 메커니즘','지분율이 아니라 가족 합의 규칙이 지배권을 배분한다. 개인 최대 지분이 3%를 넘지 않도록 관리해 누구도 단독으로 회사를 좌우하지 못하게 만든 것이 핵심이다.'],['유지 조건','분산 소유가 분쟁으로 가지 않으려면 (i) 후계자 선정 기준, (ii) 지분 처분 제한과 우선매수권, (iii) 배당 정책이 문서로 존재해야 한다. GS는 가족회의라는 상설 기구가 그 역할을 대신한다.']],
+ imp:'분산 소유를 문서화된 가족 규칙으로 운영하는 모델이다. 다만 의사결정 주체가 적을수록 "다수결"이 성립하지 않아 교착 위험이 커지므로, 교착 해소 규칙을 함께 둬야 한다.',
+ charts:[{t:'bar', title:'GS 지분 분산 원칙 (개념)', unit:'%', data:[['개인 최대 지분 상한(관리 기준)',3],['허태수 회장(2%대)',2],['일가 개인 평균(1~2%)',1.5]], note:'사례집 서술을 시각화한 개념값'}],
+ ev:[[1947,1,'창업','구씨·허씨 동업으로 락희화학 창업'],[2004,7,'지주전환','GS홀딩스 출범'],[2005,null,'계열분리','LG그룹에서 계열분리'],[2005,3,'경영승계','GS그룹 공식 출범, 허창수 초대 회장'],[2019,12,'경영승계','허창수 용퇴, 가족회의 추대로 허태수 회장 선임(2020.1 취임)']],
+ links:[...std('GS그룹','https://www.gs.co.kr')]
+});
+
+DATA.push({
+ id:'doosan', no:8, n:'두산', r:'KR', cat:'case', ci:[['두산','doosan.com','#005eb8']], color:'#005eb8',
+ hl:'형제 경영에서 4세 사촌 경영으로', types:['사촌경영형','형제분쟁(과거)'],
+ pre:'3세 형제 (용곤·용성·용현)', suc:'박정원 회장 (장손)',
+ sum:['3세 형제 경영(용곤-용성-용현) 시대를 마감하고, 박정원 장손이 ㈜두산 단일 최대주주(약 7%대) 지위를 확보해 회장직 승계.','나머지 지분은 사촌 간에 고루 분산 소유. 국내 대기업 최초의 4세 사촌 경영 모델.'],
+ bo:[['핵심 메커니즘','연장자 순으로 회장직을 넘기는 형제 승계 관행을 유지하다가, 세대가 넓어지자 "장손 + 사촌 분산 지분"으로 전환했다. 승계 순번이 예측 가능해 분쟁 유인이 낮다.'],['검증','두산은 두산인프라코어 매각 등 대규모 구조조정을 겪으면서도 가문 합의가 깨지지 않았다. 위기 국면에서도 규칙이 유지된 드문 사례다.'],['2005년 형제의 난','2005년 회장직 승계 순번을 둘러싸고 박용오 전 회장이 동생들과 충돌(이른바 "두산 형제의 난")해 가문에서 제명되는 일이 있었다. 이후 형제 순번 원칙이 재정비됐다.']],
+ imp:'승계 규칙은 호황기가 아니라 위기 때 시험받는다. 규칙에 "회사가 어려울 때 누가 결정하는가"가 들어 있어야 한다.',
+ charts:[],
+ ev:[[1896,8,'창업','박승직상점 개점'],[2005,7,'분쟁','두산 형제의 난(박용오 vs 박용성·박용만)'],[2016,3,'경영승계','박정원 회장 취임 — 4세 사촌 경영 개막'],[2019,null,'경영승계','박용곤 명예회장 별세, 박정원 회장 동일인(총수) 지정'],[2020,null,'매각','두산중공업 유동성 위기 — 두산타워·계열사 매각 등 자구안'],[2021,null,'매각','두산인프라코어 매각 등 구조조정 마무리'],[2025,9,'지주전환','자산 증가로 지주회사 요건 미달, 지주회사 지위 포기']],
+ links:[...std('두산그룹','https://www.doosan.com/kr')]
+});
+
+DATA.push({
+ id:'kcc', no:9, n:'KCC', r:'KR', cat:'case', ci:[['KCC','kccworld.co.kr','#e60012']], color:'#c4151c',
+ hl:'완벽한 3분할로 분쟁 원천 봉쇄', types:['분할·계열분리형','생전 역할분리'],
+ pre:'故 정상영 명예회장 (2021 별세)', suc:'정몽진·정몽익·정몽열',
+ sum:['선대: 故 정상영 명예회장(2021년 별세). 정몽진(KCC·화학소재), 정몽익(KCC글라스·유리인테리어), 정몽열(KCC건설)로 3분할.','생전 업무 영역 구분과 사후 인적분할을 통해 지분이 섞이는 상태를 해소하고 분쟁 소지를 제거.'],
+ bo:[['핵심 메커니즘','순서가 중요하다. ① 생전에 형제별 담당 사업을 오래 분리 운영 → ② 인적분할로 법인을 쪼갬(2020년 KCC글라스 분할) → ③ 형제간 교차 지분 정리. 사후에 한꺼번에 처리하지 않았다.'],['비용','분할 후 각자 회사 지분을 확보하는 과정에서 상호 지분 매매·교환이 필요했고, 상속세 재원 마련을 위한 지분 정리도 병행됐다.']],
+ imp:'법인 분할로 분쟁을 사전에 차단한 대표 성공 모델이다. 핵심은 "분할" 자체가 아니라 분할 전 수년간의 사업·조직 분리 운영이다.',
+ charts:[{t:'steps', title:'KCC 3분할 순서', data:['생전 형제별 사업 분리 운영','인적분할 (2020 KCC글라스)','형제간 교차 지분 정리','상속(2021) 후 독립 경영']}],
+ ev:[[1958,8,'창업','정상영, 금강스레트공업 창업'],[2020,1,'분할','KCC글라스 인적분할(정몽익)'],[2021,1,'상속','정상영 명예회장 별세'],[2021,null,'지분변동','형제간 교차 지분 정리·상속세 재원 마련']],
+ links:[...std('KCC','https://www.kccworld.co.kr')]
+});
+
+DATA.push({
+ id:'shinsegae', no:10, n:'신세계', r:'KR', cat:'case', ci:[['신세계','shinsegae.com','#c8102e'],['이마트','emart.com','#ffb81c']], color:'#b5121b',
+ hl:'지분 맞교환을 통한 깔끔한 남매 분리', types:['분할·계열분리형','생전 증여','지분 맞교환'],
+ pre:'이명희 총괄회장 (생존)', suc:'정용진(이마트)·정유경(신세계)',
+ sum:['이명희 총괄회장 생존 하에 2016년 정용진·정유경 남매가 서로 보유한 상대 회사 지분을 맞교환(2020년 증여 후 각각 이마트·㈜신세계 18.56% 최대주주).','2024년 공식 계열분리 선언으로 "한 지붕 두 가족" 체제 종식.'],
+ bo:[['핵심 메커니즘','2016년 남매 간 지분 맞교환 → 2020년 이명희 총괄회장이 이마트·신세계 지분 8.22%씩 증여 → 2024년 10월 계열분리 공식 선언 → 2025년 잔여 지분 정리의 4단계. 20여 년에 걸쳐 단계적으로 진행됐다.'],['2025년 마무리 — 아들에겐 매도, 딸에겐 증여','2025년 2월 정용진 회장이 모친의 이마트 지분 10% 전량을 시간외매매로 약 2,141억 원에 매입해 18.56%→28.56%가 됐고, 5월 30일 정유경 회장이 모친의 ㈜신세계 지분 10.21%를 증여받아 18.95%→29.16%가 됐다(증여세 약 1,000억 원 추산). 이로써 이명희 총괄회장의 두 상장사 지분은 0이 됐다. 매매는 자금이 필요한 대신 증여세가 없고, 증여는 자금이 불필요한 대신 세금이 발생한다. 두 승계인의 자금 여력에 맞춰 방식을 달리 설계한 것으로 볼 수 있다.'],['남은 과제','공정거래법상 친족독립경영(계열분리)을 인정받으려면 양측이 서로의 계열사 주식을 상장사 3% 미만, 비상장사 10%(임원독립경영은 15%) 미만으로 낮추고, 상호 거래의존도 요건 등도 충족해야 한다. 선언과 법적 분리는 별개의 절차다.']],
+ imp:'지분 맞교환은 세법상 양도로 취급되어 양도소득세·평가 문제가 따라온다. "깔끔해 보이는" 거래일수록 사전 세무검토가 결정적이다.',
+ charts:[{t:'compare', title:'남매 지분율 변화', unit:'%', s:['2025년 정리 직전','2025년 정리 후'], data:[['정용진 · 이마트',18.56,28.56],['정유경 · ㈜신세계',18.95,29.16]], note:'2025.2 정용진 매입, 2025.5.30 정유경 증여'}],
+ ev:[[1991,11,'계열분리','삼성에서 분리 착수(1997 공식 분리)'],[2016,4,'지분변동','정용진·정유경 상대 회사 지분 맞교환'],[2020,9,'증여','이명희, 이마트·신세계 지분 8.22%씩 남매에 증여'],[2024,10,'계열분리','계열분리 공식 선언, 정유경 회장 승진'],[2025,2,'지분변동','정용진, 모친 이마트 지분 10% 약 2,141억 원에 매입(→28.56%)'],[2025,5,'증여','정유경, 모친 ㈜신세계 10.21% 증여받음(18.95%→29.16%) — 이명희 지분 0']],
+ links:[...std('신세계그룹','https://www.shinsegae.com'),['한경비즈니스: 이명희, 정유경에 ㈜신세계 지분 전량 증여','https://magazine.hankyung.com/business/article/202504307253b'],['비즈워치: 신세계 지분 정리 마침표','https://news.bizwatch.co.kr/article/consumer/2025/05/02/0049'],['IB토마토: 정유경 증여세 재원','https://newstomato.com/ReadNews.aspx?no=1261500']]
+});
+
+DATA.push({
+ id:'hyosung', no:11, n:'효성', r:'KR', cat:'case', ci:[['효성','hyosung.com','#0055a5'],['HS효성','hshyosung.com','#00447c']], color:'#0055a5',
+ hl:'형제간 의절 끝에 선택한 회사 쪼개기', types:['분할·계열분리형','형제분쟁'],
+ pre:'故 조석래 명예회장 (2024 별세)', suc:'조현준(㈜효성)·조현상(HS효성)',
+ sum:['선대: 故 조석래 명예회장(2024년 별세). 조현준이 ㈜효성(중공업·섬유 등 모태), 조현상이 HS효성(첨단소재 등 신사업)을 각각 승계.','차남 조현문은 경영에서 배제되고 상속재산 사회 환원을 밝힘. 인적분할로 향후 형제간 지분 다툼을 구조적으로 차단.'],
+ bo:[['진행 상황','2024년 7월 인적분할로 HS효성이 출범(분할비율 ㈜효성 0.82 : HS효성 0.18). 2024년 8월 형제가 블록딜로 지분을 맞교환해 조현준 회장의 HS효성 지분은 0%가 됐고, 이후 HS효성은 상장 자회사(HS효성첨단소재) 지분을 30% 수준까지 끌어올리며 지주회사 요건 충족 절차를 밟았다.'],['남은 과제','지주회사 요건을 채워도 계열분리가 완성되는 것은 아니다. 조현상 부회장이 보유한 ㈜효성·효성화학 지분을 상장 3%·비상장 10% 미만으로 낮춰야 별도 기업집단으로 인정된다.'],['형제의 난','2014년 7월 조현문 전 부사장이 형 조현준 회장과 핵심 임원을 횡령·배임 혐의로 고소·고발하며 "형제의 난"이 시작됐다. 조석래 명예회장은 유언에서 형제간 우애를 당부했다.']],
+ imp:'분할은 출발선이다. 실제로 "남남"이 되기까지는 교차 지분 처분, 거래의존도 축소, 브랜드 분리까지 수년이 더 걸린다. 분할을 계획할 때는 분할 이후의 지분·거래·브랜드 정리 일정까지 함께 설계해야 한다.',
+ charts:[{t:'pie', title:'인적분할 비율 (순자산 장부가액 기준)', unit:'', data:[['㈜효성',82],['HS효성',18]], total:100}],
+ ev:[[1966,11,'창업','조홍제, 동양나이론 설립'],[2014,7,'분쟁','조현문, 형 조현준 등 고소·고발 — 형제의 난'],[2016,12,'경영승계','조석래 퇴진, 조현준 3대 회장 취임'],[2024,3,'상속','조석래 명예회장 별세(유언으로 형제 우애 당부)'],[2024,6,'분할','임시주총 분할계획 승인'],[2024,7,'분할','HS효성 출범 — 2개 지주사 체제'],[2024,8,'지분변동','형제 지분 맞교환(조현준 HS효성 지분 0%)'],[2026,8,'분쟁','조현문 강요미수 재판에 조현준 증인 출석 — 12년 만의 법정 대면']],
+ links:[...std('효성그룹','https://www.hyosung.com'),['CEO스코어: 분할 1년 독립경영 안정화','https://ceoscoredaily.com/page/view/2025063016214032011'],['CEO스코어: 블록딜로 지분 맞교환','https://ceoscoredaily.com/page/view/2024082016105650035'],['CEO스코어: 분할 2주년','https://ceoscoredaily.com/page/view/2026070113080370337']]
+});
+
+DATA.push({
+ id:'cj', no:12, n:'CJ', r:'KR', cat:'case', ci:[['CJ','cj.net','#ef3e33']], color:'#ef3e33',
+ hl:'올리브영을 키워 지주사 지분을 산다', types:['우회승계형(후계자 회사)','생전 증여'],
+ pre:'이재현 회장 (생존)', suc:'이선호 (장남)',
+ sum:['이재현 회장 생존 하에 조기 증여 진행. 이선호(장남)가 CJ올리브영 주요 주주 지위를 확보하고 향후 IPO나 지주사 합병으로 ㈜CJ 지분을 확보하는 그림.','이경후(장녀)는 미디어·콘텐츠 분야 임원으로 일부 지분 보유. 신형우선주 활용 등 절세 전략 병행.'],
+ bo:[['핵심 메커니즘','① 후계자가 알짜 자회사 지분 보유 → ② 그 회사 가치 상승 → ③ 상장 또는 지주사와의 합병·교환으로 지주사 지분 전환. 현대차 글로비스 모델의 유통업 버전이다.'],['보조 수단','의결권 없는 신형우선주(일정 기간 후 보통주 전환)를 증여해 증여세 평가액을 낮추면서 미래 의결권을 확보하는 기법을 병행했다.'],['불확실성','올리브영 IPO 시점이 계속 미뤄지면서 승계 완성 시점도 함께 지연되고 있다. 시장 상황에 승계 일정이 종속되는 구조는 리스크다.']],
+ imp:'후계자 회사의 가치 상승에 승계를 거는 구조는 시장 일정(IPO)에 종속된다. 대안 경로(합병·교환)를 함께 준비해야 한다.',
+ charts:[{t:'steps', title:'CJ 승계 경로', data:['후계자 올리브영 지분 보유','올리브영 가치 상승','IPO 또는 ㈜CJ와 합병·교환','㈜CJ 지분 전환']}],
+ ev:[[1953,8,'창업','제일제당 설립(삼성)'],[1996,null,'계열분리','삼성에서 독립 — 이재현 체제'],[2019,12,'증여','이재현, 자녀에게 ㈜CJ 신형우선주 증여'],[2022,null,'기타','올리브영 IPO 추진 연기']],
+ links:[...std('CJ그룹','https://www.cj.net')]
+});
+
+DATA.push({
+ id:'ls', no:13, n:'LS', r:'KR', cat:'case', ci:[['LS','lsholdings.com','#0067b1']], color:'#0067b1',
+ hl:'사촌들이 9년씩 돌아가며 회장직 수행', types:['사촌경영형','순환 회장'],
+ pre:'구자홍(초대)', suc:'구자열(2대) → 구자은(3대)',
+ sum:['구자홍(초대) → 구자열(2대) → 구자은(3대). 지분율과 무관하게 순번에 따라 회장직을 이양.','친인척이 지주사 지분을 2~5%씩 균등 보유해 상호 견제. 국내 재계에서 거의 유일하게 잡음 없는 사촌 순환 경영.'],
+ bo:[['핵심 메커니즘','임기(약 9~10년)와 순번이 사전에 정해져 있어 "누가 다음이냐"를 두고 다툴 이유가 없다. 지분 균등 + 순번 명문화의 조합이다.'],['한계','세대가 내려갈수록 가족 구성원이 늘고 순번 대기 시간이 길어진다. 4세 승계에서 이 규칙이 유지될지가 시험대다.']],
+ imp:'"역할 순환"과 "임기제 대표"는 교착 방지 장치로 활용할 수 있다. 다만 순환이 성립하려면 각 가계가 동일한 사업을 놓고 경쟁하지 않는 구조여야 한다.',
+ charts:[{t:'gantt', title:'LS 회장 순환 (임기)', data:[['구자홍',2003,2012],['구자열',2013,2021],['구자은',2022,2026]]}],
+ ev:[[2003,11,'계열분리','LG에서 분리, LS그룹 출범 — 구자홍 초대 회장'],[2013,1,'경영승계','구자열 2대 회장'],[2022,1,'경영승계','구자은 3대 회장']],
+ links:[...std('LS그룹','https://www.lsholdings.com')]
+});
+
+DATA.push({
+ id:'hanjin', no:14, n:'한진', r:'KR', cat:'case', ci:[['한진','hanjin.com','#005baa'],['대한항공','koreanair.com','#0064de']], color:'#00529b',
+ hl:'준비 없는 1/N 상속의 비극', types:['균등상속','남매분쟁','외부세력 개입'],
+ pre:'故 조양호 회장 (2019 별세)', suc:'조원태 회장',
+ sum:['선대: 故 조양호 회장(2019년 별세). 한진칼 지분 17.84%가 조원태 6.52%, 조현아 6.49%, 조현민 6.47%로 사실상 균등 상속.','지분율이 대등해 남매의 난과 외부 세력 연합이 발생. 조원태 회장이 방어에 성공했으나 무준비 상속의 위험성을 그대로 드러냄.'],
+ bo:[['전개','조현아 측이 행동주의 펀드(KCGI)·반도건설과 이른바 3자 연합을 구성해 표 대결을 벌였다. 결국 대한항공-아시아나 통합 과정에서 산업은행이 한진칼 지분에 참여하며 외부 백기사가 승부를 갈랐다.'],['구조적 원인','(i) 유언이 없었고, (ii) 지주회사 지분율 자체가 낮았으며, (iii) 상속세 재원 마련을 위해 지분을 팔아야 하는 압박이 겹쳤다. 세 가지가 동시에 겹치면 외부 세력이 반드시 들어온다.']],
+ imp:'가장 경계해야 할 시나리오. 균등 상속은 "공평"이 아니라 "교착"을 만든다. 지분이 대등하게 나뉘면 외부 세력이 캐스팅보트를 쥐는 교착(deadlock)이 곧바로 나타난다.',
+ charts:[{t:'bar', title:'故 조양호 한진칼 17.84% 상속 결과', unit:'%', data:[['조원태',6.52],['조현아',6.49],['조현민',6.47]]}],
+ ev:[[1945,11,'창업','조중훈, 한진상사 창업'],[2002,11,'상속','조중훈 창업주 별세'],[2003,2,'경영승계','조양호 한진그룹 회장 취임'],[2004,null,'분쟁','선친 유언장 등을 둘러싼 형제 분쟁 — 항공·중공업·해운·금융으로 계열 분리'],[2019,3,'분쟁','대한항공 정기주총, 조양호 사내이사 연임 부결'],[2013,8,'지주전환','지주회사 한진칼 출범'],[2019,4,'상속','조양호 별세 — 무유언 균등 상속'],[2019,4,'경영승계','조원태 회장 취임'],[2020,1,'분쟁','조현아·KCGI·반도건설 3자 연합 결성'],[2020,3,'분쟁','한진칼 주총 표대결, 조원태 승리'],[2020,11,'지분변동','산업은행 한진칼 투자 — 아시아나 인수 발표'],[2024,12,'합병','대한항공, 아시아나항공 인수 완료']],
+ links:[...std('한진그룹','https://www.hanjin.com')]
+});
+
+DATA.push({
+ id:'hankook', no:15, n:'한국타이어', r:'KR', cat:'case', ci:[['한국앤컴퍼니','hankookandcompany.com','#ff6c0e']], color:'#e85d04',
+ hl:'아버지의 선택은 차남(블록딜 승부)', types:['생전 집중이전','형제분쟁','사모펀드 개입'],
+ pre:'조양래 명예회장', suc:'조현범 회장 (차남)',
+ sum:['조양래 명예회장이 생전에 한국앤컴퍼니 지분 23.59%를 차남 조현범에게 시간외 매매(블록딜)로 전량 넘겨 42.03% 최대주주로 만듦.','장남 조현식은 반발하고 공개매수를 시도했으나 실패, 차남 단독 경영 체제 확립.'],
+ bo:[['후속 분쟁','2023년 사모펀드 MBK파트너스가 조현식·조희경 측과 손잡고 한국앤컴퍼니 공개매수에 나섰다가 목표 물량을 채우지 못하고 실패했다. 장녀는 부친의 판단능력을 다투는 성년후견 심판을 청구하기도 했다.'],['구조적 교훈','지분을 한 명에게 몰아줘도 소외된 형제가 남아 있으면 분쟁은 끝나지 않는다. 특히 소외된 형제 + 사모펀드의 결합은 언제든 재점화 가능한 조합이다.']],
+ imp:'지분 이전과 함께 "나머지 상속인의 경제적 정산"을 반드시 같이 설계해야 한다. 배제만 하고 보상하지 않으면 유류분·후견·표 대결로 되돌아온다.',
+ charts:[{t:'compare', title:'조현범 한국앤컴퍼니 지분 (블록딜 전후)', unit:'%', s:['블록딜 전','블록딜 후'], data:[['조현범',18.44,42.03]], note:'블록딜 이전분 = 42.03 − 23.59'}],
+ ev:[[2020,6,'지분변동','조양래, 23.59% 차남 조현범에 블록딜 — 42.03%'],[2020,7,'소송','장녀 조희경, 부친 성년후견 심판 청구(이후 기각)'],[2021,null,'경영승계','조현범 회장 취임, 조현식 경영 일선 퇴진'],[2023,12,'분쟁','MBK·조현식 측 공개매수 실패'],[2025,5,'소송','조현범 횡령·배임 1심 징역 3년 법정구속'],[2026,5,'소송','대법원 징역 2년 확정']],
+ links:[...std('한국앤컴퍼니그룹','https://www.hankookandcompany.com')]
+});
+
+DATA.push({
+ id:'hyundaidept', no:16, n:'현대백화점', r:'KR', cat:'case', ci:[['현대백화점','ehyundai.com','#2d6a4f']], color:'#2d6a4f',
+ hl:'형제 경영 하되, 지주사는 단일화', types:['역할분담형'],
+ pre:'정몽근 명예회장', suc:'정지선(장남)·정교선(차남)',
+ sum:['정지선(장남)이 백화점 부문과 그룹 대표성을, 정교선(차남)이 비백화점 부문을 총괄.','단일 지주사 현대지에프홀딩스 체제로 전환. 지분 맞교환이나 계열분리 없이 "한 지붕 아래 형제 경영"을 안정적으로 유지.'],
+ bo:[['지주사 전환 경과','2023년 2월 10일 임시주총에서 현대백화점 인적분할안이 찬성 64.9%로 특별결의 요건(3분의 2)에 1.8%p 못 미쳐 부결됐고, 현대그린푸드 분할안만 가결됐다. 그룹은 현대지에프홀딩스가 현대백화점·현대그린푸드 주식을 공개매수(현물출자 유상증자)하는 방식으로 선회해 2023년 11월 단일 지주회사 체제를 공식 출범시켰다.'],['핵심 메커니즘','분리하지 않고 역할만 나누는 모델. 지주사를 하나로 두면 그룹 통합 효과는 유지되지만, 형제간 지분이 계속 섞여 있어 다음 세대에서 정리 부담이 이월된다.'],['장애물','지주사 전환은 주주총회 특별결의가 필요하다. 현대백화점그룹도 과거 계열사 분할 안건이 주주 반대로 부결된 경험이 있다.']],
+ imp:'"지금은 사이가 좋으니 나누지 말자"는 선택은 문제를 해결한 것이 아니라 다음 세대로 넘긴 것이다. 세대가 넘어가는 국면에서는 특히 신중해야 한다.',
+ charts:[],
+ ev:[[2007,12,'경영승계','정지선 회장 취임'],[2023,2,'분할','현대백화점 인적분할안 임시주총 부결(찬성 64.9%), 현대그린푸드 분할안 가결'],[2023,7,'지분변동','현대지에프홀딩스, 현대백화점·현대그린푸드 공개매수(현물출자) 결정'],[2023,11,'지주전환','현대지에프홀딩스 단일 지주회사 공식 출범']],
+ links:[...std('현대백화점그룹','https://www.ehyundai.com'),['딜사이트: 현대百 인적분할 부결(2023.2)','https://dealsite.co.kr/articles/98919'],['IB토마토: 현물출자 유증으로 지주사 전환','https://newstomato.com/ReadNews.aspx?no=1193437'],['뉴스토마토: 현대지에프홀딩스 공식 출범','https://newstomato.com/ReadNews.aspx?no=1207599']]
+});
+
+DATA.push({
+ id:'dl', no:17, n:'DL', r:'KR', cat:'case', ci:[['DL','dlholdings.co.kr','#0a2240']], color:'#0a2240',
+ hl:'지주사 전환 묘수로 지배력을 키움', types:['합병비율 활용','규제 리스크'],
+ pre:'이준용 명예회장', suc:'이해욱 회장',
+ sum:['이준용 명예회장 → 이해욱 회장. 개인회사(대림I&S)와 지주사 합병 등의 방식으로 최상단 지배회사 대림코퍼레이션 지분 52.3%를 확보.','"편법 승계" 논란이 있었으나 결과적으로 확고한 지배권을 확보.'],
+ bo:[['핵심 메커니즘','기업 분할과 합병 비율 설계를 통해 추가 자금 투입 없이 오너 지분율을 끌어올렸다. 합병 비율이 곧 승계 지렛대가 된다.'],['리스크','이 방식은 사익편취·부당지원 규제와 소액주주 소송의 표적이 된다. DL은 공정위 제재 이력이 있다.']],
+ imp:'"합법이지만 논란이 되는" 설계는 규제 환경이 바뀌면 사후에 문제가 된다. 2025년 상법 개정으로 이사의 충실의무 대상에 주주가 포함되면서 이런 거래의 방어 난도가 더 올라갔다.',
+ charts:[{t:'bar', title:'이해욱 회장 대림코퍼레이션 지분 (최상단 지배회사)', unit:'%', data:[['이해욱',52.3]], max:100}],
+ ev:[[1939,10,'창업','이재준, 부림상회 창업'],[2015,7,'합병','대림코퍼레이션–대림I&S(이해욱 개인회사) 합병'],[2019,1,'경영승계','이해욱 회장 취임'],[2019,null,'규제','공정위 사익편취 제재'],[2021,1,'분할','DL이앤씨·DL케미칼 분할, DL로 사명 변경']],
+ links:[...std('DL그룹','https://www.dlholdings.co.kr')]
+});
+
+DATA.push({
+ id:'dongwon', no:18, n:'동원', r:'KR', cat:'case', ci:[['동원','dongwon.com','#004b93'],['한국투자금융','koreainvestment.com','#0c2c84']], color:'#004b93',
+ hl:'형은 금융, 동생은 제조로 깔끔한 이별', types:['분할·계열분리형'],
+ pre:'김재철 창업주', suc:'김남구(한국투자금융)·김남정(동원그룹 회장)',
+ sum:['김재철 창업주의 "장남은 금융, 차남은 그룹" 원칙에 따라 김남구는 한국투자금융지주, 김남정은 동원그룹(동원산업)을 각각 승계.','잡음 없는 완전한 계열분리 사례.'],
+ bo:[['핵심 메커니즘','사업 성격이 완전히 다른 두 축을 만들어 각자에게 하나씩 준 뒤 분리했다. 겹치는 사업이 없으니 분쟁 소지도 없다.'],['다만','2022년 동원산업과 동원엔터프라이즈 합병 과정에서 합병비율이 오너 일가에게 유리하다는 주주 반발이 제기돼 비율을 1:3.85에서 1:2.70으로 낮췄고, 김남정의 취득 예정 지분도 48.43%에서 43.15%로 줄었다. 승계형 합병은 반드시 공정성 검증을 통과해야 한다.']],
+ imp:'사업 성격이 다른 두 축으로 나눌 수 있을 때 계열분리가 가장 깔끔하다. 같은 산업·같은 권역 안의 사업을 나누는 경우에는 경쟁·거래 관계를 정리하는 절차가 추가로 필요하다.',
+ charts:[],
+ ev:[[1969,4,'창업','김재철, 동원산업 창업'],[2003,null,'계열분리','동원금융지주 출범 — 금융부문 독립(김남구)'],[2005,null,'계열분리','한국투자증권 인수 후 한국투자금융지주로 사명 변경, 계열분리 완료'],[2019,4,'경영승계','김재철 창업주 은퇴(이후 5년간 회장 공석)'],[2022,5,'합병','동원산업–동원엔터프라이즈 합병비율 소액주주 반발로 하향 정정'],[2022,11,'합병','합병 완료 — 동원산업이 지주회사로 재출범'],[2024,3,'경영승계','김남정 동원그룹 2대 회장 취임'],[2024,5,'경영승계','공정위 동일인(총수) 김재철 → 김남정 변경']],
+ links:[...std('동원그룹','https://www.dongwon.com')]
+});
+
+// ===== 국내 사례집 19~36 =====
+DATA.push({
+ id:'kumho', no:19, n:'금호아시아나', r:'KR', cat:'case', ci:[['금호아시아나','kumhoasiana.com','#e4002b']], color:'#c8102e',
+ hl:'형제의 난이 부른 그룹의 공중분해', types:['형제분쟁','그룹 해체'],
+ pre:'박인천 창업주 → 형제 순번 경영', suc:'박삼구 vs 박찬구',
+ sum:['박삼구(형) vs 박찬구(동생)의 분쟁. 무리한 인수합병과 경영권 다툼으로 그룹이 분열되고 핵심 계열사를 상실.','박찬구는 금호석유화학 계열분리에 성공, 박삼구는 금호고속·금호건설로 재건을 시도했으나 아시아나항공을 매각.'],
+ bo:[['타임라인','2009년 형제 갈등 표면화 → 2010년 워크아웃 → 2011년 금호석유화학 계열분리 → 2019년 아시아나항공 매각 결정 → 2020년 대한항공으로 인수. 분쟁에서 그룹 해체까지 약 10년이 걸렸다.'],['구조적 원인','"형제가 공동으로 경영하고 순번대로 회장을 맡는다"는 합의가 존재했으나, 무리한 확장으로 재무가 무너지자 합의가 가장 먼저 깨졌다.']],
+ imp:'동업·공동경영 합의의 실질 시험대는 실적이 나쁠 때다. 합의문에 "위기 시 의사결정 권한"과 "이견이 지속될 때의 청산 절차"가 없으면 그 합의는 평시용에 불과하다.',
+ charts:[{t:'steps', title:'분쟁 → 해체 10년', data:['2009 형제 갈등 표면화','2010 워크아웃','2011 금호석화 계열분리','2019 아시아나 매각 결정','2020 대한항공 인수']}],
+ ev:[[1946,4,'창업','박인천, 광주택시 창업'],[2006,11,'기타','대우건설 인수(무리한 확장 시작)'],[2009,7,'분쟁','형제 갈등 표면화·동반 퇴진'],[2010,1,'기타','워크아웃 돌입'],[2011,null,'계열분리','금호석유화학 계열분리(박찬구)'],[2019,4,'매각','아시아나항공 매각 결정'],[2020,11,'매각','대한항공의 아시아나 인수 확정']],
+ links:[...std('금호아시아나그룹','https://www.kumhoasiana.com')]
+});
+
+DATA.push({
+ id:'ottogi', no:20, n:'오뚜기', r:'KR', cat:'case', ci:[['오뚜기','ottogi.co.kr','#f6d200']], color:'#d4a800',
+ hl:'정공법 승계: 세금 전액 납부', types:['정공법(세금 납부)'],
+ pre:'故 함태호 명예회장 (2016 별세)', suc:'함영준 회장',
+ sum:['선대: 故 함태호 명예회장. 함영준 회장이 지분을 상속받으며 상속세 약 1,500억 원을 5년 분할 납부.','공익재단 출연 등 우회 없이 정공법을 택해 긍정적 평판을 획득.'],
+ bo:[['핵심 메커니즘','연부연납 제도를 그대로 활용해 배당·개인 재원으로 납부했다. 회사 구조를 건드리지 않았다는 점이 오히려 안정성으로 작용했다.'],['전제 조건','(i) 회사 배당 여력이 충분하고, (ii) 지분 가치 대비 세액이 감당 가능한 수준이어야 한다. 비상장 주식 가치가 크고 배당이 적은 회사는 선택하기 어렵다.']],
+ imp:'평판은 실질적 자산이다. 다만 3세 승계 단계에서는 다시 재원 문제가 반복되므로 정공법도 "매 세대 준비"가 필요하다.',
+ charts:[{t:'bar', title:'상속세 연부연납 (약 1,500억 원, 5년)', unit:'억원', data:[['총 상속세',1500],['연평균 납부(단순 계산)',300]]}],
+ ev:[[1969,5,'창업','함태호, 풍림상사(오뚜기 전신) 설립'],[2016,9,'상속','함태호 명예회장 별세'],[2016,null,'세금','상속세 약 1,500억 원 — 5년 연부연납 선택']],
+ links:[...std('오뚜기','https://www.ottogi.co.kr')]
+});
+
+DATA.push({
+ id:'db', no:21, n:'DB', r:'KR', cat:'case', ci:[['DB','dbgroup.co.kr','#00854a']], color:'#00854a',
+ hl:'지분 매집 후 등판', types:['사건 촉발형','지분 매집'],
+ pre:'김준기 창업회장', suc:'김남호 회장',
+ sum:['김준기 창업회장의 2선 후퇴 시점에 장남 김남호가 차입금을 활용해 지분율을 확대, DB손해보험 최대주주(9.01%) 지위를 확보하고 회장 취임.','장녀 김주원은 부회장 직함을 보유하나 승계 경쟁에서는 배제.'],
+ bo:[['핵심 메커니즘','창업주 개인 리스크로 공백이 생긴 시점에 후계자가 신속하게 지분을 매집해 지배력을 확정했다. 승계 시점이 계획이 아니라 사건에 의해 결정된 사례다.']],
+ imp:'창업주 신변에 문제가 생기면 승계는 "준비된 만큼만" 진행된다. 예측 불가능한 시점을 전제로 한 비상계획(유언, 신탁, 사전 의결권 위임)이 필요하다.',
+ charts:[{t:'bar', title:'김남호 DB손해보험 지분', unit:'%', data:[['김남호',9.01]], max:20}],
+ ev:[[1969,1,'창업','김준기, 미륭건설 창업'],[2017,9,'경영승계','김준기 회장 사임(개인 리스크)'],[2017,11,'기타','동부 → DB 사명 변경'],[2021,7,'경영승계','김남호 회장 취임']],
+ links:[...std('DB그룹','https://www.dbgroup.co.kr')]
+});
+
+DATA.push({
+ id:'koreazinc', no:22, n:'고려아연 · 영풍', r:'KR', cat:'case', star:true, ci:[['고려아연','koreazinc.co.kr','#00418d'],['영풍','ypzinc.co.kr','#1d4f91']], color:'#00418d',
+ hl:'두 가문 75년 동업의 결별 — 국내 최대 규모의 동업 해체 분쟁', types:['동업 해체','경영권 분쟁','사모펀드 개입'],
+ pre:'장병희·최기호 공동 창업 (1949)', suc:'장씨(영풍) vs 최씨(고려아연·최윤범)',
+ sum:['1949년 장병희·최기호 두 창업주가 영풍기업사를 공동 설립, 1974년 고려아연을 함께 설립.','장씨 일가는 ㈜영풍과 전자 계열, 최씨 일가는 고려아연 중심 비철금속 계열을 맡는 "한 지붕 두 가문" 체제가 75년간 유지.','지분은 서로 섞어 보유하고 순환출자 고리로 묶여 있었음.'],
+ bo:[['균열의 시작','2017년 영풍의 지배구조 개편으로 순환출자 고리 하나가 끊어지면서 장씨 일가의 영풍 지배력은 강화되고 최씨 일가의 영향력은 상대적으로 줄었다. 이 시점부터 계열 분리설이 나오기 시작했다.'],['본격화','3세 최윤범 회장 체제에서 고려아연이 제3자 배정 유상증자 등으로 우군 지분을 늘리며 독립 의지를 보이자 영풍이 소송으로 대응했다. 2024년 9월 영풍이 사모펀드 MBK파트너스와 주주간계약을 맺고 공동으로 의결권을 행사하기로 하면서 공개매수 경쟁이 벌어졌다.'],['전개','2025년 1월 임시주총에서 고려아연 측은 해외 손자회사를 통해 영풍 지분을 취득하는 방식으로 상법상 상호주 관계를 만들어 영풍의 의결권을 무력화했고 이사 선임에서 승리했다. 2025년 3월 7일 법원은 영풍 측 가처분을 일부 인용해 집중투표제 도입만 효력을 유지하고 영풍의 의결권을 되살렸다. 그러자 고려아연은 3월 28일 정기주총 직전 영풍 지분을 호주 자회사(SMH)로 옮겨 다시 의결권을 제한했고, 이 조치는 2026년 4월 대법원 가처분 재항고 기각으로 적법성이 인정됐다. 반면 2026년 11월 12일 서울중앙지법은 본안 소송에서 2025년 3월 정기주총 결의를 취소하라고 판결해, 법적 판단이 엇갈린 채 분쟁이 이어지고 있다. 공정위는 이 순환출자 형성이 공정거래법 위반인지 심사에 착수했다.'],['2026년 주총','2026년 3월 24일 정기주총(집중투표 의무화 후 첫 주총)에서 최윤범 회장 측이 이사회 과반을 유지(9:5)했으나 격차는 11:4에서 좁혀졌다. 2026년 9월 9일 임시주총에서 회사 측 감사위원 후보가 선임되며 이사회는 12:7로 재편됐다. 양측은 차기 정기주총에서 다시 격돌할 전망이다.'],['핵심 교훈','① 동업은 "경영은 한쪽, 지분은 다른 쪽"이라는 비대칭 구조에서 반드시 흔들린다. ② 한쪽이 독립을 시도하는 순간이 분쟁의 시작점이다. ③ 계약서 없는 신뢰 관계는 3세대를 넘기지 못한다. ④ 분쟁이 시작되면 사모펀드가 반드시 개입하고, 그 순간 가문 간 문제가 자본시장 전면전으로 바뀐다.']],
+ imp:'동업 관계는 분쟁이 시작되기 전, 각자 경영하는 법인이 정해져 있을 때 정리하는 것이 비용이 가장 적다. 정리를 미루면 다음 세대에서 사모펀드가 개입한 자본시장 전면전으로 번진다.',
+ charts:[{t:'compare', title:'고려아연 이사회 구도 변화', unit:'명', s:['최윤범 측','영풍·MBK 측'], data:[['2026.3 주총 전',11,4],['2026.3 정기주총 후',9,5],['2026.9 임시주총 후',12,7]], note:'지디넷·더팩트 보도 기준'}],
+ ev:[[1949,null,'창업','장병희·최기호, 영풍기업사 공동 설립'],[1974,8,'창업','고려아연 공동 설립'],[2017,null,'지분변동','영풍 지배구조 개편 — 순환출자 고리 해소, 계열분리설 대두'],[2022,12,'경영승계','최윤범 고려아연 회장 취임'],[2023,null,'지분변동','제3자 배정 유상증자 등 우군 확보, 영풍 소송 대응'],[2024,9,'분쟁','영풍–MBK 주주간계약, 공개매수 경쟁 개시'],[2025,1,'분쟁','임시주총 — 상호주 형성으로 영풍 의결권 제한'],[2025,3,'소송','법원 가처분 일부 인용(집중투표제만 유지, 영풍 의결권 부활)'],[2025,3,'분쟁','정기주총 — SMH 통해 영풍 의결권 재차 제한'],[2026,4,'소송','대법원, 영풍 의결권 행사 허용 가처분 재항고 기각'],[2026,11,'소송','서울중앙지법, 2025.3 정기주총 결의 취소 판결(영풍 승소)'],[2026,3,'분쟁','정기주총 이사회 9:5(최윤범 측 과반 유지)'],[2026,9,'분쟁','임시주총 감사위원 선임 — 이사회 12:7']],
+ links:[...std('고려아연','https://www.koreazinc.co.kr'),['영풍 홈페이지','https://www.ypzinc.co.kr'],['지디넷: 2026 정기주총 경영권 사수','https://zdnet.co.kr/view/?no=20260324175428'],['더팩트: 이사회 12대7 재편(2026.9)','https://news.tf.co.kr/read/ogmeta/2363823.htm'],['뉴시스: 법원 가처분 일부 인용(2025.3)','https://www.newsis.com/view/NISX20250307_0003090034'],['법률신문: 대법원 의결권 제한 적법(2026.4)','https://www.lawtimes.co.kr/news/articleViewAmp.html?idxno=218777'],['법률신문: 2025.3 주총 결의 취소 판결(2026.11)','https://www.lawtimes.co.kr/news/articleView.html?idxno=229312']]
+});
+
+DATA.push({
+ id:'lg-gs', no:23, n:'LG · GS (구씨-허씨)', r:'KR', cat:'case', ci:[['LG','lg.co.kr','#a50034'],['GS','gs.co.kr','#00a0e2']], color:'#6b2f8a',
+ hl:'동업 관계를 분쟁 없이 끝낸 국내 최고의 벤치마크', types:['동업 해체','분할·계열분리형'],
+ pre:'구인회·허만정 동업 (1947)', suc:'LG(구씨) / GS(허씨)',
+ sum:['1947년 창업 이래 구씨와 허씨 두 가문이 약 57년간 동업 관계를 유지.','경영은 구씨가, 재무·지원은 허씨가 맡는 역할 분담이 오래 지속.'],
+ bo:[['정리 방식','2004~2005년 LG그룹에서 GS그룹을 분리했다. 정유·유통·건설 부문을 GS로 떼어내고, 두 가문이 서로 보유한 지분을 정리해 완전한 별도 기업집단으로 독립시켰다.'],['성공 요인','① 분리 대상 사업이 명확히 구분돼 있었다. ② 창업 세대가 아니라 2~3세대가 협상 주체였고, 감정보다 실리가 앞섰다. ③ 분리 이후 상호 거래·경쟁을 최소화했다. ④ "아름다운 이별"이라는 서사를 양측이 공유해 여론 부담을 줄였다.']],
+ imp:'동업 정리는 반드시 분쟁으로 끝나지 않는다. 다만 성공하려면 (i) 나눌 사업 단위가 물리적으로 분리 가능해야 하고, (ii) 양측이 각자 독립 후에도 생존 가능한 규모여야 하며, (iii) 협상이 감정 대립으로 넘어가기 전에 시작해야 한다.',
+ charts:[{t:'gantt', title:'구씨·허씨 동업 기간', data:[['동업(LG)',1947,2004],['분리 작업',2004,2005],['LG / GS 독립',2005,2026]]}],
+ ev:[[1947,1,'창업','구인회·허만정 동업 창업'],[2004,7,'분할','GS홀딩스 설립 — 정유·유통·건설 분리'],[2005,null,'계열분리','GS그룹 공식 계열분리, 상호 지분 정리']],
+ links:[['LG','https://www.lg.co.kr'],['GS','https://www.gs.co.kr'],['위키백과: GS그룹',W('GS그룹')],['네이버 뉴스: LG GS 분리',NV('LG GS 계열분리 2005')]]
+});
+
+DATA.push({
+ id:'lg-lx', no:24, n:'LG · LX (구본준 계열분리)', r:'KR', cat:'case', ci:[['LX','lxholdings.co.kr','#9b1b30']], color:'#9b1b30',
+ hl:'계열분리의 표준 절차를 그대로 보여주는 최신 실행 사례', types:['분할·계열분리형','친족분리 요건'],
+ pre:'LG그룹', suc:'구본준 (LX홀딩스)',
+ sum:['2021년 구본준 고문이 LG상사·LG하우시스·실리콘웍스 등을 이끌고 LX홀딩스를 설립해 분리.','2022년 공정위가 LX홀딩스 등 12개사에 대해 친족독립경영(친족분리)을 인정.'],
+ bo:[['인정 요건','공정위는 양측이 서로의 계열사 주식을 상장사 3% 미만, 비상장사 10%(임원 관련은 15%) 미만으로 보유하고 있다는 점 등 시행령상 요건을 모두 충족했다고 판단했다. 사명과 브랜드도 LG에서 LX로 바꿔 독립 경영 체제를 갖췄다.'],['사후관리','친족분리 이후에도 3년간 요건 충족 여부를 점검받고, 동일인 측과의 거래 현황 자료를 제출해야 한다. 요건이 깨지면 분리가 취소될 수 있다.']],
+ imp:'"계열분리"는 선언이 아니라 요건 심사를 통과해야 하는 행정 절차다. 계열을 완전히 독립시키려면 (i) 상호 지분율 축소, (ii) 거래의존도 관리, (iii) 브랜드·조직 분리라는 세 가지를 동시에 준비해야 한다.',
+ charts:[{t:'bar', title:'친족분리 상호 보유 지분 상한 (공정거래법 시행령)', unit:'% 미만', data:[['상장사',3],['비상장사',10],['임원독립경영(비상장)',15]]}],
+ ev:[[2021,5,'분할','LX홀딩스 출범(LG 인적분할)'],[2022,null,'계열분리','공정위, LX 12개사 친족분리 인정'],[2025,null,'규제','친족분리 3년 사후관리 기간 종료 시점']],
+ links:[...std('LX그룹','https://www.lxholdings.co.kr')]
+});
+
+DATA.push({
+ id:'samsung-split', no:25, n:'삼성家 계열분리 (CJ·신세계·한솔)', r:'KR', cat:'case', ci:[['CJ','cj.net','#ef3e33'],['신세계','shinsegae.com','#c8102e'],['한솔','hansol.com','#00653b']], color:'#3b4b6b',
+ hl:'창업주 사후 형제·자매별로 그룹을 쪼갠 1세대 모델', types:['분할·계열분리형','상속분쟁'],
+ pre:'故 이병철 창업주 (1987 별세)', suc:'CJ(이맹희·이재현)·신세계(이명희)·한솔(이인희)',
+ sum:['故 이병철 창업주 사후 삼성에서 CJ(이맹희·이재현), 신세계(이명희), 한솔(이인희) 등이 순차적으로 분리돼 각각 독립 기업집단이 됨.'],
+ bo:[['특징','분리 자체는 성공했으나, 이후 이맹희 씨가 이건희 회장을 상대로 상속재산 소송을 제기하는 등 후유증이 있었다. 형제간 감정과 별개로 법인은 이미 나뉘어 있었기 때문에 사업에는 큰 타격이 없었다.']],
+ imp:'법인을 먼저 분리해 두면 나중에 가족 분쟁이 생겨도 회사가 흔들리지 않는다. 반대로 분리하지 않고 지분만 나눠두면(한진·아워홈) 가족 분쟁이 곧바로 회사 위기가 된다.',
+ charts:[],
+ ev:[[1987,11,'상속','이병철 창업주 별세'],[1991,null,'계열분리','한솔(전주제지)·신세계 분리 착수'],[1996,null,'계열분리','CJ(제일제당) 분리 완료'],[1997,4,'계열분리','신세계 공식 계열분리'],[2012,2,'소송','이맹희, 이건희 상대 상속재산 소송'],[2014,2,'소송','상속소송 종결']],
+ links:[['위키백과: 범삼성가',W('범삼성가')],['나무위키: 범삼성가',NW('범삼성가')],['네이버 뉴스: 삼성가 계열분리',NV('삼성 계열분리 CJ 신세계 한솔')]]
+});
+
+DATA.push({
+ id:'hanmi', no:26, n:'한미약품 (한미사이언스)', r:'KR', cat:'case', ci:[['한미','hanmi.co.kr','#e60012']], color:'#d6001c',
+ hl:'상속세 재원 문제가 직접 경영권 분쟁을 일으킨 대표 사례', types:['상속세 촉발','가족분쟁','외부자본 캐스팅보트'],
+ pre:'故 임성기 회장 (2020 별세)', suc:'송영숙·임주현(모녀) vs 임종윤·임종훈(형제)',
+ sum:['2020년 창업주 故 임성기 회장 별세로 약 5,400억 원 규모의 상속세 발생.','유족은 5년간 6회 분납을 선택, 지분은 송영숙 회장과 세 자녀가 2:1:1:1 비율로 상속.'],
+ bo:[['분쟁','재원 마련을 위해 모친 송영숙 회장과 장녀 임주현 부회장이 2024년 초 OCI그룹과의 통합을 추진하자, 장남 임종윤·차남 임종훈 형제가 반대하며 분쟁이 시작됐다. 2024년 3월 주총에서 형제 측이 이사회 과반을 차지하며 통합은 무산됐다.'],['역전','개인 최대주주인 신동국 한양정밀 회장과 사모펀드 라데팡스파트너스가 모녀 측과 연합해 이른바 4인 연합을 형성하면서 지분 우위가 뒤집혔다. 형제 측은 상속세 납부와 주식담보 부담으로 지분을 계속 매각해야 했고, 2024년 말 임종윤 이사가 지분 5%를 4인 연합에 매도하며 사실상 승부가 갈렸다. 2025년 2월 13일 차남 임종훈 대표가 사임하고 송영숙 회장이 한미사이언스 대표로 복귀하면서 1년여의 분쟁이 모녀 측 승리로 종결됐다.'],['핵심 교훈','① 상속세 재원 계획이 없으면 상속 자체가 분쟁의 씨앗이 된다. ② 지분을 팔아야 하는 쪽은 시간이 갈수록 반드시 진다. ③ 가족 내 이견이 생기면 외부 자본(FI, 사모펀드, 개인 대주주)이 즉시 캐스팅보트를 쥔다.']],
+ imp:'승계 설계의 1순위는 지분 배분이 아니라 "세금을 어떤 현금으로 낼 것인가"다. 이것을 먼저 풀지 않으면 나머지 설계는 무의미해진다.',
+ charts:[{t:'pie', title:'故 임성기 지분 상속 비율 (2:1:1:1)', unit:'%', data:[['송영숙(배우자)',40],['임종윤',20],['임주현',20],['임종훈',20]], total:100, note:'비율 2:1:1:1을 백분율로 환산'}],
+ ev:[[2020,8,'상속','임성기 창업주 별세 — 상속세 약 5,400억 원(5년 6회 분납)'],[2024,1,'합병','모녀 측 OCI그룹과 통합 발표'],[2024,3,'분쟁','주총 형제 측 이사회 과반 — 통합 무산'],[2024,7,'분쟁','신동국 회장, 모녀 측 지지 — 3인 연합'],[2024,12,'분쟁','라데팡스 합류로 4인 연합 형성, 임종윤 지분 약 5% 매도'],[2025,2,'경영승계','임종훈 대표 사임, 송영숙 회장 대표 복귀 — 분쟁 종결']],
+ links:[...std('한미사이언스','https://www.hanmi.co.kr'),['뉴데일리: 송영숙 대표 선임, 분쟁 종식','https://biz.newdaily.co.kr/site/data/html/2025/02/13/2025021300335.amp.html'],['데일리팜: 1년 전쟁과 극적 화해','https://www.dailypharm.com/user/news/8427']]
+});
+
+DATA.push({
+ id:'nexon', no:27, n:'넥슨 (NXC)', r:'KR', cat:'case', ci:[['넥슨','nexon.com','#0c2340']], color:'#1a3a6b',
+ hl:'비상장 주식 물납 — 정부가 지주회사 2대주주가 된 사례', types:['물납','상속세 촉발'],
+ pre:'故 김정주 창업자 (2022 별세)', suc:'유정현·자녀',
+ sum:['2022년 창업자 故 김정주 회장 별세 후 유족에게 6조 원대 상속세 부과.','유족은 현금 대신 지주회사 NXC 주식으로 물납, 2023년 2월 기획재정부가 NXC 지분 약 29.3%를 보유한 2대주주가 됨.','국세청은 물납된 주식 가치를 약 4조 7,000억 원으로 결정.'],
+ bo:[['이후','정부는 캠코에 위탁해 이 지분 매각을 여러 차례 시도했으나 모두 무산됐고, 2026년 들어 국부펀드 편입 등 장기 보유 방안이 거론되고 있다. 물납으로 유족 지분은 98.64%에서 69.34%로 줄었지만 경영권에는 영향이 없었다. 경영권이 따라오지 않는 비상장 소수지분이라 시장성이 없고, 최대주주 주식 평가 시 할증이 적용돼 가격이 높다는 점이 원인으로 지적됐다.'],['핵심 교훈','① 물납은 최후의 수단이지 절세 전략이 아니다. ② 비상장 회사에서 물납을 하면 국가가 주주로 들어오고, 그 지분이 언제 누구에게 팔릴지 통제할 수 없다. ③ 유족은 경영권을 지켰지만 회사는 매각 불확실성을 수년간 안게 됐다.']],
+ imp:'비상장 법인의 주식 가치가 크고 배당 여력이 제한적이면 물납 시나리오가 현실이 된다. 비상장 주식 평가액을 미리 산정해 두는 것이 승계 설계의 출발점이다.',
+ charts:[{t:'bar', title:'기획재정부 NXC 지분 (물납)', unit:'%', data:[['정부(기재부)',29.3]], max:100},{t:'bar', title:'상속세 vs 물납 주식 평가액', unit:'조원', data:[['상속세(6조 원대)',6],['물납 주식 평가액',4.7]]}],
+ ev:[[1994,12,'창업','김정주, 넥슨 창업'],[2022,2,'상속','김정주 별세 — 6조 원대 상속세'],[2023,2,'세금','NXC 지분 29.3% 물납, 기재부 2대주주'],[2023,12,'매각','캠코 공개매각 — 1·2차 유찰'],[2025,8,'매각','NXC 지분 매각 3번째 무산'],[2026,1,'기타','물납 지분 국부펀드 편입 검토']],
+ links:[...std('NXC','https://www.nexon.com'),['뉴데일리: NXC 29.3% 물납','https://biz.newdaily.co.kr/site/data/html/2023/06/01/2023060100093.html'],['헤럴드경제: NXC 매각 세 번째 유찰','https://www.heraldk.com/article/2025082615563805613'],['CEO스코어: 국부펀드 편입 움직임','https://www.ceoscoredaily.com/page/view/2026011314031181148']]
+});
+
+DATA.push({
+ id:'ourhome', no:28, n:'아워홈', r:'KR', cat:'case', ci:[['아워홈','ourhome.co.kr','#e2231a']], color:'#e2231a',
+ hl:'10년 남매 분쟁의 종착지 — 가족 전원이 회사를 잃은 사례', types:['남매분쟁','매각·포기형','교착 지분'],
+ pre:'故 구자학 회장', suc:'(한화그룹 인수)',
+ sum:['창업주 故 구자학 회장의 4남매가 나이순으로 4:2:2:2 비율로 지분 보유.','어느 한 명도 단독 과반이 되지 못하는 구조.'],
+ bo:[['전개','2016년 이후 남매들이 이합집산하며 분쟁이 반복됐다. 2021년에는 세 자매가 연합해 장남을 이사회에서 축출했고, 이후 연합 구도가 뒤집혀 장남·장녀 연합이 막내를 밀어냈다.'],['결말','2025년 장남·장녀 측이 보유 지분을 한화그룹에 매각했다. 막내 측이 정관상 우선매수권을 주장하며 대응했으나 이사회 승인 문제 등으로 실효를 거두지 못했고, 2025년 5월 한화호텔앤드리조트가 8,695억 원에 지분 58.62%를 확보해 경영권을 가져갔다. 창업 가문은 경영권을 잃었고, 매각에 반대한 막내 구지은 전 부회장의 지분(약 20%)만 남았다.'],['핵심 교훈','① 4:2:2:2 같은 "누구도 과반이 아닌" 지분 구조는 영구적 불안정 상태다. ② 정관에 우선매수권을 넣어둬도 이사회를 상대가 장악하면 무력화될 수 있다. 권리는 행사 절차까지 함께 설계해야 한다. ③ 가족이 이길 수 없다고 판단하면 결국 외부에 파는 것이 합리적 선택이 되고, 그 순간 가업은 끝난다.']],
+ imp:'50:50 구조는 4:2:2:2보다 더 위험할 수 있다. 다수 연합이 형성될 여지조차 없어 완전한 교착(deadlock)이 되기 때문이다. 교착 해소 조항이 반드시 필요하다.',
+ charts:[{t:'pie', title:'4남매 지분 비율 (4:2:2:2)', unit:'%', data:[['장남',40],['장녀',20],['차녀',20],['막내',20]], total:100, note:'비율을 백분율로 환산한 개념값'},{t:'bar', title:'한화그룹 인수 지분', unit:'%', data:[['한화호텔앤드리조트(2025)',58.62]], max:100}],
+ ev:[[2000,null,'창업','LG유통 식품서비스 부문 분리, 아워홈 설립'],[2016,null,'분쟁','남매 경영권 분쟁 시작'],[2021,6,'분쟁','세 자매 연합, 장남 이사회 축출'],[2024,null,'분쟁','장남·장녀 연합, 막내 축출'],[2025,2,'매각','한화호텔앤드리조트, 58.62% 8,695억 원 인수 계약(구본성·구미현 측)'],[2025,5,'매각','거래 종결 — 한화 계열 편입, 구지은 지분 약 20%는 잔존']],
+ links:[...std('아워홈','https://www.ourhome.co.kr'),['딜사이트: 한화, 아워홈 인수 완료','https://dealsite.co.kr/articles/141491'],['한국경제: 지분 58.62% 인수 계약','https://www.hankyung.com/article/2025021185351']]
+});
+
+DATA.push({
+ id:'namyang', no:29, n:'남양유업', r:'KR', cat:'case', ci:[['남양유업','namyangi.com','#003da5']], color:'#003da5',
+ hl:'매각 번복이 부른 경영권 상실과 거액 배상', types:['매각·포기형','계약 리스크'],
+ pre:'홍원식 회장 일가', suc:'(한앤컴퍼니)',
+ sum:['2021년 5월 홍원식 회장 일가가 사모펀드 한앤컴퍼니에 지분 약 53%를 3,100억 원에 매각하는 계약 체결.','임시주총을 연기한 데 이어 같은 해 9월 계약 해제를 통보.'],
+ bo:[['결과','한앤컴퍼니가 주식양도 이행 소송을 제기해 2022년 1심 승소, 2024년 대법원에서 확정됐다. 오너 일가는 경영권을 상실했고, 2025년 11월에는 인수 지연으로 인한 기업가치 훼손에 대해 660억 원을 배상하라는 판결까지 받았다.'],['핵심 교훈','① 주식매매계약(SPA)은 서명하면 되돌릴 수 없다. "조건이 마음에 안 든다"는 사후 판단으로 이행을 거부하면 경영권도 잃고 손해배상까지 부담한다. ② 오너 개인의 판단 번복이 회사 전체의 리스크가 된다.']],
+ imp:'지분 정리 협상은 최종 서명 전 단계에서 모든 조건을 확정해야 한다. 특수관계인 간에 지분을 사고파는 거래라면 가격 산정 방식, 지급 조건, 이행 담보를 계약서에 명시해야 한다.',
+ charts:[{t:'bar', title:'매각 계약 vs 배상 판결', unit:'억원', data:[['매각 대금(2021)',3100],['손해배상 판결(2025.11)',660]]}],
+ ev:[[1964,3,'창업','홍두영, 남양유업 창업'],[2021,5,'매각','홍원식 일가, 한앤컴퍼니에 53% 3,100억 원 매각 계약'],[2021,7,'분쟁','임시주총 연기 — 거래 이행 지연'],[2021,9,'분쟁','홍원식 측 매매계약 해제 통보'],[2022,9,'소송','한앤컴퍼니 1심 승소'],[2024,1,'소송','대법원 확정 — 오너 일가 경영권 상실'],[2025,11,'소송','인수 지연 손해배상 1심 — 홍원식 전 회장 660억 원 배상 판결(일부 승소)']],
+ links:[...std('남양유업','https://www.namyangi.com'),['경향신문: 660억 배상 판결','https://www.khan.co.kr/article/202511271108001/'],['YTN: 대법원 최종 패소(2024.1)','https://www.ytn.co.kr/_ln/0103_202401041038386538']]
+});
+
+DATA.push({
+ id:'kkpc', no:30, n:'금호석유화학', r:'KR', cat:'case', ci:[['금호석유화학','kkpc.com','#e4002b']], color:'#b0001e',
+ hl:'조카의 난 — 개인 최대주주와 경영진의 5년 대치', types:['방계 분쟁','소유·경영 불일치'],
+ pre:'故 박정구 회장 (형)', suc:'박찬구 회장 측 vs 박철완 전 상무',
+ sum:['故 박정구 회장의 장남 박철완 전 상무가 개인 기준 최대주주(약 9~10%)였으나, 회사를 경영하는 것은 숙부 박찬구 회장.','소유와 경영이 어긋난 전형적 구조.'],
+ bo:[['전개','2021년 박철완 전 상무가 주주제안으로 표 대결에 나섰으나 패배하고 회사에서 해임됐다. 이후 2022년·2024년에도 주주제안과 행동주의 펀드 연대를 시도했으나 모두 부결됐다.'],['현재','박찬구 회장 측(회장·아들·딸)이 지분을 꾸준히 늘리고 박철완 전 상무 측 가족은 지분을 처분하면서 격차가 벌어져, 2025~2026년에는 사실상 분쟁이 종결 수순에 접어들었다는 평가다.'],['핵심 교훈','① 개인 최대주주라도 특수관계인 합산 지분과 이사회를 확보하지 못하면 이기지 못한다. ② 분쟁은 5년 이상 끌 수 있고, 그동안 회사는 매년 주총마다 소모전을 치른다. ③ 방계 상속인의 지분이 남아 있으면 언젠가 반드시 문제가 된다.']],
+ imp:'방계 상속인(조카 등)의 지분과 지위를 어떻게 정리할 것인지가 실무상 중요한 변수다. 소액이라도 방치하면 향후 표 대결의 캐스팅보트가 될 수 있다.',
+ charts:[],
+ ev:[[2011,null,'계열분리','금호아시아나에서 분리'],[2021,3,'분쟁','박철완 주주제안 표대결 패배 → 해임'],[2022,3,'분쟁','주주제안 재차 부결'],[2024,3,'분쟁','행동주의 펀드 연대 주주제안 부결'],[2026,null,'지분변동','박찬구 측 지분 확대 — 분쟁 종결 수순']],
+ links:[...std('금호석유화학','https://www.kkpc.com')]
+});
+
+DATA.push({
+ id:'kyobo', no:31, n:'교보생명', r:'KR', cat:'case', ci:[['교보생명','kyobo.com','#00a651']], color:'#00a651',
+ hl:'주주간계약(풋옵션)이 7년간 경영을 묶어버린 사례', types:['주주간계약 리스크','FI 분쟁'],
+ pre:'신창재 회장', suc:'(금융지주 전환 재개)',
+ sum:['2012년 어피니티 컨소시엄 등 재무적투자자가 교보생명 지분 24%를 1조 2,000억 원에 인수.','일정 기한까지 IPO를 하지 못하면 풋옵션을 행사할 수 있다는 주주간계약을 체결.'],
+ bo:[['분쟁','IPO가 무산되자 2018년 FI가 풋옵션을 행사했고, 신창재 회장 측은 행사가격이 과도하다며 거부했다. 국제상업회의소(ICC) 중재와 국내 소송이 병행되며 7년간 이어졌다.'],['결말','2024년 12월 ICC 2차 중재판정 이후, 2025년 3월 7일 어피니티(9.05%)와 GIC(4.50%)가 보유 지분 13.55%를 주당 23만 4,000원에 SBI그룹·신한투자증권 등이 만든 SPC에 매각하면서 분쟁이 일단락됐다. 매각 단가는 2012년 투자 원금(주당 24만 5,000원)보다 낮았다. 신 회장 측 우호 지분은 최대 55%대로 높아졌으나, IMM PE·EQT 등 다른 FI 지분 문제는 남아 있다. 이로써 미뤄져 있던 금융지주사 전환 작업이 재개될 수 있게 됐다.'],['핵심 교훈','① 주주간계약의 풋옵션은 회사가 아니라 대주주 개인의 채무가 될 수 있고, 금액이 크면 경영 전체를 인질로 만든다. ② "언제까지 IPO"처럼 통제 불가능한 조건을 계약에 넣으면 안 된다. ③ 행사가격 산정 방식이 불명확하면 분쟁이 수년간 이어진다.']],
+ imp:'지분 정리 거래에 옵션 구조(콜·풋)를 넣는다면, 가격 산정 공식과 평가기관 선정 방법을 계약서에 구체적으로 못박아야 한다. "협의하여 정한다"는 문구는 분쟁의 예약이다.',
+ charts:[{t:'bar', title:'재무적투자자(FI) 지분', unit:'%', data:[['2012 인수(FI 컨소시엄)',24],['2025 매각(어피니티·GIC)',13.55]], max:30}],
+ ev:[[1958,8,'창업','신용호, 대한교육보험 창업'],[2012,9,'지분변동','어피니티 컨소시엄 24% 1.2조 원 인수(풋옵션 계약)'],[2018,10,'분쟁','FI 풋옵션 행사 — 신창재 측 거부'],[2019,3,'소송','ICC 중재 신청·국내 소송 병행'],[2021,9,'소송','ICC 1차 판정 — 신 회장 풋옵션 매수 의무 불인정'],[2024,12,'소송','ICC 2차 중재판정'],[2025,3,'매각','어피니티·GIC 13.55% 주당 23.4만 원에 매각 — 일단락']],
+ links:[...std('교보생명','https://www.kyobo.com'),['이투데이: 풋옵션 분쟁 마무리 수순','https://www.etoday.co.kr/news/view/2450796'],['딜사이트: 어피너티와 풋옵션 분쟁 해소','https://dealsite.co.kr/articles/137844']]
+});
+
+DATA.push({
+ id:'daewoong', no:32, n:'대웅 (대웅제약)', r:'KR', cat:'case', ci:[['대웅','daewoong.co.kr','#f47920']], color:'#e06d10',
+ hl:'공익재단을 지배구조의 축으로 활용한 중견그룹 사례', types:['재단 활용형'],
+ pre:'故 윤영환 명예회장', suc:'오너 2세 (재단 이사장)',
+ sum:['2026년 기준 대웅재단은 지주사 ㈜대웅 지분 약 9.98%와 대웅제약 지분 약 8.62% 보유.','창업주 故 윤영환 명예회장이 2014년 5월 보유 주식 전량(800억 원대)을 대웅재단·석천대웅재단 등에 출연하면서 재단 지분율이 크게 높아짐(㈜대웅 2.49% 추가 출연).'],
+ bo:[['작동 방식','지주사 최대주주(11%대)인 오너 2세 윤재승 CVO가 대웅재단 이사장을 맡아 재단을 통해 영향력을 유지한다. 2018년 경영 일선에서 물러났던 시기에도 재단 이사직은 유지했다.'],['성립 조건','대웅은 상호출자제한기업집단이 아니므로 공익법인 지분 보유 한도가 5%가 아닌 10%(성실공익법인 요건 충족 시)까지 열려 있다. 이 점이 대기업집단과 결정적으로 다르다.']],
+ imp:'대기업집단에 속하지 않는 중견기업에게 재단은 여전히 실효성 있는 카드다. 다만 지분 한도, 의결권 행사 여부, 사후관리 의무를 정확히 계산해야 한다.',
+ charts:[{t:'bar', title:'대웅재단 보유 지분 (2026)', unit:'%', data:[['㈜대웅',9.98],['대웅제약',8.62],['공익법인 한도(중견·성실공익)',10]], max:12}],
+ ev:[[1945,null,'창업','대한비타민(대웅 전신) 설립'],[1966,null,'경영승계','윤영환, 대한비타민 인수'],[1978,null,'기타','대웅제약으로 사명 변경'],[1984,null,'기타','대웅재단 설립'],[2014,5,'지분변동','윤영환 명예회장, 보유 주식 전량 재단 등에 출연'],[2014,null,'경영승계','윤재승 회장 취임'],[2018,null,'경영승계','윤재승 회장 퇴진, 전문경영인 체제(재단 이사장 유지)']],
+ links:[...std('대웅제약','https://www.daewoong.co.kr'),['데일리팜: 제약사의 재단 활용법','https://www.dailypharm.com/user/news/4620'],['데일리팜: 윤영환 회장 보유 주식 사회 환원(2014)','https://www.dailypharm.com/user/news/139049']]
+});
+
+DATA.push({
+ id:'yuhan', no:33, n:'유한양행 (대조군)', r:'KR', cat:'case', ci:[['유한양행','yuhan.co.kr','#00843d']], color:'#00843d',
+ hl:'재단이 진짜 최대주주인 유일한 모델', types:['재단 소유형','전문경영인'],
+ pre:'故 유일한 박사 (1971 별세)', suc:'유한재단 · 전문경영인',
+ sum:['유한재단이 유한양행 보통주 약 15.8%를 보유한 최대주주.','창업주 유일한 박사가 사재를 모두 공익법인에 귀속시켰고, 가족은 경영에서 배제.'],
+ bo:[['의미','국내에서 공익법인이 실질적 최대주주인 거의 유일한 상장 제약사다. 다른 대부분의 기업재단이 오너 지배력의 보조 장치로 쓰이는 것과 뚜렷이 구분된다.']],
+ imp:'재단 승계는 두 갈래로 갈린다. (i) 가족 지배를 유지하기 위한 도구, (ii) 가족 지배를 끝내고 회사를 영속시키기 위한 도구. 어느 쪽을 원하는지 먼저 정해야 제도 설계가 달라진다.',
+ charts:[{t:'bar', title:'유한재단 유한양행 보통주 지분', unit:'%', data:[['유한재단(최대주주)',15.8]], max:30}],
+ ev:[[1926,12,'창업','유일한, 유한양행 창업'],[1969,null,'경영승계','전문경영인 체제 도입'],[1971,3,'상속','유일한 별세 — 전 재산 공익 환원']],
+ links:[...std('유한양행','https://www.yuhan.co.kr')]
+});
+
+DATA.push({
+ id:'daesung', no:34, n:'대성그룹 (★동종업계)', r:'KR', cat:'case', star:true, ci:[['대성','daesung.co.kr','#e60012'],['서울도시가스','seoulgas.co.kr','#0072bc'],['대성에너지','daesungenergy.com','#0058a3']], color:'#7a1f2b',
+ hl:'도시가스 3형제 분할 — "사전 계획된 분리"로 알려졌으나 실제로는 10년 분쟁', types:['분할·계열분리형','형제분쟁','★동종업계'],
+ pre:'故 김수근 명예회장 (2001 별세)', suc:'김영대(대성산업)·김영민(서울도시가스)·김영훈(대성에너지)',
+ sum:['창업주 故 김수근 명예회장 별세(2001년) 후 그룹이 3개 소그룹으로 재편.','장남 김영대는 대성산업(현 대성합동지주) 계열, 차남 김영민은 서울도시가스 계열, 삼남 김영훈은 대구도시가스(현 대성홀딩스·대성에너지) 계열.','표면적으로는 사업 단위별 분리 승계.'],
+ bo:[['1차 분쟁','분리 과정에서 장남 측이 보유하던 서울도시가스·대구도시가스 지분을 동생들에게 시가의 2~3배 프리미엄을 붙여 넘기겠다고 하면서 갈등이 시작됐다. 결국 시가 매각으로 정리되며 소송이 취하됐다.'],['2차 분쟁','2006년 모친 별세 시 대성산업 주식과 부동산을 둘러싼 유산 분배 이견이 재발했고, 최종 합의까지 2년이 더 걸렸다.'],['3차 분쟁 — 상호(社名) 소송','삼남이 2009년 대성홀딩스를 먼저 상장하자 2010년 장남이 대성지주로 상장했고, 삼남이 상호사용금지 소송을 제기해 승소했다. 장남 측은 사명을 대성합동지주로 바꿔야 했다.'],['계열분리의 미완','3형제가 20년 넘게 사실상 독립 경영을 해왔음에도, 상장사인 대성홀딩스가 서울도시가스 지분을 보유하는 등 교차 지분이 남아 법적 계열분리 요건을 충족하지 못한 기간이 길었다. "따로 경영한다"와 "법적으로 분리됐다"는 전혀 다른 문제라는 점을 가장 선명하게 보여준다.']],
+ imp:'① 도시가스업은 공급권역이 지역별로 나뉘어 있어 사업 단위 분리가 상대적으로 용이한 업종이다(대성은 서울·대구로 권역이 갈림). ② 그러나 분리 자체보다 "지분을 어떤 가격에 넘기느냐"가 실제 분쟁의 원인이었다. 가격 산정 방식을 사전에 합의하지 않으면 분할 계획이 있어도 소송으로 간다. ③ 브랜드·사명 사용권도 분할 협상 항목에 반드시 포함시켜야 한다.',
+ charts:[{t:'steps', title:'대성 3형제 분할 후 분쟁 3단계', data:['1차: 지분 이전가격(시가 2~3배 요구) → 시가 정리','2차: 2006 모친 유산 분배 → 2년 협상','3차: 2009~2010 상호 소송 → 대성합동지주로 변경','미완: 교차 지분으로 법적 계열분리 지연']}],
+ ev:[[1947,null,'창업','김수근, 대성산업공사 창업'],[2001,2,'상속','김수근 별세 — 3형제 3개 소그룹 재편'],[2001,null,'분쟁','1차: 도시가스 지분 이전가격 분쟁 → 시가 매각으로 정리'],[2006,null,'분쟁','2차: 모친 별세 유산 분배 분쟁(2년)'],[2009,null,'기타','삼남, 대성홀딩스 상장'],[2010,null,'소송','3차: 장남 대성지주 상장 → 상호사용금지 소송, 삼남 승소'],[2011,null,'기타','장남 측 사명 대성합동지주로 변경']],
+ links:[['대성그룹','https://www.daesung.co.kr'],['서울도시가스','https://www.seoulgas.co.kr'],['대성에너지','https://www.daesungenergy.com'],['위키백과: 대성그룹',W('대성그룹')],['나무위키: 대성그룹',NW('대성그룹')],['네이버 뉴스: 대성 형제 분쟁',NV('대성 3형제 분쟁 도시가스')]]
+});
+
+DATA.push({
+ id:'kolmar', no:35, n:'한국콜마 (콜마그룹)', r:'KR', cat:'case', ci:[['콜마','kolmar.co.kr','#00539b']], color:'#00539b',
+ hl:'생전 증여 후 남매가 사업부를 나눠 맡았다가 벌어진 "남매의 난 → 부자의 난"', types:['역할분담형','생전 증여','가족분쟁'],
+ pre:'윤동한 창업 회장', suc:'윤상현 부회장 (장남)',
+ sum:['윤동한 창업 회장이 2019년 12월 장남 윤상현 부회장에게 지주사 콜마홀딩스 주식 230만 주(무상증자 반영 시 460만 주)를 증여.','장남이 최대주주가 되어 2024년 콜마홀딩스 대표이사에 오름.','장남이 한국콜마·콜마홀딩스를, 차녀 윤여원 대표가 콜마비앤에이치(건강기능식품)를 맡는 분담 구조.'],
+ bo:[['분쟁 발단','2025년 4월 25일 콜마홀딩스가 콜마비앤에이치의 실적 부진과 주가 하락을 이유로 이사회 개편을 요구하면서 갈등이 표면화됐다. 오빠가 동생이 맡은 회사의 이사회에 본인과 측근을 넣으려 하자 동생이 반발했고, 임시주총 허가 가처분과 주주명부 열람 등 법적 공방으로 번졌다.'],['부자의 난으로 확대','2025년 5월 30일 창업주 윤동한 회장이 딸 편에 서서 장남을 상대로 "2019년 증여한 주식을 돌려달라"는 주식반환 청구 소송을 제기했다. 윤 회장 측은 남매의 사업 분담 합의를 전제로 한 "부담부 증여"라고 주장했고, 승소 시 윤상현 부회장의 콜마홀딩스 지분은 31.75%에서 18.93%로 낮아질 수 있었다.'],['결말','2026년 4월 차녀가 콜마비앤에이치 대표직에서 물러났고, 5월 윤동한 회장이 소를 취하하면서 1년여의 분쟁이 종결됐다. 장남 중심의 지배구조가 확정됐다.'],['핵심 교훈','① 사업부를 나눠 맡기는 구조의 결함이 그대로 드러난 사례다. 지주사가 하나이므로 지주사를 쥔 쪽이 상대의 회사에 언제든 개입할 수 있다. ② 생전 증여는 원칙적으로 되돌릴 수 없다. 증여할 때 조건과 사후 통제 장치를 설계하지 않으면, 나중에 마음이 바뀌어도 되돌릴 방법이 사실상 없다.']],
+ imp:'"각자 회사를 맡는다"는 합의만으로는 부족하다. 상대 회사의 이사회·주주총회에 개입하지 않겠다는 약정과, 그것을 강제할 지분 구조(법인 분리)가 함께 있어야 한다.',
+ charts:[{t:'compare', title:'2019.12 증여 주식 수', unit:'만 주', s:['증여 당시','무상증자 반영'], data:[['윤상현',230,460]]}],
+ ev:[[1990,5,'창업','윤동한, 한국콜마 창업'],[2019,12,'증여','윤동한, 장남에 콜마홀딩스 230만 주 증여'],[2024,null,'경영승계','윤상현 콜마홀딩스 대표이사'],[2025,4,'분쟁','4.25 콜마홀딩스, 콜마비앤에이치 이사회 개편 요구 — 남매의 난'],[2025,5,'소송','5.2 콜마홀딩스, 임시주총 소집허가 신청 / 5.30 윤동한, 장남 상대 주식반환 청구 소송 — 부자의 난'],[2025,10,'분쟁','윤동한 주주제안으로 콜마홀딩스 임시주총(10.29) 소집'],[2026,4,'경영승계','윤여원 콜마비앤에이치 대표 사임'],[2026,5,'소송','윤동한 소 취하 — 분쟁 종결']],
+ links:[...std('콜마홀딩스','https://www.kolmar.co.kr'),['데일리메디: 남매 다툼→부자 분쟁','https://dailymedi.com/news/news_view.php?wr_id=926032'],['CEO스코어: 12.82% 주식반환소송','https://ceoscoredaily.com/page/view/2025082814251436024']]
+});
+
+DATA.push({
+ id:'kolon', no:36, n:'코오롱', r:'KR', cat:'case', ci:[['코오롱','kolon.com','#0a3c7d']], color:'#0a3c7d',
+ hl:'지분 0%의 후계자 — 경영능력 선(先)검증형 조건부 승계', types:['조건부 승계형'],
+ pre:'이웅열 명예회장 (2018 은퇴)', suc:'이규호 부회장',
+ sum:['이웅열 명예회장은 2018년 은퇴하면서 "경영 능력을 입증하지 못하면 주식을 한 주도 물려주지 않겠다"고 공언.','2026년 현재 이 명예회장이 지주사 ㈜코오롱 지분 50% 이상을 그대로 보유, 후계자 이규호 부회장은 ㈜코오롱 지분 0주.'],
+ bo:[['현황','이 부회장은 2023년 그룹 경영 전면에 나선 뒤 계열사 통합과 비주력 사업 정리 중심의 사업 재편을 추진해 왔고, 2025년 11월 28일 코오롱글로벌(0.05%)·코오롱인더스트리(0.01%) 주식을 개인 자금 약 2억 원으로 장내 매수해 처음으로 계열사 지분을 확보했다. 그룹은 2018년 이후 총수 공석 상태가 이어지고 있다.'],['장점','① 후계자의 정당성이 지분이 아니라 성과에서 나오므로 내부 구성원과 시장의 수용도가 높다. ② 승계 시점을 창업주가 통제할 수 있다. ③ 능력이 검증되지 않으면 다른 선택(전문경영인, 매각)으로 전환할 여지가 남는다.'],['위험','① 창업주에게 갑작스러운 일이 생기면 준비되지 않은 상태로 상속이 개시된다(DB·한진의 시나리오). ② 후계자에게 승계 재원을 마련할 시간과 수단이 주어지지 않는다. ③ "언제 어떤 기준을 충족하면 지분을 넘긴다"가 명시되지 않으면 검증이 무기한 유예될 수 있다.']],
+ imp:'"지분을 언제 넘길 것인가"와 "경영을 언제 맡길 것인가"를 분리해서 설계할 수 있다는 선택지를 보여준다. 다만 조건만 걸어두고 기준과 시한을 명시하지 않으면 그 자체가 새로운 불확실성이 된다. 조건부 승계를 택한다면 기준·시한·미달 시 대안까지 문서화해야 한다.',
+ charts:[{t:'bar', title:'㈜코오롱 지분 (2026)', unit:'%', data:[['이웅열 명예회장(50% 이상)',50],['이규호 부회장',0]], max:100}],
+ ev:[[1957,4,'창업','이원만, 한국나이롱 창업'],[1996,1,'경영승계','이웅열 회장 취임'],[2018,11,'경영승계','이웅열 은퇴 선언 — "능력 입증 전 주식 승계 없음"'],[2023,11,'경영승계','이규호 부회장 승진, 그룹 경영 전면'],[2024,3,'경영승계','이규호, ㈜코오롱 등 4개 계열사 사내이사 선임'],[2025,11,'지분변동','이규호, 코오롱글로벌·코오롱인더스트리 주식 약 2억 원 첫 매수']],
+ links:[...std('코오롱그룹','https://www.kolon.com'),['스마트투데이: 이규호 첫 계열사 지분 취득','https://www.smarttoday.co.kr/ko-kr/articles/97915'],['딜사이트: 이규호 계열사 주식 매수','https://dealsite.co.kr/articles/152498']]
+});
+
+// ===== 추가 조사: 승계 갈등 / 상속세·승계포기 매각 / 해외 =====
+DATA.push({
+ id:'donga', no:37, n:'동아쏘시오 (동아제약)', r:'KR', cat:'conflict', ci:[['동아쏘시오','donga.co.kr','#e60012']], color:'#c4161c',
+ hl:'부자의 난 — 우호지분 이탈이 부른 경영권 공방', types:['부자분쟁','우호지분'], pre:'강신호 회장', suc:'강정석 (4남) 체제',
+ sum:['2007년 강신호 회장과 차남 강문석 수석무역 부회장이 동아제약 경영권을 놓고 충돌.','2007년 1월 강문석 측은 우호세력 포함 지분율을 14.71%로 늘린 반면 강신호 회장 측은 우호지분 이탈로 6.94%까지 급감.','2007년 3월 주총 직전 타협으로 이사회를 5(회장 측) : 2(강문석 측)로 나눠 갖는 "적과의 동침" 체제.'],
+ bo:[['전개','타협 후에도 회사가 교환사채 발행으로 자사주 의결권을 되살리자 강문석 이사가 가처분을 제기하며 분쟁이 재점화됐다. 결국 2007년 11월 강문석 이사가 경영권을 포기하고 보유 지분을 처분했다.'],['이후','동아제약은 2013년 지주회사(동아쏘시오홀딩스) 체제로 전환했고, 4남 강정석 체제로 승계가 정리됐다.'],['핵심 교훈','① 창업 세대의 "가신·우호지분"은 세대 교체기에 가장 먼저 흔들린다. ② 자사주는 분쟁 국면에서 결정적 무기가 되며, 처분 방식(교환사채 등)이 곧 법적 다툼의 대상이 된다.']],
+ imp:'우호지분은 지분이 아니다. 승계 설계에서 "누구의 표가 누구 편인가"를 계약(의결권 위임·주주간계약)으로 고정해 두지 않으면 세대 교체기에 이탈한다.',
+ charts:[{t:'bar', title:'2007.1 우호지분 포함 지분율', unit:'%', data:[['강문석 측',14.71],['강신호 회장 측',6.94]], note:'이투데이(2007.1.22) 보도 기준'}],
+ ev:[[1932,null,'창업','강중희, 동아약품 창업'],[2007,1,'분쟁','강문석 측 14.71% vs 강신호 측 6.94% — 부자의 난'],[2007,3,'분쟁','주총 직전 타협, 이사회 5:2 분할'],[2007,7,'소송','교환사채 발행(자사주) 두고 가처분 — 재점화'],[2007,11,'분쟁','강문석 경영권 포기·지분 처분'],[2013,3,'지주전환','동아쏘시오홀딩스 지주회사 체제 전환']],
+ links:[...std('동아쏘시오그룹','https://www.donga.co.kr'),['이투데이: 강문석 대표의 승부수(2007.1)','https://www.etoday.co.kr/news/view/114390'],['이투데이: 강문석 경영권 포기 후 지분 처분','https://www.etoday.co.kr/news/view/150896']]
+});
+
+DATA.push({
+ id:'777', no:38, n:'쓰리세븐 (777)', r:'KR', cat:'exit', ci:[['쓰리세븐','777.co.kr','#d71920']], color:'#8a1c1c',
+ hl:'세계 1위 손톱깎이, 상속세 150억에 회사를 넘기다', types:['상속세 촉발','매각·포기형'], pre:'故 김형규 창업주 (2008 별세)', suc:'중외홀딩스 → 창업주 일가 재인수(손톱깎이)',
+ sum:['세계 1위 손톱깎이 업체 쓰리세븐은 2008년 창업주 김형규 회장 별세 후 상속세 약 150억 원을 마련하지 못해 중외홀딩스에 매각.','2년 뒤 중외홀딩스는 바이오 신사업만 가져가고 손톱깎이 사업은 분할해 창업주 일가에 다시 매각.','2003년 300억 원이 넘던 매출은 2023년 162억 원으로 반토막.'],
+ bo:[['핵심 교훈','상속세 재원이 없으면 "기업가치에 비해 작은 세금"도 경영권 매각을 강제한다. 매각 후 사업 분할·재인수 과정에서 성장 동력이 소진됐다.']],
+ imp:'세액의 절대 규모가 아니라 "유동성 대비 세액"이 문제다. 비상장·저배당 회사일수록 상속세 재원(보험·배당·가업상속공제 요건)을 사전에 준비해야 한다.',
+ charts:[{t:'bar', title:'쓰리세븐 매출 변화', unit:'억원', data:[['2003',300],['2023',162]], note:'2003년은 "300억 원 이상" — 하한값 표시'}],
+ ev:[[2008,null,'상속','김형규 창업주 별세 — 상속세 약 150억 원'],[2008,null,'매각','중외홀딩스에 지분 매각'],[2010,null,'분할','손톱깎이 사업 분할, 창업주 일가 재인수']],
+ links:[['한국경제: 상속세 쇼크로 쇠락한 기업들','https://www.hankyung.com/article/2025031822881'],['위키백과',W('쓰리세븐')],['네이버 뉴스',NV('쓰리세븐 상속세 매각')]]
+});
+
+DATA.push({
+ id:'nongwoo', no:39, n:'농우바이오', r:'KR', cat:'exit', ci:[['농우바이오','nongwoobio.co.kr','#3a8d2f']], color:'#3a8d2f',
+ hl:'국내 1위 종자기업, 창업주 별세 후 농협에 매각', types:['상속세 촉발','매각·포기형'], pre:'故 고희선 창업주 (2013 별세)', suc:'농협경제지주',
+ sum:['창업주 고희선 회장이 2013년 8월 별세한 뒤 유족이 상속세 부담 끝에 경영권 매각을 결정.','2014년 7월 농협경제지주가 유족 등 6인의 지분 52.82%를 약 2,800억 원에 인수하는 계약을 체결, 9월 거래 종결.','농협은 "종자주권" 유지를 인수 명분으로 제시.'],
+ bo:[['의미','국내 종자 수출의 절반 이상을 차지하던 기업이 상속 국면에서 경영권을 넘긴 대표 사례로, 가업상속공제 제도 개선 논의 때마다 인용된다.']],
+ imp:'창업주 사망이 갑작스러울수록 상속세 재원 마련 시간이 없다. 연부연납·가업상속공제·물납 중 무엇이 가능한지 생전에 시뮬레이션해 두어야 한다.',
+ charts:[{t:'bar', title:'농협경제지주 인수 지분 (2014)', unit:'%', data:[['농협경제지주',52.82]], max:100}],
+ ev:[[1981,null,'창업','고희선, 농우종묘 창업'],[2013,8,'상속','고희선 창업주 별세'],[2014,7,'매각','농협경제지주, 52.82% 약 2,800억 원 인수 계약'],[2014,9,'매각','거래 종결 — 농협 계열 편입']],
+ links:[['공식 홈페이지','https://www.nongwoobio.co.kr'],['머니투데이: 농협의 농우바이오 인수','https://www.mt.co.kr/stock/2019/07/22/2019072109014453284'],['이코노미스트: 상속세에 승계 포기한 기업들','https://economist.co.kr/article/view/ecn201906300007'],['네이버 뉴스',NV('농우바이오 상속세 매각')]]
+});
+
+DATA.push({
+ id:'locknlock', no:40, n:'락앤락', r:'KR', cat:'exit', ci:[['락앤락','locknlock.com','#d2232a']], color:'#c1272d',
+ hl:'"상속할 엄두도 못 냈다" — 사모펀드 매각 후 상장폐지', types:['상속세 우려','매각·포기형'], pre:'김준일 창업 회장', suc:'어피너티(홍콩계 PEF)',
+ sum:['1978년 설립돼 세계 밀폐용기 시장 2위까지 오른 락앤락은 2017년 창업주 김준일 회장이 홍콩계 사모펀드 어피너티에 매각.','김 회장은 상속세 부담 때문에 "경영권을 2세에게 상속할 엄두도 내지 못했다"고 언급.','새 경영진의 공장 매각·생산 외주화 후 실적이 악화돼 2024년 자진 상장폐지를 결정.'],
+ bo:[['핵심 교훈','상속세 부담이 예상되는 오너는 "사후 상속"이 아니라 "생전 매각"을 택하기도 한다. 매각 이후 회사의 장기 경쟁력은 인수자의 전략에 좌우된다.']],
+ imp:'승계 포기(매각)도 하나의 승계 시나리오다. 선택지를 비교하려면 상속·증여·매각 각각의 세후 가치와 회사 영속성을 같은 표에 놓고 평가해야 한다.',
+ charts:[],
+ ev:[[1978,null,'창업','김준일, 국진유통(락앤락 전신) 설립'],[2017,null,'매각','어피너티에 경영권 매각(상속세 부담 언급)'],[2024,null,'기타','자진 상장폐지 결정']],
+ links:[['공식 홈페이지','https://www.locknlock.com'],['한국경제: 상속세 폭탄에 눈물의 매각(2019)','https://www.hankyung.com/amp/2019010254231'],['네이버 뉴스',NV('락앤락 상속세 매각 어피너티')]]
+});
+
+DATA.push({
+ id:'unidus', no:41, n:'유니더스', r:'KR', cat:'exit', ci:[['유니더스','',"#5b5ea6"]], color:'#5b5ea6',
+ hl:'세계 1위 콘돔 제조사, 상속세 50억에 경영권 매각', types:['상속세 촉발','매각·포기형'], pre:'故 김덕성 창업주 (2015 별세)', suc:'위드윈인베스트먼트(PEF) → 빌리언스',
+ sum:['1973년 설립돼 한때 세계 1위 콘돔 생산업체였던 유니더스는 2015년 창업주 김덕성 회장 별세 후 약 50억 원의 상속세 부담에 시달림.','2017년 경영권을 국내 사모펀드 위드윈인베스트먼트에 매각.','이후 사명 변경과 신사업 시도에도 적자가 이어지며 시가총액이 3,000억 원 수준에서 100억 원대로 축소.'],
+ bo:[['핵심 교훈','상속세 규모가 크지 않아도 현금성 자산이 부족하면 매각으로 이어진다. 매각 이후 본업 경쟁력이 약화되면 기업가치가 급락한다.']],
+ imp:'상속세 "규모"보다 "납부 가능한 현금흐름"이 승계 가능성을 결정한다.',
+ charts:[{t:'bar', title:'시가총액 변화', unit:'억원', data:[['매각 전 수준',3000],['현재(100억대)',100]]}],
+ ev:[[1973,null,'창업','유니더스 설립'],[2015,null,'상속','김덕성 창업주 별세 — 상속세 약 50억 원'],[2017,null,'매각','위드윈인베스트먼트에 경영권 매각']],
+ links:[['한국경제: 상속세 쇼크로 매각된 기업들','https://www.hankyung.com/article/2025031822881'],['네이버 뉴스',NV('유니더스 상속세 매각')]]
+});
+
+DATA.push({
+ id:'hanssem', no:42, n:'한샘', r:'KR', cat:'exit', ci:[['한샘','hanssem.com','#231f20']], color:'#333333',
+ hl:'가업 승계 대신 사모펀드 매각을 택한 1위 가구사', types:['승계 포기','매각·포기형','전문경영인'], pre:'조창걸 창업주', suc:'IMM PE',
+ sum:['조창걸 명예회장은 1994년부터 전문경영인 체제를 도입했고, 2021년 7월 본인과 특수관계인 지분 전량 매각 MOU를 IMM PE와 체결.','2021년 10월 보통주 652만 주(27.7%)를 1조 4,500억 원에 매각하는 주식매매계약 체결, 연말 거래 종결.','경영승계 문제 해소와 기업가치를 제대로 받을 적기라는 판단이 매각 배경으로 거론됨.'],
+ bo:[['이후','IMM PE 인수 이후 매출은 감소세를 보였고, 인수금융 8,000억 원의 만기 대응이 과제로 남았다. 조 명예회장은 미국 법인(한샘코퍼레이션)만 직접 경영하기로 했다.']],
+ imp:'전문경영인 체제가 정착된 회사는 "가족 승계 vs 매각"을 냉정하게 비교할 수 있다. 매각을 택하면 승계 리스크는 사라지지만 회사의 장래는 인수자에게 넘어간다.',
+ charts:[{t:'bar', title:'IMM PE 인수 지분 (2021)', unit:'%', data:[['조창걸 및 특수관계인 → IMM PE',27.7]], max:100}],
+ ev:[[1970,null,'창업','조창걸, 한샘 설립'],[1994,null,'경영승계','전문경영인 체제 도입'],[2021,7,'매각','IMM PE와 지분 전량 매각 MOU'],[2021,10,'매각','27.7% 1조 4,500억 원 SPA 체결'],[2021,12,'매각','거래 종결 — 대주주 IMM PE']],
+ links:[['공식 홈페이지','https://www.hanssem.com'],['딜사이트: 1조4500억 매각 계약','https://dealsite.co.kr/articles/79654'],['뉴스토마토: 주식매매계약 체결','https://newstomato.com/ReadNews.aspx?no=1082238'],['네이버 뉴스',NV('한샘 IMM 매각 승계')]]
+});
+
+// ===== 해외 =====
+DATA.push({
+ id:'murdoch', no:43, n:'머독家 (Fox·News Corp)', r:'US', cat:'global', ci:[['Fox Corp','foxcorporation.com','#003366'],['News Corp','newscorp.com','#1a1a1a']], color:'#003366',
+ hl:'"취소 불가" 가족신탁을 바꾸려다 법정까지 — 33억 달러로 형제 정리', types:['가족신탁','형제분쟁','차등의결권'], pre:'루퍼트 머독', suc:'라클런 머독',
+ sum:['1999년 이혼 후 설정된 머독 가족신탁은 첫째·둘째 결혼에서 낳은 네 자녀(프루던스·엘리자베스·제임스·라클런)에게 사후 동등한 의결권을 부여.','루퍼트와 라클런은 라클런 단독 지배로 바꾸려 신탁 변경("Project Harmony")을 시도했으나, 2024년 12월 네바다 주 법원이 이를 불허(악의 판단).','2025년 9월 합의: 세 자녀가 신탁 지분을 포기하는 대가로 약 33억 달러를 받고, 라클런이 지배하는 새 신탁(2050년까지)이 Fox·News Corp를 통제.'],
+ bo:[['구조','기존 신탁은 Fox·News Corp의 의결권주(Class B)를 보유. 합의로 기존 신탁은 해산되고, 새 신탁의 의결권 비중은 약 40%에서 3분의 1 수준으로 희석됐다. 떠나는 세 자녀는 향후 두 회사 주식 취득이 금지된다.'],['시사점','"취소 불가" 신탁은 창업자 본인도 바꾸기 어렵다. 결국 법적 다툼 대신 경제적 보상(바이아웃)으로 지배권을 정리했다.']],
+ imp:'신탁·주주간계약 등 "되돌릴 수 없는" 장치는 분쟁을 막는 만큼 창업자의 이후 선택도 묶는다. 장치 설계 시 변경·해지 조건과 대가 산정 방식을 미리 넣어두어야 한다.',
+ charts:[{t:'compare', title:'가족신탁의 Fox·News Corp 의결권 비중', unit:'%', s:['기존 신탁','새 신탁(2025)'], data:[['의결권 비중(약)',40,33]], note:'NPR 보도: "약 40% → 약 3분의 1"'},{t:'bar', title:'2025 합의 — 떠나는 세 자녀 보상', unit:'억 달러', data:[['프루던스·엘리자베스·제임스 합계',33]]}],
+ ev:[[1999,null,'기타','이혼 후 머독 가족신탁 설정 — 네 자녀 동등 의결권'],[2023,null,'분쟁','신탁 변경 시도("Project Harmony")'],[2024,12,'소송','네바다 법원, 신탁 변경 불허'],[2025,9,'지분변동','33억 달러 합의 — 라클런 지배 새 신탁(~2050)']],
+ links:[...stdG('Murdoch family trust','https://www.foxcorporation.com'),['NPR: Murdoch buys out 3 children','https://www.npr.org/2025/09/08/nx-s1-5534435/rupert-murdoch-fox-news-family-succession-lachlan'],['Axios: new family trust','https://www.axios.com/2025/09/08/murdoch-family-trust-lachlan-news-corp']]
+});
+
+DATA.push({
+ id:'redstone', no:44, n:'레드스톤家 (Paramount)', r:'US', cat:'global', ci:[['Paramount','paramount.com','#0064ff']], color:'#0057d9',
+ hl:'상속자가 지배회사(NAI)를 팔아 미디어 제국에서 퇴장', types:['지주회사 매각','매각·포기형'], pre:'故 섬너 레드스톤 (2020 별세)', suc:'샤리 레드스톤 → 스카이댄스(엘리슨家)',
+ sum:['섬너 레드스톤은 가족회사 내셔널어뮤즈먼트(NAI)를 통해 Viacom·CBS(이후 Paramount)를 지배.','딸 샤리 레드스톤은 2019년 Viacom–CBS 재합병을 주도했으나, 2024년 7월 스카이댄스와 매각에 합의.','2025년 8월 7일 거래 종결: 스카이댄스가 Paramount 의결권 77%를 보유한 NAI를 약 24억 달러에 먼저 인수한 뒤 Paramount와 합병. 데이비드 엘리슨이 회장 겸 CEO.'],
+ bo:[['시사점','차등의결권 구조에서는 지배회사(NAI) 하나만 팔면 상장사 전체 경영권이 넘어간다. 미디어 업황 악화 속에서 상속자가 "승계 지속" 대신 "지배권 매각"을 택했다.']],
+ imp:'지배회사 지분이 집중돼 있을수록 매각도 쉽다. 승계 구조의 "집중"은 방어력이자 동시에 출구의 문이다.',
+ charts:[{t:'bar', title:'NAI의 Paramount 의결권 지분', unit:'%', data:[['NAI(레드스톤 지배회사)',77]], max:100}],
+ ev:[[1987,null,'지분변동','섬너 레드스톤, NAI 통해 Viacom 인수'],[2019,12,'합병','Viacom–CBS 재합병(ViacomCBS)'],[2020,8,'상속','섬너 레드스톤 별세'],[2024,7,'매각','샤리 레드스톤–스카이댄스 매각 합의'],[2025,8,'매각','거래 종결 — Paramount, a Skydance Corporation 출범']],
+ links:[...stdG('National Amusements Paramount Skydance','https://www.paramount.com'),['Variety: Skydance closes Paramount deal','https://au.variety.com/2025/biz/news/paramount-skydance-deal-closes-26271']]
+});
+
+DATA.push({
+ id:'ford', no:45, n:'포드家 (Ford Motor)', r:'US', cat:'global', ci:[['Ford','ford.com','#003478']], color:'#003478',
+ hl:'자본 2%로 의결권 40% — 차등의결권 B주로 120년 가문 지배', types:['차등의결권','재단 분리'], pre:'헨리 포드', suc:'빌 포드 회장 등 4·5세',
+ sum:['1956년 기업공개 당시 포드 가문은 별도 B주(Class B)를 보유해 지분율에 비해 큰 의결권을 유지하는 구조를 만들었다.','통상 가문은 자본의 약 2% 안팎으로 의결권의 40%를 확보하는 것으로 알려져 있다.','포드재단은 이 과정에서 보유 지분을 매각해 회사 지배와 분리됐다.'],
+ bo:[['한국 이식의 한계','한국에는 상장사 차등의결권이 허용되지 않아(벤처 비상장 예외) 같은 구조를 그대로 쓸 수 없다. 사례집 4-4의 해외 모델 한계와 같은 맥락이다.']],
+ imp:'"지분"과 "의결권"을 분리하는 장치가 있으면 세대가 내려가며 지분이 희석돼도 가문 지배가 유지된다. 한국에서는 신탁·주주간계약 등 대체 수단을 검토해야 한다.',
+ charts:[{t:'compare', title:'포드 가문: 자본 vs 의결권 (개략)', unit:'%', s:['자본','의결권'], data:[['포드 가문(B주)',2,40]], note:'일반적으로 알려진 개략치'}],
+ ev:[[1903,6,'창업','헨리 포드, Ford Motor 설립'],[1956,1,'지분변동','기업공개 — 가문 B주(차등의결권) 구조 확립, 포드재단 지분 매각'],[1999,1,'경영승계','빌 포드(4세) 회장 취임']],
+ links:stdG('Ford Motor Company Class B shares','https://www.ford.com')
+});
+
+DATA.push({
+ id:'walmart', no:46, n:'월튼家 (Walmart)', r:'US', cat:'global', ci:[['Walmart','walmart.com','#0071ce']], color:'#0071ce',
+ hl:'가족 지주회사(Walton Enterprises)로 지분 결집, 경영은 전문경영인', types:['가족 지주회사','소유·경영 분리'], pre:'故 샘 월튼 (1992 별세)', suc:'롭 월튼 → 그렉 페너(사위)',
+ sum:['창업주 샘 월튼은 생전에 가족 파트너십(Walton Enterprises)에 지분을 모아 자녀들이 공동 보유하도록 설계.','1992년 샘 월튼 별세 후 장남 롭 월튼이 이사회 의장을 맡았고, 2015년 사위 그렉 페너가 의장직을 승계.','CEO는 전문경영인이 맡고 가문은 이사회 의장·지분으로 지배하는 구조.'],
+ bo:[['시사점','지분은 가족 지주회사로 묶고(분산 방지), 경영은 전문경영인에게 맡기는 "소유·경영 분리" 모델이다. 생전 이전으로 상속 시점의 세 부담을 낮췄다.']],
+ imp:'가족 지분을 하나의 비상장 지주회사에 모으면 상속 때마다 지분이 흩어지는 것을 막을 수 있다. 이 지주회사의 의사결정 규칙이 사실상 "가족 헌법"이 된다.',
+ charts:[],
+ ev:[[1962,7,'창업','샘 월튼, 1호점 개점'],[1970,10,'지분변동','기업공개'],[1992,4,'상속','샘 월튼 별세 — 롭 월튼 이사회 의장'],[2015,6,'경영승계','그렉 페너(사위) 이사회 의장']],
+ links:stdG('Walton family Walmart','https://corporate.walmart.com')
+});
+
+DATA.push({
+ id:'otsuka', no:47, n:'오쓰카가구 (大塚家具)', r:'JP', cat:'global', ci:[['大塚家具','idc-otsuka.jp','#7a5c3e']], color:'#7a5c3e',
+ hl:'부녀 위임장 대결 — 승리한 딸, 결국 회사는 야마다電機로', types:['부녀분쟁','위임장 대결','매각·포기형'], pre:'오쓰카 가쓰히사 (창업자)', suc:'오쓰카 구미코 → 야마다 HD',
+ sum:['고급 회원제 노선을 고수한 창업자 아버지와 대중화 노선의 장녀 사장이 경영권을 놓고 대립, 2015년 3월 주총에서 위임장 대결(프록시 파이트).','가족 자산관리회사 "ききょう企画"(대塚家具 9.75% 보유 筆頭株主)의 지배권을 쥔 장녀 측이 승리해 아버지가 퇴진.','이후 실적 부진이 이어졌고 2019년 12월 야마다電機와 자본제휴(제3자 배정)로 자회사화, 결국 창업가가 회사를 잃음.'],
+ bo:[['상속 문제의 개입','분쟁의 뿌리에는 경영 노선 차이뿐 아니라 자산관리회사로 넘긴 주식을 둘러싼 대塚家 상속·사업승계 문제가 얽혀 있었다. 2016년 법원은 아버지가 ききょう企画에 넘긴 주식 대가(사채 15억 엔) 상환을 명했다.'],['핵심 교훈','가족 자산관리회사(지주회사)를 누가 지배하느냐가 상장사 경영권을 결정했다. 분쟁의 승자도 기업가치 훼손을 피하지 못했다.']],
+ imp:'가족 지주회사·자산관리회사의 이사회 구성과 의사결정 규칙이 실제 승계의 승부처다. 분쟁 자체가 브랜드와 실적을 훼손해 "이겨도 지는" 결과가 될 수 있다.',
+ charts:[{t:'bar', title:'ききょう企画의 大塚家具 지분 (筆頭株主)', unit:'%', data:[['ききょう企画(가족 자산관리회사)',9.75]], max:20}],
+ ev:[[1969,null,'창업','오쓰카 가쓰히사, 大塚家具 창업'],[2015,2,'분쟁','부녀 상호 해임 요구, 위임장 대결 돌입'],[2015,3,'분쟁','주총에서 장녀 구미코 사장 측 승리'],[2016,4,'소송','법원, ききょう企画에 15억 엔 사채 상환 명령(아버지 승소)'],[2019,12,'매각','야마다電機와 자본제휴 — 자회사화']],
+ links:[['위키백과(일본어)','https://ja.wikipedia.org/w/index.php?search='+encodeURIComponent('大塚家具')],['東洋経済: 委任状争奪戦 결과','https://toyokeizai.net/articles/-/64528?display=b'],['JPX 공시: 야마다電機 자본제휴(2019.12)','https://www2.jpx.co.jp/disc/81860/140120191212436470.pdf'],['Google News',GN('Otsuka Kagu proxy fight')]]
+});
+
+DATA.push({
+ id:'toyota', no:48, n:'도요타 (豊田自動織機 비상장화)', r:'JP', cat:'global', ci:[['Toyota','global.toyota','#eb0a1e'],['Toyota Industries','toyota-industries.com','#004a98']], color:'#c00a1b',
+ hl:'창업가 지배력 강화 — 그룹 모태 회사를 4.7조 엔에 비상장화', types:['상호출자 해소','창업가 지배 강화'], pre:'도요다 가문 (창업가)', suc:'도요다 아키오 회장',
+ sum:['2025년 6월 도요타그룹은 그룹 모태인 豊田自動織機(Toyota Industries)를 비상장화하는 약 4.7조 엔 규모 거래를 발표.','도요다 아키오 회장이 회장인 비상장 부동산회사 도요타부동산이 공개매수를 주도하고, 도요타자동차는 무의결권 우선주로 7,000억 엔, 아키오 회장은 개인 10억 엔을 출자.','가격 논란과 엘리엇 반대 속에 공개매수가를 1만 8,800엔으로 올렸고, 2026년 3월 공개매수가 완료.'],
+ bo:[['의미','그룹 계열사 간 복잡한 상호출자를 정리하라는 일본 정부의 거버넌스 압력에 대응하면서, 결과적으로 창업가의 그룹 지배력이 강화되는 구조라는 평가를 받는다.'],['논란','공개매수가가 시장 기대에 못 미쳐 발표 직후 주가가 12% 넘게 하락했고, 행동주의 펀드가 반대했다. 소수주주 이익 보호가 핵심 쟁점이 됐다.']],
+ imp:'상호출자·순환출자 해소는 "지배력 약화"가 아니라 설계에 따라 "지배력 집중"의 기회가 될 수 있다. 다만 소수주주 가격 공정성이 최대 리스크다.',
+ charts:[{t:'bar', title:'비상장화 이전 豊田自動織機 주요 주주', unit:'%', data:[['도요타자동차',24.2],['도요타부동산',5.32]]},{t:'bar', title:'신설 지주회사 출자 구성', unit:'억 엔', data:[['도요타자동차(무의결권 우선주)',7000],['도요타부동산',1800],['도요다 아키오 개인',10]]}],
+ ev:[[1926,11,'창업','도요다 사키치, 豊田自動織機製作所 설립'],[1937,8,'분할','자동차부 분리 — 도요타자동차공업 설립'],[2009,6,'경영승계','도요다 아키오 사장 취임'],[2025,6,'지분변동','豊田自動織機 비상장화 발표(약 4.7조 엔)'],[2026,1,'분쟁','공개매수가 1만 8,800엔으로 상향, 엘리엇 반대'],[2026,3,'지분변동','공개매수 완료']],
+ links:[...stdG('Toyota Industries privatization','https://global.toyota/en/'),['Toyota 공식 발표(2025.6.3)','https://global.toyota/en/newsroom/corporate/42882940.html'],['MLex: tender offer completed(2026.3)','https://www.mlex.com/mlex/articles/2456640']]
+});
+
+DATA.push({
+ id:'wallenberg', no:49, n:'발렌베리 (스웨덴)', r:'EU', cat:'global', ci:[['Investor AB','investorab.com','#003a70']], color:'#003a70',
+ hl:'가문은 주식 없이, 재단–인베스터–계열사로 이어지는 차등의결권 지배', types:['재단 소유형','차등의결권'], pre:'발렌베리 가문', suc:'재단 → 인베스터 AB',
+ sum:['가문이 직접 주식을 갖지 않고, 재단들이 투자회사 인베스터를 지배하며 인베스터가 에릭슨·아스트라제네카 등을 거느림.','재단의 인베스터 지분은 20%가 채 되지 않지만 차등의결권(A주·B주) 덕분에 의결권은 그보다 훨씬 큼.','배당 수익 대부분은 과학·의료·연구에 환원.'],
+ bo:[['한국에 이식할 수 없는 이유','① 한국에는 차등의결권 제도가 없다. ② 공익법인 지분 보유 한도가 5~20%로 묶여 있다. ③ 20% 한도를 쓰려면 의결권을 아예 행사하지 않아야 한다.']],
+ imp:'지분율을 흉내 내려 하지 말고 설계 원리(소유·의결권·경영의 분리)를 가져오는 접근이 현실적이다.',
+ charts:[{t:'steps', title:'발렌베리 지배 구조', data:['발렌베리 재단들','인베스터 AB (A주 차등의결권)','에릭슨·아스트라제네카 등 포트폴리오','배당 → 과학·의료 연구 환원']}],
+ ev:[[1856,null,'창업','스톡홀름 엔실다 은행(SEB 전신) 설립'],[1916,null,'지주전환','투자회사 인베스터 AB 설립'],[1917,null,'기타','크누트&앨리스 발렌베리 재단 설립']],
+ links:stdG('Wallenberg family Investor AB','https://www.investorab.com')
+});
+
+DATA.push({
+ id:'bosch', no:50, n:'보쉬 (독일)', r:'EU', cat:'global', ci:[['Bosch','bosch.com','#e20015']], color:'#c4001a',
+ hl:'재단은 배당, 의결권은 별도 기구 — 소유·의결권·경영 삼분 설계', types:['재단 소유형','의결권 분리'], pre:'故 로베르트 보쉬 (1942 별세)', suc:'로베르트보쉬재단 · 인두스트리트로이한트 KG',
+ sum:['로베르트보쉬재단이 로베르트보쉬 GmbH 자본의 약 94%를 보유.','그 주식의 의결권은 재단이 아니라 별도 기구인 로베르트보쉬 인두스트리트로이한트 KG에 이전돼 있고, 이 기구가 의결권의 약 93%를 행사(자본은 0.01%).','재단은 배당만 받고 경영에는 관여하지 않으며, 가문은 소수 지분만 남김.'],
+ bo:[['시사점(사례집)','보쉬 모델의 발상 — 소유(재단), 의결권(별도 기구), 경영(전문경영인)을 분리한다는 사고 — 는 한국에서도 신탁과 주주간계약을 조합해 부분적으로 구현할 여지가 있다.']],
+ imp:'지분율이 아니라 "누가 배당을 받고, 누가 표를 행사하고, 누가 경영하는가"를 각각 설계하는 사고방식이 핵심이다.',
+ charts:[{t:'compare', title:'보쉬: 자본 vs 의결권', unit:'%', s:['자본','의결권'], data:[['로베르트보쉬재단',94,0],['인두스트리트로이한트 KG',0.01,93]]}],
+ ev:[[1886,11,'창업','로베르트 보쉬, 슈투트가르트에서 창업'],[1942,3,'상속','로베르트 보쉬 별세 — 유언으로 공익 목적 지배 구조 지시'],[1964,null,'지분변동','로베르트보쉬재단이 지분 인수, 의결권은 Industrietreuhand KG로']],
+ links:stdG('Robert Bosch Stiftung Industrietreuhand','https://www.bosch.com')
+});
+
+DATA.push({
+ id:'novo', no:51, n:'노보노디스크 (덴마크)', r:'EU', cat:'global', ci:[['Novo Nordisk','novonordisk.com','#001965']], color:'#001965',
+ hl:'자본 28%로 의결권 77% — 재단·홀딩스·A주 구조', types:['재단 소유형','차등의결권'], pre:'노보노디스크재단', suc:'노보홀딩스',
+ sum:['노보노디스크재단이 100% 자회사인 노보홀딩스를 통해 지배.','2025년 말 기준 노보홀딩스는 노보노디스크 자본의 약 28.1%를 보유하지만 의결권은 약 77.3%(계열사 노보네시스는 자본 25.5% / 의결권 63.4%).','A주가 B주보다 10배 많은 의결권을 갖고, A주는 상장되지 않으며 정관상 처분할 수 없게 묶여 있음.'],
+ bo:[['한국 이식 한계','차등의결권과 공익법인 지분 한도 규제로 같은 구조는 현행법상 성립하지 않는다(사례집 4-4).']],
+ imp:'비상장·처분금지 A주처럼 "팔 수 없게 묶인 지배 지분"이 장기 지배의 핵심 장치다.',
+ charts:[{t:'compare', title:'노보홀딩스: 자본 vs 의결권 (2025년 말)', unit:'%', s:['자본','의결권'], data:[['노보노디스크',28.1,77.3],['노보네시스',25.5,63.4]]}],
+ ev:[[1923,null,'창업','노르디스크 인슐린연구소 설립'],[1989,null,'합병','노보·노르디스크 합병'],[1999,null,'지주전환','노보홀딩스 설립(재단 100% 자회사)']],
+ links:stdG('Novo Nordisk Foundation Novo Holdings','https://www.novonordisk.com')
+});
+
+DATA.push({
+ id:'tata', no:52, n:'타타 (인도)', r:'IN', cat:'global', ci:[['Tata','tata.com','#486aae']], color:'#2d4f8e',
+ hl:'자선신탁이 지주회사 66% — 공익 목적에 묶인 그룹 지배', types:['재단 소유형','회장 해임 분쟁'], pre:'故 라탄 타타 (2024 별세)', suc:'타타트러스트 (노엘 타타 의장)',
+ sum:['그룹 지주회사 타타손스 자본의 약 66%를 자선 목적의 타타트러스트가 보유.','배당은 교육·보건·생계·문화 사업에 사용.','재단이 최대주주로서 그룹 전체를 지배하되 목적은 공익에 묶여 있는 구조.'],
+ bo:[['분쟁 이력','2016년 10월 타타손스 이사회가 사이러스 미스트리 회장을 전격 해임해 2대 주주인 샤푸르지 팔론지 가문과 장기 소송으로 이어졌다. 2024년 10월 라탄 타타 별세 후 이복동생 노엘 타타가 타타트러스트 의장을 맡았다.']],
+ imp:'재단이 최대주주여도 "누가 재단을 운영하느냐"가 새로운 승계 문제가 된다. 재단 이사회 구성 규칙이 곧 그룹 승계 규칙이다.',
+ charts:[{t:'pie', title:'타타손스 지분 구조', unit:'%', data:[['타타트러스트(자선신탁)',66]], total:100, rest:'기타(팔론지 가문 등)'}],
+ ev:[[1868,null,'창업','잠셋지 타타, 무역회사 창업'],[1991,3,'경영승계','라탄 타타 타타손스 회장 취임'],[2016,10,'분쟁','사이러스 미스트리 회장 해임 — 소송'],[2024,10,'경영승계','라탄 타타 별세, 노엘 타타 타타트러스트 의장']],
+ links:stdG('Tata Trusts Tata Sons','https://www.tata.com')
+});
+
+DATA.push({
+ id:'lvmh', no:53, n:'아르노家 (LVMH)', r:'EU', cat:'global', ci:[['LVMH','lvmh.com','#000000']], color:'#1a1a1a',
+ hl:'5남매 20%씩 — 합자회사(Agache) 전환과 30년 매각 금지', types:['가족 지주회사','균등 지분 + 매각제한'], pre:'베르나르 아르노', suc:'5남매 공동 (Agache Commandité)',
+ sum:['2022년 7월 아르노는 가족 지주회사 Agache를 주식합자회사로 전환, 지배는 무한책임사원 Agache Commandité SAS가 행사.','Agache Commandité 지분은 5남매(델핀·앙투안·알렉상드르·프레데릭·장)가 각 20%씩 균등 보유.','2023년 30년간 지분 매각을 금지하는 조항을 추가해 장기 가족 지배를 고정. 아르노 가문은 LVMH 자본 약 48%, 의결권 약 63.5% 보유.'],
+ bo:[['쟁점','후계 CEO는 공식 지명되지 않았고, 투자자들은 승계 계획의 투명성을 요구하고 있다. 균등 지분 구조에서 5남매 간 이견이 생길 경우의 교착 가능성이 지적된다. LVMH는 CEO 연령 상한을 75세에서 80세로 올렸다(2022).']],
+ imp:'균등 지분은 공평하지만 교착 위험이 있다. 아르노는 "매각 금지 + 지주회사 단일화"로 지분 이탈을 막았지만, 의사결정 교착 해소 규칙은 별도로 필요하다.',
+ charts:[{t:'pie', title:'Agache Commandité SAS 지분 (5남매 균등)', unit:'%', data:[['델핀',20],['앙투안',20],['알렉상드르',20],['프레데릭',20],['장',20]], total:100},{t:'compare', title:'아르노 가문의 LVMH 보유', unit:'%', s:['자본','의결권'], data:[['아르노 가문',48,63.5]]}],
+ ev:[[1989,null,'지분변동','베르나르 아르노, LVMH 경영권 장악'],[2022,4,'기타','LVMH CEO 연령 상한 75→80세'],[2022,7,'지주전환','Agache 주식합자회사 전환, 5남매 20%씩'],[2023,10,'지분변동','30년 지분 매각 금지 조항 확정']],
+ links:[...stdG('Agache Commandité Arnault succession','https://www.lvmh.com'),['BoF: Arnault reorganises holding','https://www.businessoffashion.com/news/luxury/bernard-arnault-reorganises-holding-company-to-ensure-family-control-of-lvmh/'],['FashionUnited: 30년 매각 금지','https://fashionunited.com/news/people/bernard-arnault-secures-lvmh-group-control-for-next-30-years/2023102456484']]
+});
+
+DATA.push({
+ id:'oetker', no:54, n:'외트커家 (독일)', r:'EU', cat:'global', ci:[['Oetker-Gruppe','oetker-gruppe.de','#0b2265'],['Geschwister Oetker','geschwister-oetker.com','#6b4c2a']], color:'#0b2265',
+ hl:'이복형제 간 수십 년 갈등 끝에 그룹을 두 개로 분할', types:['분할·계열분리형','이복형제 분쟁'], pre:'故 루돌프-아우구스트 외트커 (2007 별세)', suc:'Dr. August Oetker KG / Geschwister Oetker',
+ sum:['약 400개 계열사, 3만 6천 명 규모의 독일 외트커 그룹이 상속인 간 전략 이견과 가족 갈등 끝에 2021년 7월 분할을 발표.','루돌프-아우구스트 외트커의 세 번째 결혼에서 낳은 세 자녀(알프레트·카를 페르디난트·율리아 요한나)가 새 지주회사 Geschwister Oetker로 헨켈 프라익세넷(스파클링 와인)·호텔(르 브리스톨 등)·화학(부덴하임)·미술 컬렉션을 가져감.','나머지 가지(리하르트·필립 등)는 식품(Dr. Oetker)·맥주(라데베르거)를 유지. 2021년 11월 분할 완료.'],
+ bo:[['시사점','분할은 오랜 법적 분쟁을 거친 뒤에야 이뤄졌다. 사업부 단위로 명확히 나눌 수 있었기에 직원·사업에는 영향이 없었다는 점이 강조됐다.']],
+ imp:'가족 갈등이 장기화되면 "분할"이 최선의 출구가 된다. 사업부가 독립적으로 운영 가능한 단위로 정리돼 있어야 분할 비용이 낮다.',
+ charts:[{t:'steps', title:'외트커 그룹 분할 (2021)', data:['수십 년 이복형제 갈등·소송','2021.7 분할 결정 발표','Dr. August Oetker KG: 식품·맥주','Geschwister Oetker: 와인·호텔·화학·미술','2021.11 분할 완료']}],
+ ev:[[1891,null,'창업','아우구스트 외트커, 베이킹파우더 사업 시작'],[2007,1,'상속','루돌프-아우구스트 외트커 별세'],[2021,7,'분할','외트커 그룹 2개 그룹 분할 발표'],[2021,11,'분할','분할 완료 — Geschwister Oetker 출범']],
+ links:[...stdG('Oetker family split','https://www.oetker-gruppe.de'),['Oetker 보도자료: 분할 결정(2021.7)','https://oetker-gruppe.de/assets/hygraph/iosaXx72QQel4CFAvFqc'],['Oetker 보도자료: 분할 완료(2021.11)','https://oetker-gruppe.de/assets/hygraph/C55dDi3HRK2gjz1z0s10']]
+});
+
+DATA.push({
+ id:'porsche', no:55, n:'포르쉐·피에히家 (VW)', r:'EU', cat:'global', ci:[['Porsche SE','porsche-se.com','#b12b28'],['Volkswagen','volkswagen.com','#001e50']], color:'#7a1c1a',
+ hl:'두 사촌 가문이 의결권주 100% — 지주회사로 폭스바겐 지배', types:['두 가문 공동지배','가족 지주회사'], pre:'페르디난트 포르쉐', suc:'포르쉐·피에히 가문 (Porsche SE)',
+ sum:['포르쉐 창업자의 아들(포르쉐) 계열과 딸(피에히) 계열 두 가문이 지주회사 Porsche SE의 보통주(의결권주) 전부를 보유.','Porsche SE는 폭스바겐 의결권의 과반(약 53%)을 보유해 그룹을 지배.','2008~2009년 Porsche SE의 폭스바겐 인수 시도가 실패하며 역으로 포르쉐 자동차가 폭스바겐에 편입(2012), 두 가문 간 갈등이 표면화되기도 했다.'],
+ bo:[['시사점','두 가문이 하나의 지주회사에 의결권을 결집해 "가문 vs 가문"이 아닌 "가문 연합 vs 외부"의 구도를 만든 사례. 2022년 포르쉐 AG 상장 때 Porsche SE가 포르쉐 AG 보통주 25%+1주를 다시 확보했다.']],
+ imp:'가계별로 법인을 나누는 대신 공동 지주회사에 의결권을 묶는 방식도 있다. 이 경우 지주회사 내부의 의사결정 규칙(가계별 이사 수·거부권)이 핵심이다.',
+ charts:[{t:'compare', title:'Porsche SE의 폭스바겐 보유 (개략)', unit:'%', s:['자본','의결권'], data:[['Porsche SE',31.9,53.3]], note:'일반적으로 알려진 개략치'}],
+ ev:[[1931,null,'창업','페르디난트 포르쉐 설계사무소 설립'],[2009,null,'분쟁','Porsche SE의 폭스바겐 인수 시도 실패'],[2012,8,'합병','포르쉐 자동차 사업, 폭스바겐에 완전 편입'],[2022,9,'지분변동','포르쉐 AG 상장 — Porsche SE 보통주 25%+1주 확보']],
+ links:stdG('Porsche SE Piech family Volkswagen','https://www.porsche-se.com')
+});
+
+const FTMAP={"samsung": ["samsung"], "samsung-split": ["samsung"], "shinsegae": ["samsung"], "cj": ["samsung"], "sk": ["sk"], "hyundai": ["hyundai"], "hyundaidept": ["hyundai"], "lg": ["lgls"], "lg-gs": ["lgls", "gs"], "lg-lx": ["lgls"], "ls": ["lgls"], "lotte": ["lotte"], "hanwha": ["hanwha"], "gs": ["gs"], "doosan": ["doosan"], "dl": ["dl"], "dongwon": ["dongwon"], "hyosung": ["hyosung"], "hankook": ["hyosung"], "hanjin": ["hanjin"], "koreazinc": ["zinc"], "kolon": ["kolon"], "kolmar": ["kolmar"]};
+const FTF={"dongwon": "동원 · 한국투자금융", "doosan": "두산", "dl": "DL (옛 대림)", "lotte": "롯데 · 농심 (범롯데가)", "samsung": "삼성 · CJ · 신세계 · 한솔 (범삼성가)", "samchully": "삼천리 · 삼탄(ST인터내셔널)", "amore": "아모레퍼시픽", "sk": "SK", "lgls": "LG · LS (범LG가)", "zinc": "영풍 · 고려아연", "orion": "오리온 · 동양", "gs": "GS (허씨 일가)", "kolon": "코오롱", "taekwang": "태광", "kolmar": "한국콜마", "hanjin": "한진 · 메리츠", "hanwha": "한화", "hyundai": "현대 (범현대가)", "hyosung": "효성 · 한국앤컴퍼니 (범효성가)"};
+const FTP=[["윤윤옥", 0, "samchully"], ["이황주", 1, "samchully"], ["유봉주", 3, "samchully"], ["김성숙", 4, "samchully"], ["이장균", 5, "samchully"], ["박옥순", 6, "samchully"], ["유성연", 7, "samchully"], ["유계정", 8, "samchully"], ["이천득", 9, "samchully"], ["조신섭", 10, "samchully"], ["전혜연", 12, "samchully"], ["이만득", 13, "samchully"], ["진주화", 14, "samchully"], ["이태성", 16, "samchully"], ["유명옥", 17, "samchully"], ["이민엽", 18, "samchully"], ["유혜숙", 19, "samchully"], ["유상덕", 20, "samchully"], ["정선호", 21, "samchully"], ["이은백", 22, "samchully"], ["이은아", 23, "samchully"], ["이은미", 24, "samchully"], ["조재석", 25, "samchully"], ["이은희", 26, "samchully"], ["이은남", 27, "samchully"], ["이은선", 28, "samchully"], ["이준영", 29, "samchully"], ["이찬영", 30, "samchully"], ["이규빈", 31, "samchully"], ["이규환", 32, "samchully"], ["유용훈", 33, "samchully"], ["유용욱", 34, "samchully"], ["권재림", 35, "samsung"], ["이찬우", 36, "samsung"], ["이병철", 37, "samsung"], ["이계동", 38, "samsung"], ["이명점", 39, "samsung"], ["이병각", 41, "samsung"], ["허순구", 42, "samsung"], ["이분시", 43, "samsung"], ["조운해", 44, "samsung"], ["이인희", 45, "samsung"], ["손복남", 46, "samsung"], ["이맹희", 47, "samsung"], ["이창희", 49, "samsung"], ["구자학", 50, "samsung"], ["이숙희", 51, "samsung"], ["이순희", 53, "samsung"], ["이덕희", 55, "samsung"], ["홍라희", 56, "samsung"], ["이건희", 57, "samsung"], ["정재은", 58, "samsung"], ["이명희", 59, "samsung"], ["정재은", 60, "samsung"], ["이태휘", 61, "samsung"], ["이혜자", 62, "samsung"], ["이정남", 63, "samsung"], ["조동혁", 64, "samsung"], ["이미성", 65, "samsung"], ["조동만", 66, "samsung"], ["안영주", 67, "samsung"], ["조동길", 68, "samsung"], ["권대규", 69, "samsung"], ["조옥형", 70, "samsung"], ["조자형", 72, "samsung"], ["김석기", 73, "samsung"], ["이미경", 74, "samsung"], ["김희재", 75, "samsung"], ["이재현", 76, "samsung"], ["민재원", 77, "samsung"], ["이재환", 78, "samsung"], ["이재휘", 79, "samsung"], ["김희정", 80, "samsung"], ["이재관", 81, "samsung"], ["최선희", 82, "samsung"], ["이재찬", 83, "samsung"], ["김지연", 84, "samsung"], ["이재원", 85, "samsung"], ["조명희", 86, "samsung"], ["이혜진", 87, "samsung"], ["심윤보", 88, "samsung"], ["구본성", 89, "samsung"], ["이영열", 90, "samsung"], ["구미현", 91, "samsung"], ["조정호", 92, "samsung"], ["구명진", 93, "samsung"], ["구지은", 94, "samsung"], ["김상용", 96, "samsung"], ["이권수", 97, "samsung"], ["이유정", 98, "samsung"], ["임세령", 99, "samsung"], ["이재용", 100, "samsung"], ["임우재", 101, "samsung"], ["이부진", 102, "samsung"], ["김재열", 103, "samsung"], ["이서현", 104, "samsung"], ["이윤형", 105, "samsung"], ["고현정", 106, "samsung"], ["한지희", 107, "samsung"], ["정용진", 108, "samsung"], ["문성욱", 109, "samsung"], ["정유경", 110, "samsung"], ["이지호", 111, "samsung"], ["이원주", 112, "samsung"], ["임동현", 113, "samsung"], ["김지이", 114, "samsung"], ["김지수", 115, "samsung"], ["김지후", 116, "samsung"], ["김성준", 117, "samsung"], ["정해찬", 118, "samsung"], ["정해인", 119, "samsung"], ["정해윤", 120, "samsung"], ["정해준", 121, "samsung"], ["문서윤", 122, "samsung"], ["문서진", 123, "samsung"], ["한성실", 124, "hyundai"], ["정봉식", 125, "hyundai"], ["정인식", 126, "hyundai"], ["정진식", 127, "hyundai"], ["정명식", 128, "hyundai"], ["정택식", 129, "hyundai"], ["정기식", 130, "hyundai"], ["정순식", 131, "hyundai"], ["변중석", 132, "hyundai"], ["정주영", 133, "hyundai"], ["김월계", 134, "hyundai"], ["정인영", 135, "hyundai"], ["박병임", 136, "hyundai"], ["정순영", 137, "hyundai"], ["김영주", 138, "hyundai"], ["정희영", 139, "hyundai"], ["박영자", 140, "hyundai"], ["정세영", 141, "hyundai"], ["장정자", 142, "hyundai"], ["정신영", 143, "hyundai"], ["조은주", 144, "hyundai"], ["정상영", 145, "hyundai"], ["이양자", 146, "hyundai"], ["정몽필", 147, "hyundai"], ["이정화", 148, "hyundai"], ["정몽구", 149, "hyundai"], ["우경숙", 150, "hyundai"], ["정몽근", 151, "hyundai"], ["정희영", 152, "hyundai"], ["정경희", 153, "hyundai"], ["이행자", 154, "hyundai"], ["정몽우", 155, "hyundai"], ["현정은", 156, "hyundai"], ["정몽헌", 157, "hyundai"], ["김영명", 158, "hyundai"], ["정몽준", 159, "hyundai"], ["김혜영", 160, "hyundai"], ["정몽윤", 161, "hyundai"], ["권준희", 162, "hyundai"], ["정몽일", 163, "hyundai"], ["정정인", 164, "hyundai"], ["정정임", 165, "hyundai"], ["정형숙", 166, "hyundai"], ["이광희", 167, "hyundai"], ["정몽국", 168, "hyundai"], ["홍인화", 169, "hyundai"], ["정몽원", 170, "hyundai"], ["김자응", 171, "hyundai"], ["정문숙", 172, "hyundai"], ["김미희", 173, "hyundai"], ["진영심", 174, "hyundai"], ["정몽선", 175, "hyundai"], ["안정해", 176, "hyundai"], ["정몽석", 177, "hyundai"], ["박지영", 178, "hyundai"], ["정몽훈", 179, "hyundai"], ["김수혜", 180, "hyundai"], ["정몽용", 181, "hyundai"], ["이주환", 182, "hyundai"], ["정정숙", 183, "hyundai"], ["김윤수", 184, "hyundai"], ["김근수", 186, "hyundai"], ["노경수", 187, "hyundai"], ["정숙영", 188, "hyundai"], ["정몽규", 190, "hyundai"], ["김종엽", 191, "hyundai"], ["정유경", 192, "hyundai"], ["임광수", 193, "hyundai"], ["정일경", 194, "hyundai"], ["이문희", 195, "hyundai"], ["정몽혁", 196, "hyundai"], ["홍은진", 197, "hyundai"], ["정몽진", 198, "hyundai"], ["최은정", 199, "hyundai"], ["곽지은", 200, "hyundai"], ["정몽익", 201, "hyundai"], ["이수진", 202, "hyundai"], ["정몽열", 203, "hyundai"], ["정은희", 205, "hyundai"], ["김지용", 206, "hyundai"], ["정유희", 207, "hyundai"], ["선두훈", 208, "hyundai"], ["정성이", 209, "hyundai"], ["정태영", 210, "hyundai"], ["정명이", 211, "hyundai"], ["신성재", 212, "hyundai"], ["정윤이", 213, "hyundai"], ["정지선", 214, "hyundai"], ["정의선", 215, "hyundai"], ["황서림", 216, "hyundai"], ["정지선", 217, "hyundai"], ["허승원", 218, "hyundai"], ["정교선", 219, "hyundai"], ["김지향", 220, "hyundai"], ["정재윤", 221, "hyundai"], ["박승준", 222, "hyundai"], ["정윤미", 223, "hyundai"], ["남석우", 224, "hyundai"], ["정윤선", 225, "hyundai"], ["구은희", 226, "hyundai"], ["정일선", 227, "hyundai"], ["김선희", 228, "hyundai"], ["정문선", 229, "hyundai"], ["노현정", 230, "hyundai"], ["정대선", 231, "hyundai"], ["신두식", 232, "hyundai"], ["정지이", 233, "hyundai"], ["김도원", 234, "hyundai"], ["정영이", 235, "hyundai"], ["정영선", 236, "hyundai"], ["정현선", 237, "hyundai"], ["정기선", 238, "hyundai"], ["서승범", 239, "hyundai"], ["정남이", 240, "hyundai"], ["백종현", 241, "hyundai"], ["정선이", 242, "hyundai"], ["정예선", 243, "hyundai"], ["김현강", 244, "hyundai"], ["정정이", 245, "hyundai"], ["정경선", 246, "hyundai"], ["정현선", 247, "hyundai"], ["정문이", 248, "hyundai"], ["정지혜", 249, "hyundai"], ["김성민", 250, "hyundai"], ["정태선", 251, "hyundai"], ["정사라", 252, "hyundai"], ["이윤행", 253, "hyundai"], ["정지연", 254, "hyundai"], ["강인찬", 255, "hyundai"], ["정지수", 256, "hyundai"], ["김태호", 257, "hyundai"], ["정재은", 258, "hyundai"], ["정지은", 259, "hyundai"], ["정형선", 260, "hyundai"], ["정예린", 261, "hyundai"], ["조성민", 262, "hyundai"], ["정정은", 263, "hyundai"], ["정주은", 264, "hyundai"], ["정광선", 265, "hyundai"], ["정임은", 266, "hyundai"], ["정유은", 267, "hyundai"], ["정윤선", 268, "hyundai"], ["정인선", 269, "hyundai"], ["정호선", 270, "hyundai"], ["이재인", 271, "hyundai"], ["김용석", 272, "hyundai"], ["김용범", 273, "hyundai"], ["김용준", 274, "hyundai"], ["김용민", 275, "hyundai"], ["김나연", 276, "hyundai"], ["김주연", 277, "hyundai"], ["노희진", 278, "hyundai"], ["노인영", 279, "hyundai"], ["정준선", 281, "hyundai"], ["정원선", 282, "hyundai"], ["정운선", 283, "hyundai"], ["김지수", 284, "hyundai"], ["김연수", 285, "hyundai"], ["정현이", 286, "hyundai"], ["정두선", 287, "hyundai"], ["정우선", 288, "hyundai"], ["정재림", 289, "hyundai"], ["정명선", 290, "hyundai"], ["정선우", 291, "hyundai"], ["정수윤", 292, "hyundai"], ["정제선", 293, "hyundai"], ["정한선", 294, "hyundai"], ["정연선", 295, "hyundai"], ["정도선", 296, "hyundai"], ["정다인", 297, "hyundai"], ["김진석", 298, "hyundai"], ["김진하", 299, "hyundai"], ["길성진", 300, "hyundai"], ["선아영", 301, "hyundai"], ["채수연", 302, "hyundai"], ["선동욱", 303, "hyundai"], ["김동혁", 304, "hyundai"], ["정유미", 305, "hyundai"], ["정유진", 306, "hyundai"], ["신우진", 309, "hyundai"], ["신우택", 310, "hyundai"], ["신우현", 311, "hyundai"], ["김지호", 312, "hyundai"], ["정진희", 313, "hyundai"], ["정창철", 314, "hyundai"], ["정진아", 315, "hyundai"], ["정창덕", 316, "hyundai"], ["정다나", 317, "hyundai"], ["정창욱", 318, "hyundai"], ["정창준", 319, "hyundai"], ["정창윤", 320, "hyundai"], ["정창현", 321, "hyundai"], ["정진주", 322, "hyundai"], ["정창민", 323, "hyundai"], ["정진원", 324, "hyundai"], ["정진윤", 325, "hyundai"], ["정진예", 326, "hyundai"], ["정창건", 327, "hyundai"], ["정창성", 328, "hyundai"], ["신혜윤", 329, "hyundai"], ["신혜리", 330, "hyundai"], ["정진율", 331, "hyundai"], ["정창빈", 332, "hyundai"], ["김호중", 333, "hyundai"], ["최두혁", 335, "sk"], ["이동대", 336, "sk"], ["최학배", 337, "sk"], ["표현구", 338, "sk"], ["최양분", 339, "sk"], ["여운창", 340, "sk"], ["최양순", 341, "sk"], ["노순애", 342, "sk"], ["최종건", 343, "sk"], ["박계희", 344, "sk"], ["최종현", 345, "sk"], ["이한용", 346, "sk"], ["최종분", 347, "sk"], ["장명순", 348, "sk"], ["최종관", 349, "sk"], ["조제동", 350, "sk"], ["최종순", 351, "sk"], ["조동옥", 352, "sk"], ["최종욱", 353, "sk"], ["표인수", 354, "sk"], ["표경숙", 355, "sk"], ["표혜숙", 356, "sk"], ["표문수", 357, "sk"], ["여선구", 358, "sk"], ["여춘구", 359, "sk"], ["여인구", 360, "sk"], ["여문구", 361, "sk"], ["신일경", 362, "sk"], ["여훈구", 363, "sk"], ["김채헌", 364, "sk"], ["최윤원", 365, "sk"], ["백해영", 366, "sk"], ["최신원", 367, "sk"], ["고광천", 368, "sk"], ["최정원", 369, "sk"], ["박장석", 370, "sk"], ["최혜원", 371, "sk"], ["최지원", 372, "sk"], ["이동욱", 373, "sk"], ["최예정", 374, "sk"], ["최유경", 375, "sk"], ["최창원", 376, "sk"], ["노소영", 377, "sk"], ["김희영", 378, "sk"], ["최태원", 379, "sk"], ["채서영", 380, "sk"], ["최재원", 381, "sk"], ["최기원", 382, "sk"], ["이인환", 383, "sk"], ["정재현", 384, "sk"], ["이숙현", 385, "sk"], ["여인택", 386, "sk"], ["여현정", 387, "sk"], ["여인열", 388, "sk"], ["최성훈", 389, "sk"], ["최서희", 390, "sk"], ["최은진", 391, "sk"], ["최현진", 392, "sk"], ["최영근", 393, "sk"], ["최유진", 395, "sk"], ["장용건", 396, "sk"], ["최영진", 397, "sk"], ["최유진", 398, "sk"], ["최성환", 399, "sk"], ["고재우", 400, "sk"], ["고재윤", 401, "sk"], ["박현선", 402, "sk"], ["박민선", 403, "sk"], ["한주현", 404, "sk"], ["한석현", 405, "sk"], ["이유미", 406, "sk"], ["이승환", 407, "sk"], ["최경진", 408, "sk"], ["최민근", 409, "sk"], ["윤도연", 410, "sk"], ["최윤정", 411, "sk"], ["최민정", 413, "sk"], ["최인근", 414, "sk"], ["최시아", 415, "sk"], ["최성근", 416, "sk"], ["최원정", 417, "sk"], ["최동근", 418, "sk"], ["구재서", 420, "lgls"], ["허을수", 421, "lgls"], ["구인회", 422, "lgls"], ["안남이", 423, "lgls"], ["구철회", 424, "lgls"], ["김증문", 425, "lgls"], ["구정회", 426, "lgls"], ["구태회", 428, "lgls"], ["구평회", 430, "lgls"], ["유한선", 431, "lgls"], ["구두회", 432, "lgls"], ["박진동", 433, "lgls"], ["구자숙", 434, "lgls"], ["하정임", 435, "lgls"], ["구자경", 436, "lgls"], ["홍승해", 437, "lgls"], ["구자승", 438, "lgls"], ["이숙희", 439, "lgls"], ["구자학", 440, "lgls"], ["이의숙", 441, "lgls"], ["구자두", 442, "lgls"], ["김청자", 443, "lgls"], ["구자일", 444, "lgls"], ["이재연", 445, "lgls"], ["구자혜", 446, "lgls"], ["이재원", 447, "lgls"], ["구자영", 448, "lgls"], ["류지민", 449, "lgls"], ["구순자", 450, "lgls"], ["조아란", 451, "lgls"], ["구자극", 452, "lgls"], ["허준구", 453, "lgls"], ["구위숙", 454, "lgls"], ["이호덕", 455, "lgls"], ["구영희", 456, "lgls"], ["유영희", 457, "lgls"], ["구자원", 458, "lgls"], ["정승화", 459, "lgls"], ["구자애", 460, "lgls"], ["이갑희", 461, "lgls"], ["구자성", 462, "lgls"], ["박용훈", 463, "lgls"], ["구선희", 464, "lgls"], ["임방인", 465, "lgls"], ["구자훈", 466, "lgls"], ["이영희", 467, "lgls"], ["구자준", 468, "lgls"], ["정정자", 469, "lgls"], ["구자윤", 470, "lgls"], ["이화숙", 471, "lgls"], ["구형우", 472, "lgls"], ["이규영", 473, "lgls"], ["구숙희", 474, "lgls"], ["조원희", 475, "lgls"], ["구자헌", 476, "lgls"], ["심영숙", 477, "lgls"], ["구자섭", 478, "lgls"], ["하영준", 479, "lgls"], ["구명희", 480, "lgls"], ["박정화", 481, "lgls"], ["구자민", 482, "lgls"], ["이준범", 483, "lgls"], ["구근희", 484, "lgls"], ["지순혜", 485, "lgls"], ["구자홍", 486, "lgls"], ["이인정", 487, "lgls"], ["구혜정", 488, "lgls"], ["김태향", 489, "lgls"], ["구자엽", 490, "lgls"], ["조미연", 491, "lgls"], ["구자명", 492, "lgls"], ["홍정원", 493, "lgls"], ["구자철", 494, "lgls"], ["이현주", 495, "lgls"], ["구자열", 496, "lgls"], ["이현주", 497, "lgls"], ["구자용", 498, "lgls"], ["독고진", 499, "lgls"], ["구자균", 500, "lgls"], ["주진규", 501, "lgls"], ["구혜원", 502, "lgls"], ["김중민", 503, "lgls"], ["구은정", 504, "lgls"], ["구지희", 505, "lgls"], ["장인영", 506, "lgls"], ["구자은", 507, "lgls"], ["김동범", 508, "lgls"], ["구재희", 509, "lgls"], ["박미나", 510, "lgls"], ["김영식", 511, "lgls"], ["구본무", 512, "lgls"], ["김화중", 513, "lgls"], ["구훤미", 514, "lgls"], ["구본능", 516, "lgls"], ["김은미", 517, "lgls"], ["구본준", 518, "lgls"], ["최병민", 519, "lgls"], ["구미정", 520, "lgls"], ["조경아", 521, "lgls"], ["구본식", 522, "lgls"], ["구본걸", 523, "lgls"], ["구본순", 524, "lgls"], ["이종서", 525, "lgls"], ["이은영", 526, "lgls"], ["구본진", 527, "lgls"], ["심윤보", 528, "lgls"], ["구본성", 529, "lgls"], ["이영열", 530, "lgls"], ["구미현", 531, "lgls"], ["조정호", 532, "lgls"], ["구명진", 533, "lgls"], ["구지은", 534, "lgls"], ["심현주", 535, "lgls"], ["구혜란", 536, "lgls"], ["장원우", 537, "lgls"], ["구혜선", 538, "lgls"], ["이성은", 539, "lgls"], ["구본천", 540, "lgls"], ["박성은", 541, "lgls"], ["구본완", 542, "lgls"], ["구본길", 543, "lgls"], ["구은미", 544, "lgls"], ["오은주", 545, "lgls"], ["이선용", 546, "lgls"], ["추재희", 547, "lgls"], ["이지용", 548, "lgls"], ["김준홍", 549, "lgls"], ["이혜정", 550, "lgls"], ["이욱진", 551, "lgls"], ["이주영", 552, "lgls"], ["허창수", 553, "lgls"], ["한명숙", 554, "lgls"], ["허정수", 555, "lgls"], ["이영아", 556, "lgls"], ["허진수", 557, "lgls"], ["노경선", 558, "lgls"], ["허명수", 559, "lgls"], ["이지원", 560, "lgls"], ["허태수", 561, "lgls"], ["선석훈", 562, "lgls"], ["구지연", 563, "lgls"], ["구지정", 564, "lgls"], ["구본상", 565, "lgls"], ["구본엽", 566, "lgls"], ["정영준", 567, "lgls"], ["구본희", 568, "lgls"], ["진상범", 569, "lgls"], ["구본주", 570, "lgls"], ["구본미", 571, "lgls"], ["이연주", 572, "lgls"], ["구본욱", 573, "lgls"], ["구원모", 574, "lgls"], ["구연경", 576, "lgls"], ["정효정", 577, "lgls"], ["구광모", 578, "lgls"], ["구연수", 579, "lgls"], ["정효정", 580, "lgls"], ["구광모", 581, "lgls"], ["구연서", 582, "lgls"], ["구지수", 583, "lgls"], ["구현모", 584, "lgls"], ["허정현", 586, "lgls"], ["유작괘", 587, "lotte"], ["신석곤", 588, "lotte"], ["정지내", 589, "lotte"], ["신진걸", 590, "lotte"], ["김순필", 591, "lotte"], ["박대방", 592, "lotte"], ["신진수", 593, "lotte"], ["김원주", 594, "lotte"], ["서인애", 595, "lotte"], ["신병호", 596, "lotte"], ["노순화", 597, "lotte"], ["서미경", 599, "lotte"], ["신격호", 600, "lotte"], ["송수영", 601, "lotte"], ["신철호", 602, "lotte"], ["서병택", 603, "lotte"], ["신소하", 604, "lotte"], ["우동조", 605, "lotte"], ["신경애", 606, "lotte"], ["김낙양", 607, "lotte"], ["신춘호", 608, "lotte"], ["박성황", 609, "lotte"], ["신경숙", 610, "lotte"], ["심정자", 611, "lotte"], ["신선호", 612, "lotte"], ["최현열", 613, "lotte"], ["신정숙", 614, "lotte"], ["한일랑", 615, "lotte"], ["신준호", 616, "lotte"], ["김기병", 617, "lotte"], ["신정희", 618, "lotte"], ["김흥규", 619, "lotte"], ["신영우", 620, "lotte"], ["김영재", 621, "lotte"], ["신복남", 622, "lotte"], ["유재순", 623, "lotte"], ["신동인", 624, "lotte"], ["한영애", 625, "lotte"], ["신동립", 626, "lotte"], ["양도기", 627, "lotte"], ["신지현", 628, "lotte"], ["신주현", 629, "lotte"], ["신영자", 631, "lotte"], ["조은주", 632, "lotte"], ["신동주", 633, "lotte"], ["신동빈", 635, "lotte"], ["신유미", 636, "lotte"], ["조용완", 637, "lotte"], ["신혜경", 638, "lotte"], ["신창훈", 639, "lotte"], ["신동선", 640, "lotte"], ["장태규", 641, "lotte"], ["신미진", 642, "lotte"], ["정승원", 643, "lotte"], ["신동림", 644, "lotte"], ["염정선", 645, "lotte"], ["신동훈", 646, "lotte"], ["정경언", 647, "lotte"], ["신혜승", 648, "lotte"], ["엄태윤", 649, "lotte"], ["신지은", 650, "lotte"], ["신수연", 651, "lotte"], ["서정규", 652, "lotte"], ["우휴미", 653, "lotte"], ["서정호", 654, "lotte"], ["서경자", 655, "lotte"], ["서정림", 656, "lotte"], ["서영운", 657, "lotte"], ["박희청", 658, "lotte"], ["우숙희", 659, "lotte"], ["우희준", 660, "lotte"], ["우가야", 661, "lotte"], ["이주희", 662, "lotte"], ["박재준", 664, "lotte"], ["신현주", 665, "lotte"], ["민선영", 666, "lotte"], ["신동원", 667, "lotte"], ["김희선", 668, "lotte"], ["신동윤", 669, "lotte"], ["노재경", 670, "lotte"], ["신동익", 671, "lotte"], ["서경배", 672, "lotte"], ["신윤경", 673, "lotte"], ["김영대", 674, "lotte"], ["정형은", 676, "lotte"], ["박기택", 677, "lotte"], ["이호진", 678, "lotte"], ["신유나", 679, "lotte"], ["신동우", 680, "lotte"], ["신미나", 681, "lotte"], ["신동준", 682, "lotte"], ["조수호", 683, "lotte"], ["최은영", 684, "lotte"], ["최은정", 686, "lotte"], ["원유경", 687, "lotte"], ["최강용", 688, "lotte"], ["최은진", 689, "lotte"], ["신동학", 690, "lotte"], ["최윤숙", 691, "lotte"], ["신동환", 692, "lotte"], ["윤상현", 693, "lotte"], ["신경아", 694, "lotte"], ["홍지현", 695, "lotte"], ["김한성", 696, "lotte"], ["이은희", 697, "lotte"], ["김한준", 698, "lotte"], ["신형근", 699, "lotte"], ["신정근", 700, "lotte"], ["신지민", 701, "lotte"], ["장재영", 702, "lotte"], ["장혜선", 703, "lotte"], ["양성욱", 704, "lotte"], ["장선윤", 705, "lotte"], ["이승환", 706, "lotte"], ["장정안", 707, "lotte"], ["신정훈", 708, "lotte"], ["신유열", 710, "lotte"], ["신규미", 711, "lotte"], ["신승은", 713, "lotte"], ["신현열", 714, "lotte"], ["신기현", 715, "lotte"], ["박혜성", 716, "lotte"], ["정규일", 717, "lotte"], ["박혜정", 718, "lotte"], ["신수정", 719, "lotte"], ["신수현", 720, "lotte"], ["신상열", 721, "lotte"], ["신은선", 722, "lotte"], ["신시열", 723, "lotte"], ["신승렬", 724, "lotte"], ["신유정", 725, "lotte"], ["서민정", 727, "lotte"], ["서호정", 728, "lotte"], ["이현준", 729, "lotte"], ["이현나", 730, "lotte"], ["조유경", 731, "lotte"], ["조유홍", 732, "lotte"], ["정선우", 733, "lotte"], ["정수윤", 734, "lotte"], ["정제선", 735, "lotte"], ["최성원", 736, "lotte"], ["최성현", 737, "lotte"], ["최성윤", 738, "lotte"], ["김경훈", 739, "lotte"], ["김민주", 740, "lotte"], ["하위정", 750, "gs"], ["허만정", 751, "gs"], ["허만종", 752, "gs"], ["허만옥", 753, "gs"], ["이행좌", 754, "gs"], ["허정구", 755, "gs"], ["최필선", 756, "gs"], ["허학구", 757, "gs"], ["구위숙", 758, "gs"], ["허준구", 759, "gs"], ["윤봉식", 760, "gs"], ["허신구", 761, "gs"], ["김영자", 762, "gs"], ["허완구", 763, "gs"], ["최윤혜", 764, "gs"], ["허승효", 765, "gs"], ["조희숙", 766, "gs"], ["허승표", 767, "gs"], ["이경훈", 768, "gs"], ["허승조", 769, "gs"], ["구자영", 770, "gs"], ["허남각", 771, "gs"], ["김희철", 772, "gs"], ["허영자", 773, "gs"], ["김자경", 774, "gs"], ["허동수", 775, "gs"], ["김영자", 776, "gs"], ["허광수", 777, "gs"], ["윤후명", 778, "gs"], ["허영숙", 779, "gs"], ["유시권", 780, "gs"], ["허혜자", 781, "gs"], ["배진숙", 782, "gs"], ["허준수", 783, "gs"], ["허명자", 784, "gs"], ["허숙원", 785, "gs"], ["이주영", 786, "gs"], ["허창수", 787, "gs"], ["한명숙", 788, "gs"], ["허정수", 789, "gs"], ["이영아", 790, "gs"], ["허진수", 791, "gs"], ["노경선", 792, "gs"], ["허명수", 793, "gs"], ["이지원", 794, "gs"], ["허태수", 795, "gs"], ["함경희", 796, "gs"], ["허경수", 797, "gs"], ["최대석", 798, "gs"], ["허연호", 799, "gs"], ["박태영", 800, "gs"], ["허연숙", 801, "gs"], ["이호정", 802, "gs"], ["허연수", 803, "gs"], ["정혜신", 804, "gs"], ["허용수", 805, "gs"], ["조재혁", 806, "gs"], ["허인영", 807, "gs"], ["손정민", 808, "gs"], ["허영수", 809, "gs"], ["허임수", 810, "gs"], ["이은성", 811, "gs"], ["허윤수", 812, "gs"], ["박세철", 813, "gs"], ["허서정", 814, "gs"], ["박태윤", 815, "gs"], ["허준수", 816, "gs"], ["허지안", 817, "gs"], ["허민경", 818, "gs"], ["정대호", 819, "gs"], ["허정윤", 820, "gs"], ["유재상", 821, "gs"], ["허준홍", 822, "gs"], ["박성희", 823, "gs"], ["김성식", 824, "gs"], ["장현주", 825, "gs"], ["김찬식", 826, "gs"], ["양성원", 827, "gs"], ["김은식", 828, "gs"], ["이희정", 829, "gs"], ["허세홍", 830, "gs"], ["신혜진", 831, "gs"], ["허자홍", 832, "gs"], ["이인범", 833, "gs"], ["허지영", 834, "gs"], ["방준오", 835, "gs"], ["허유정", 836, "gs"], ["유재상", 837, "gs"], ["허준홍", 838, "gs"], ["홍정현", 839, "gs"], ["허서홍", 840, "gs"], ["유승현", 841, "gs"], ["유은주", 842, "gs"], ["유중하", 843, "gs"], ["허자윤", 844, "gs"], ["신화영", 845, "gs"], ["허제홍", 846, "gs"], ["허제현", 847, "gs"], ["허윤영", 848, "gs"], ["이경은", 849, "gs"], ["허윤홍", 850, "gs"], ["허철홍", 851, "gs"], ["허두홍", 852, "gs"], ["허치홍", 853, "gs"], ["허진홍", 854, "gs"], ["허주홍", 855, "gs"], ["허태홍", 856, "gs"], ["허정현", 857, "gs"], ["허수연", 858, "gs"], ["박철완", 859, "gs"], ["허지연", 860, "gs"], ["허선홍", 861, "gs"], ["허원홍", 862, "gs"], ["허성윤", 863, "gs"], ["허석홍", 864, "gs"], ["허정홍", 865, "gs"], ["허지홍", 866, "gs"], ["허찬홍", 867, "gs"], ["허은홍", 868, "gs"], ["허인홍", 869, "gs"], ["허민홍", 870, "gs"], ["허지유", 871, "gs"], ["김진숙", 872, "zinc"], ["장병희", 873, "zinc"], ["황명도", 874, "zinc"], ["최기호", 875, "zinc"], ["장현주", 876, "zinc"], ["최증자", 877, "zinc"], ["장철진", 878, "zinc"], ["장윤주", 879, "zinc"], ["김혜경", 880, "zinc"], ["장형진", 881, "zinc"], ["유중근", 882, "zinc"], ["최창걸", 883, "zinc"], ["김록희", 884, "zinc"], ["최창영", 885, "zinc"], ["이신영", 886, "zinc"], ["최창근", 887, "zinc"], ["정지혜", 888, "zinc"], ["최창규", 889, "zinc"], ["한진희", 890, "zinc"], ["최정운", 891, "zinc"], ["김현수", 892, "zinc"], ["장세욱", 893, "zinc"], ["정수현", 894, "zinc"], ["장세명", 895, "zinc"], ["허정석", 896, "zinc"], ["장세경", 897, "zinc"], ["김엔젤라", 898, "zinc"], ["장세준", 899, "zinc"], ["김수연", 900, "zinc"], ["장세환", 901, "zinc"], ["인경민", 902, "zinc"], ["장혜선", 903, "zinc"], ["박철우", 905, "zinc"], ["최영아", 906, "zinc"], ["이경은", 907, "zinc"], ["최윤범", 908, "zinc"], ["박현정", 909, "zinc"], ["최내현", 910, "zinc"], ["이원복", 911, "zinc"], ["최은아", 912, "zinc"], ["김미숙", 913, "zinc"], ["최정일", 914, "zinc"], ["천세전", 915, "zinc"], ["최경아", 916, "zinc"], ["방성훈", 917, "zinc"], ["최강민", 918, "zinc"], ["김지수", 919, "zinc"], ["최민석", 920, "zinc"], ["최주원", 921, "zinc"], ["최정상", 922, "zinc"], ["최은오", 923, "zinc"], ["최민정", 924, "zinc"], ["최윤석", 925, "zinc"], ["정정숙", 926, "doosan"], ["박승직", 927, "doosan"], ["박승완", 928, "doosan"], ["박승기", 929, "doosan"], ["명계춘", 930, "doosan"], ["박두병", 931, "doosan"], ["주순희", 932, "doosan"], ["박우병", 933, "doosan"], ["박기병", 934, "doosan"], ["박규병", 935, "doosan"], ["박영희", 937, "doosan"], ["이응숙", 938, "doosan"], ["박용곤", 939, "doosan"], ["김세권", 940, "doosan"], ["박용언", 941, "doosan"], ["최금숙", 942, "doosan"], ["박용오", 943, "doosan"], ["김영희", 944, "doosan"], ["박용성", 945, "doosan"], ["엄명자", 946, "doosan"], ["박용현", 947, "doosan"], ["강신애", 948, "doosan"], ["박용만", 949, "doosan"], ["이상희", 950, "doosan"], ["박용욱", 951, "doosan"], ["김소영", 952, "doosan"], ["박정원", 953, "doosan"], ["서경석", 954, "doosan"], ["박혜원", 955, "doosan"], ["서지원", 956, "doosan"], ["박지원", 957, "doosan"], ["권혜경", 958, "doosan"], ["김형일", 959, "doosan"], ["최원현", 960, "doosan"], ["김희정", 961, "doosan"], ["백예영", 962, "doosan"], ["김형민", 963, "doosan"], ["서미경", 964, "doosan"], ["박경원", 965, "doosan"], ["정윤주", 966, "doosan"], ["박중원", 967, "doosan"], ["김선영", 968, "doosan"], ["박진원", 969, "doosan"], ["정현주", 970, "doosan"], ["박석원", 971, "doosan"], ["원보연", 972, "doosan"], ["박태원", 973, "doosan"], ["최윤희", 974, "doosan"], ["박형원", 975, "doosan"], ["박성민", 976, "doosan"], ["박인원", 977, "doosan"], ["조수애", 978, "doosan"], ["박서원", 979, "doosan"], ["이현주", 980, "doosan"], ["박재원", 981, "doosan"], ["허진수", 982, "doosan"], ["박효원", 983, "doosan"], ["최영환", 984, "doosan"], ["박예원", 985, "doosan"], ["박승원", 986, "doosan"], ["구동희", 987, "doosan"], ["박상민", 988, "doosan"], ["박상수", 989, "doosan"], ["박상우", 990, "doosan"], ["박상진", 991, "doosan"], ["박윤서", 992, "doosan"], ["박상아", 993, "doosan"], ["박상정", 994, "doosan"], ["안부봉", 995, "hyosung"], ["조용돈", 996, "hyosung"], ["하정옥", 997, "hyosung"], ["조홍제", 998, "hyosung"], ["정정윤", 999, "hyosung"], ["조성제", 1000, "hyosung"], ["허정호", 1001, "hyosung"], ["조명숙", 1002, "hyosung"], ["권병규", 1003, "hyosung"], ["조명률", 1004, "hyosung"], ["송광자", 1005, "hyosung"], ["조석래", 1006, "hyosung"], ["홍문자", 1007, "hyosung"], ["조양래", 1008, "hyosung"], ["김은주", 1009, "hyosung"], ["조욱래", 1010, "hyosung"], ["홍애수", 1013, "hyosung"], ["조경래", 1014, "hyosung"], ["원정선", 1015, "hyosung"], ["조익래", 1016, "hyosung"], ["정창순", 1018, "hyosung"], ["조정숙", 1019, "hyosung"], ["윤명근", 1022, "hyosung"], ["허수창", 1023, "hyosung"], ["이정형", 1024, "hyosung"], ["허혜창", 1025, "hyosung"], ["허미창", 1027, "hyosung"], ["최인경", 1028, "hyosung"], ["허효창", 1029, "hyosung"], ["심재익", 1030, "hyosung"], ["허순창", 1031, "hyosung"], ["허미경", 1033, "hyosung"], ["오숙희", 1034, "hyosung"], ["권인섭", 1035, "hyosung"], ["권한섭", 1036, "hyosung"], ["권정호", 1037, "hyosung"], ["권정혜", 1038, "hyosung"], ["이미경", 1039, "hyosung"], ["조현준", 1040, "hyosung"], ["이여진", 1041, "hyosung"], ["조현문", 1042, "hyosung"], ["김유영", 1043, "hyosung"], ["조현상", 1044, "hyosung"], ["노정호", 1045, "hyosung"], ["조희경", 1046, "hyosung"], ["조희원", 1047, "hyosung"], ["차진영", 1048, "hyosung"], ["조현식", 1049, "hyosung"], ["이수연", 1050, "hyosung"], ["조현범", 1051, "hyosung"], ["한유리", 1052, "hyosung"], ["조현강", 1053, "hyosung"], ["홍석융", 1054, "hyosung"], ["조윤경", 1055, "hyosung"], ["조현우", 1056, "hyosung"], ["조인영", 1057, "hyosung"], ["조인서", 1058, "hyosung"], ["조재현", 1059, "hyosung"], ["조재호", 1060, "hyosung"], ["조인희", 1061, "hyosung"], ["조수인", 1062, "hyosung"], ["조재하", 1063, "hyosung"], ["조유빈", 1064, "hyosung"], ["조재민", 1065, "hyosung"], ["김순금", 1066, "dongwon"], ["김경묵", 1067, "dongwon"], ["조덕희", 1068, "dongwon"], ["김헬렌량", 1069, "dongwon"], ["김재철", 1070, "dongwon"], ["김재운", 1071, "dongwon"], ["김재국", 1072, "dongwon"], ["김재순", 1073, "dongwon"], ["김재웅", 1074, "dongwon"], ["김평순", 1075, "dongwon"], ["김재종", 1076, "dongwon"], ["박인구", 1077, "dongwon"], ["김숙희", 1078, "dongwon"], ["김춘희", 1079, "dongwon"], ["고소희", 1080, "dongwon"], ["김남구", 1081, "dongwon"], ["정택화", 1082, "dongwon"], ["김은자", 1083, "dongwon"], ["김중성", 1084, "dongwon"], ["김은지", 1085, "dongwon"], ["신수아", 1086, "dongwon"], ["김남정", 1087, "dongwon"], ["김동윤", 1088, "dongwon"], ["김지윤", 1089, "dongwon"], ["정연욱", 1090, "dongwon"], ["김민선", 1091, "dongwon"], ["김현선", 1092, "dongwon"], ["김동찬", 1093, "dongwon"], ["김나연", 1094, "dongwon"], ["김동연", 1095, "dongwon"], ["강태영", 1096, "hanwha"], ["김종희", 1097, "hanwha"], ["김영혜", 1099, "hanwha"], ["서영민", 1100, "hanwha"], ["김승연", 1101, "hanwha"], ["김호연", 1103, "hanwha"], ["김동관", 1104, "hanwha"], ["김동원", 1105, "hanwha"], ["김동선", 1106, "hanwha"], ["김동환", 1107, "hanwha"], ["김정일", 1108, "hanjin"], ["조중훈", 1109, "hanjin"], ["이태희", 1110, "hanjin"], ["조현숙", 1111, "hanjin"], ["이명희", 1112, "hanjin"], ["조양호", 1113, "hanjin"], ["김영혜", 1114, "hanjin"], ["조남호", 1115, "hanjin"], ["최은영", 1116, "hanjin"], ["조수호", 1117, "hanjin"], ["구명진", 1118, "hanjin"], ["조정호", 1119, "hanjin"], ["박종주", 1120, "hanjin"], ["조현아", 1121, "hanjin"], ["조원태", 1122, "hanjin"], ["조현민", 1123, "hanjin"], ["조유경", 1124, "hanjin"], ["조유홍", 1125, "hanjin"], ["이재준", 1126, "dl"], ["한경진", 1127, "dl"], ["이준용", 1128, "dl"], ["이진숙", 1129, "dl"], ["김선혜", 1130, "dl"], ["이해욱", 1131, "dl"], ["김경애", 1132, "dl"], ["이해승", 1133, "dl"], ["최영윤", 1134, "dl"], ["이해창", 1135, "dl"], ["이윤영", 1136, "dl"], ["이선애", 1137, "taekwang"], ["이임용", 1138, "taekwang"], ["허승조", 1139, "taekwang"], ["이경훈", 1140, "taekwang"], ["양원용", 1141, "taekwang"], ["이재훈", 1142, "taekwang"], ["한태원", 1143, "taekwang"], ["이봉훈", 1144, "taekwang"], ["진임순", 1145, "taekwang"], ["이식진", 1146, "taekwang"], ["장옥빈", 1147, "taekwang"], ["이영진", 1148, "taekwang"], ["신유나", 1149, "taekwang"], ["이호진", 1150, "taekwang"], ["허지안", 1151, "taekwang"], ["허민경", 1152, "taekwang"], ["이현준", 1153, "taekwang"], ["이현나", 1154, "taekwang"], ["변금주", 1155, "amore"], ["서성환", 1156, "amore"], ["서송숙", 1157, "amore"], ["김의광", 1158, "amore"], ["최상용", 1160, "amore"], ["서은숙", 1161, "amore"], ["방혜성", 1162, "amore"], ["서영배", 1163, "amore"], ["신윤경", 1164, "amore"], ["서경배", 1165, "amore"], ["홍정환", 1166, "amore"], ["서민정", 1167, "amore"], ["서호정", 1168, "amore"], ["이위문", 1169, "kolon"], ["이원만", 1170, "kolon"], ["신덕진", 1171, "kolon"], ["이동찬", 1172, "kolon"], ["이문조", 1173, "kolon"], ["이경숙", 1174, "kolon"], ["이상희", 1175, "kolon"], ["이동혁", 1176, "kolon"], ["이혜숙", 1177, "kolon"], ["신영철", 1178, "kolon"], ["이은주", 1179, "kolon"], ["서창희", 1180, "kolon"], ["이웅열", 1181, "kolon"], ["이경주", 1182, "kolon"], ["정유진", 1183, "kolon"], ["이규호", 1184, "kolon"], ["이소윤", 1185, "kolon"], ["이소민", 1186, "kolon"], ["이관희", 1187, "orion"], ["이양구", 1188, "orion"], ["현재현", 1189, "orion"], ["이혜경", 1190, "orion"], ["담철곤", 1191, "orion"], ["이화경", 1192, "orion"], ["담경선", 1193, "orion"], ["담서원", 1194, "orion"], ["윤동한", 1195, "kolmar"], ["윤상현", 1196, "kolmar"], ["윤여원", 1197, "kolmar"], ["윤동희", 1198, "kolmar"], ["이민석", 1199, "kolmar"], ["조연주", 1200, "samsung"], ["조희주", 1201, "samsung"], ["조현준", 1202, "samsung"], ["조은정", 1203, "samsung"], ["조성진", 1204, "samsung"], ["조현승", 1205, "samsung"], ["조나영", 1206, "samsung"], ["조성민", 1207, "samsung"], ["권애영", 1208, "samsung"], ["권이주", 1209, "samsung"], ["이지혜", 1212, "samsung"], ["이다현", 1213, "samsung"], ["이준호", 1214, "samsung"], ["이성호", 1215, "samsung"], ["구정은", 1216, "samsung"], ["구진아", 1217, "samsung"], ["구재모", 1218, "samsung"], ["이석주", 1219, "samsung"], ["이경아", 1220, "samsung"], ["조민지", 1221, "samsung"], ["조원기", 1222, "samsung"], ["조효리", 1223, "samsung"], ["최순원", 1224, "sk"], ["최호원", 1225, "sk"], ["최경원", 1226, "sk"], ["최은성", 1227, "sk"], ["최성원", 1228, "sk"], ["최진원", 1229, "sk"], ["최철원", 1230, "sk"], ["최윤주", 1231, "sk"], ["최준연", 1232, "sk"], ["최윤선", 1233, "sk"], ["류웅선", 1234, "lgls"], ["류준선", 1235, "lgls"], ["류희영", 1236, "lgls"], ["구본현", 1237, "lgls"], ["구본우", 1238, "lgls"], ["구미란", 1239, "lgls"], ["이민수", 1240, "lgls"], ["이양자", 1241, "lgls"], ["이종현", 1242, "lgls"], ["이은정", 1243, "lgls"], ["정규원", 1244, "lgls"], ["정유정", 1246, "lgls"], ["박세원", 1247, "lgls"], ["박성연", 1248, "lgls"], ["구현정", 1249, "lgls"], ["구윤정", 1250, "lgls"], ["구문정", 1251, "lgls"], ["구동범", 1252, "lgls"], ["구동진", 1253, "lgls"], ["구본영", 1254, "lgls"], ["구지인", 1255, "lgls"], ["구인경", 1256, "lgls"], ["구경미", 1257, "lgls"], ["구본석", 1258, "lgls"], ["구본재", 1259, "lgls"], ["구태은", 1260, "lgls"], ["구주현", 1261, "lgls"], ["구은진", 1262, "lgls"], ["이미영", 1263, "lgls"], ["이지현", 1264, "lgls"], ["이재우", 1265, "lgls"], ["구나윤", 1266, "lgls"], ["구본웅", 1267, "lgls"], ["이대현", 1268, "lgls"], ["이상현", 1269, "lgls"], ["구은희", 1270, "lgls"], ["구본규", 1271, "lgls"], ["구본혁", 1272, "lgls"], ["구윤희", 1273, "lgls"], ["구원희", 1274, "lgls"], ["구본권", 1275, "lgls"], ["구은아", 1276, "lgls"], ["구동희", 1277, "lgls"], ["구은성", 1278, "lgls"], ["구희나", 1279, "lgls"], ["구희연", 1280, "lgls"], ["구소연", 1281, "lgls"], ["구소희", 1282, "lgls"], ["주신홍", 1283, "lgls"], ["주은진", 1284, "lgls"], ["주은혜", 1285, "lgls"], ["김지선", 1286, "lgls"], ["김국선", 1287, "lgls"], ["김태익", 1288, "lgls"], ["구원경", 1289, "lgls"], ["구민기", 1290, "lgls"], ["김선혜", 1291, "lgls"], ["김선정", 1292, "lgls"], ["김서영", 1293, "lgls"], ["김서은", 1294, "lgls"], ["김애드워드", 1295, "lgls"], ["이해욱", 1296, "lgls"], ["구형모", 1297, "lgls"], ["구연제", 1298, "lgls"], ["최현수", 1299, "lgls"], ["최윤수", 1300, "lgls"], ["최정규", 1301, "lgls"], ["구연승", 1302, "lgls"], ["구연진", 1303, "lgls"], ["구웅모", 1304, "lgls"], ["구수연", 1305, "lgls"], ["구성모", 1306, "lgls"], ["구경모", 1307, "lgls"], ["구민정", 1308, "lgls"], ["이정현", 1309, "lgls"], ["이주현", 1310, "lgls"], ["구정은", 1311, "lgls"], ["구진아", 1312, "lgls"], ["구재모", 1313, "lgls"], ["이석주", 1314, "lgls"], ["이경아", 1315, "lgls"], ["조민지", 1316, "lgls"], ["조원기", 1317, "lgls"], ["조효리", 1318, "lgls"], ["심윤선", 1319, "lgls"], ["심민선", 1320, "lgls"], ["장윤정", 1321, "lgls"], ["장현정", 1322, "lgls"], ["구진영", 1323, "lgls"], ["구하영", 1324, "lgls"], ["구상모", 1325, "lgls"], ["구인모", 1326, "lgls"], ["구도연", 1327, "lgls"], ["이혜미", 1328, "lgls"], ["이혜진", 1329, "lgls"], ["이혜연", 1330, "lgls"], ["이해성", 1331, "lgls"], ["허윤영", 1332, "lgls"], ["허윤홍", 1333, "lgls"], ["허철홍", 1334, "lgls"], ["허두홍", 1335, "lgls"], ["허치홍", 1336, "lgls"], ["허진홍", 1337, "lgls"], ["허주홍", 1338, "lgls"], ["허태홍", 1339, "lgls"], ["한준구", 1340, "lgls"], ["한세희", 1341, "lgls"], ["구연주", 1342, "lgls"], ["구창모", 1343, "lgls"], ["구영모", 1344, "lgls"], ["구한주", 1345, "lgls"], ["정원영", 1346, "lgls"], ["정효진", 1347, "lgls"], ["구준모", 1348, "lgls"], ["구준희", 1349, "lgls"], ["구민희", 1350, "lgls"], ["서주원", 1351, "doosan"], ["서장원", 1352, "doosan"], ["김준규", 1353, "doosan"], ["김연규", 1354, "doosan"], ["김정규", 1355, "doosan"], ["최민경", 1356, "doosan"], ["최현승", 1357, "doosan"], ["김현규", 1358, "doosan"], ["김지연", 1359, "doosan"], ["박상호", 1360, "doosan"], ["박상모", 1361, "doosan"], ["박상윤", 1362, "doosan"], ["박상이", 1363, "doosan"], ["박상효", 1364, "doosan"], ["박상인", 1365, "doosan"], ["박상현", 1366, "doosan"], ["박상은", 1367, "doosan"], ["박상후", 1368, "doosan"], ["박상록", 1369, "doosan"], ["조민지", 1370, "hanjin"], ["조원기", 1371, "hanjin"], ["조효리", 1372, "hanjin"], ["이지원", 1373, "dl"], ["이동훈", 1374, "dl"], ["이지희", 1375, "dl"], ["이봉필", 1376, "kolon"], ["이애란", 1377, "kolon"], ["이미자", 1378, "kolon"], ["이동보", 1379, "kolon"], ["이미향", 1380, "kolon"], ["현정담", 1381, "orion"], ["현승담", 1382, "orion"], ["현경담", 1383, "orion"], ["현행담", 1384, "orion"], ["이동희", 1385, "samsung"], ["이덕희", 1386, "samsung"], ["이화영", 1387, "samsung"], ["이수영", 1388, "samsung"], ["최영민", 1389, "gs"], ["최일현", 1390, "gs"], ["임연배", 1391, "gs"], ["임은배", 1392, "gs"], ["정윤아", 1393, "gs"], ["정윤서", 1394, "gs"], ["허성준", 1395, "gs"], ["허성은", 1396, "gs"], ["김주리", 1397, "gs"], ["김태현", 1398, "gs"], ["김태인", 1399, "gs"], ["양서경", 1400, "gs"], ["양인찬", 1401, "gs"], ["허해림", 1402, "gs"], ["허윤희", 1403, "gs"], ["허윤정", 1404, "gs"], ["허라윤", 1405, "gs"], ["방인성", 1406, "gs"], ["방현성", 1407, "gs"], ["방진성", 1408, "gs"], ["허성연", 1409, "gs"], ["허성한", 1410, "gs"], ["허성원", 1411, "gs"], ["허성택", 1412, "gs"], ["허성재", 1413, "gs"]];
+
+</script>
+<script>
+// ================== 기본 설정 ==================
+const D = DATA;
+D.forEach((c,i)=>{ c.idx=i; c.ev.sort((a,b)=>a[0]-b[0]||((a[1]||0)-(b[1]||0))); });
+const byId = Object.fromEntries(D.map(c=>[c.id,c]));
+const NOW = 2026;
+const esc = s => String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const REG = {KR:['국내','#16325c'],US:['미국','#1f6feb'],JP:['일본','#c8102e'],EU:['유럽','#2f9a5c'],IN:['인도','#e08a00']};
+const GRP = {KR:'국내',GL:'해외'};
+const grpOf = c => c.r==='KR'?'KR':'GL';
+const isConflict = c => c.types.some(t=>/분쟁|갈등/.test(t));
+const CAT = {case:'사례집(36)',conflict:'승계 갈등 (추가)',exit:'상속세·승계포기 매각 (추가)',global:'해외 사례'};
+const CATS = {case:'사례집',conflict:'승계 갈등',exit:'상속세·매각',global:'해외'};
+const KIND = {'창업':'#64748b','경영승계':'#1f6feb','상속':'#2f9a5c','증여':'#65a30d','지분변동':'#0891b2','분할':'#7c3aed','합병':'#9333ea','지주전환':'#3d8fc9','계열분리':'#0d9488','분쟁':'#e08a00','소송':'#c8102e','매각':'#be185d','세금':'#b45309','규제':'#475569','기타':'#94a3b8'};
+const kc = k => KIND[k]||'#94a3b8';
+const when = e => e[1]?`${e[0]}.${String(e[1]).padStart(2,'0')}`:`${e[0]}`;
+const root = document.documentElement;
+const view = document.getElementById('view');
+const toast = m => { const t=document.getElementById('toast'); t.textContent=m; t.classList.add('on'); clearTimeout(t._t); t._t=setTimeout(()=>t.classList.remove('on'),2200); };
+
+// ---- theme ----
+function setTheme(t){ root.classList.toggle('dark',t==='dark'); document.getElementById('modeBtn').textContent=t==='dark'?'☀':'☾'; try{localStorage.setItem('ftTheme',t);}catch(e){} if(S.view==='tl') TL.draw(); else rerenderCharts(); }
+const S = {view:'home', c:null, tab:'ov', fReg:'ALL', fCat:'ALL', fType:'', fConf:false};
+(()=>{ let t=null; try{t=localStorage.getItem('ftTheme');}catch(e){} if(!t) t=(window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches)?'dark':'light'; root.classList.toggle('dark',t==='dark'); document.getElementById('modeBtn').textContent=t==='dark'?'☀':'☾'; })();
+document.getElementById('modeBtn').onclick=()=>setTheme(root.classList.contains('dark')?'light':'dark');
+
+// ---- CI (참고 HTML과 동일 방식: 도메인 파비콘 + 글자 대체) ----
+function ciImg(label,domain,color){
+  const letters=esc(label.replace(/[^A-Za-z가-힣0-9]/g,'').slice(0,2));
+  const fb=`<span class='lt' style='background:${color||'#555'}'>${letters}</span>`;
+  return domain?`<img src="https://t1.gstatic.com/faviconV2?client=SOCIAL&type=FAVICON&fallback_opts=TYPE,SIZE,URL&url=https://${domain}&size=64" alt="" onerror="this.outerHTML=&quot;${fb.replace(/"/g,"'")}&quot;">`:fb;
+}
+const ciChip = (ci,cls='') => ci[1]?`<a class="ci cil ${cls}" href="https://${ci[1]}" target="_blank" rel="noopener" title="${esc(ci[0])} 홈페이지 열기" onclick="event.stopPropagation()">${ciImg(ci[0],ci[1],ci[2])}${esc(ci[0])}</a>`:`<span class="ci ${cls}" title="${esc(ci[0])}">${ciImg(ci[0],ci[1],ci[2])}${esc(ci[0])}</span>`;
+const ciRow = (c,cls='') => `<div class="cis">${c.ci.map(x=>ciChip(x,cls)).join('')}</div>`;
+const regTag = c => `<span class="tag" style="background:${REG[c.r][1]};color:#fff">${REG[c.r][0]}</span>`;
+
+// ================== 내 조사 링크 (저장) ==================
+const LKEY='succession_userlinks_v1';
+let memStore=null, storeOK=true;
+function loadLinks(){ if(memStore) return memStore; try{ memStore=JSON.parse(localStorage.getItem(LKEY)||'{}')||{}; }catch(e){ storeOK=false; memStore={}; } return memStore; }
+function saveLinks(){ try{ localStorage.setItem(LKEY,JSON.stringify(memStore)); storeOK=true; }catch(e){ storeOK=false; } }
+const linksOf = id => (loadLinks()[id]||[]);
+function addLink(id,t,u,m){ const L=loadLinks(); (L[id]=L[id]||[]).push({t,u,m,d:new Date().toISOString().slice(0,10)}); saveLinks(); }
+function delLink(id,i){ const L=loadLinks(); (L[id]||[]).splice(i,1); if(L[id]&&!L[id].length) delete L[id]; saveLinks(); }
+const totalLinks = () => Object.values(loadLinks()).reduce((a,v)=>a+v.length,0);
+function exportLinks(){ const blob=new Blob([JSON.stringify({app:'succession-casebook',ver:1,exported:new Date().toISOString(),links:loadLinks()},null,2)],{type:'application/json'}); const a=document.createElement('a'); const d=new Date(Date.now()+9*3600e3).toISOString(); a.download=`승계사례_내조사링크_${d.slice(0,10).replace(/-/g,'')}_${d.slice(11,16).replace(':','')}.json`; a.href=URL.createObjectURL(blob); document.body.appendChild(a); a.click(); setTimeout(()=>{URL.revokeObjectURL(a.href); a.remove();},500); toast('JSON 파일로 내보냈습니다'); }
+function copyLinks(){ const t=JSON.stringify({app:'succession-casebook',ver:1,links:loadLinks()},null,2); try{ navigator.clipboard.writeText(t).then(()=>toast('JSON을 클립보드에 복사했습니다 — 메모장에 붙여넣어 .json으로 저장하세요'),()=>toast('복사가 차단되었습니다')); }catch(e){ toast('복사가 차단되었습니다'); } }
+document.getElementById('impFile').onchange=e=>{ const f=e.target.files[0]; if(!f) return; const r=new FileReader(); r.onload=()=>{ try{ const j=JSON.parse(r.result); const src=j.links||j; const L=loadLinks(); let n=0; Object.entries(src).forEach(([id,arr])=>{ if(!Array.isArray(arr)) return; L[id]=L[id]||[]; arr.forEach(x=>{ if(x&&x.u&&!L[id].some(y=>y.u===x.u)){ L[id].push({t:x.t||x.u,u:x.u,m:x.m||'',d:x.d||''}); n++; } }); }); saveLinks(); toast(`${n}개 링크를 가져왔습니다`); route(); }catch(err){ toast('JSON 형식이 올바르지 않습니다'); } }; r.readAsText(f); e.target.value=''; };
+const normUrl = u => { u=u.trim(); if(!u) return ''; if(!/^https?:\/\//i.test(u)) u='https://'+u; try{ new URL(u); return u; }catch(e){ return ''; } };
+const host = u => { try{ return new URL(u).hostname.replace(/^www\./,''); }catch(e){ return ''; } };
+const favi = u => `<img class="fav" src="https://t1.gstatic.com/faviconV2?client=SOCIAL&type=FAVICON&fallback_opts=TYPE,SIZE,URL&url=https://${esc(host(u))}&size=32" alt="" loading="lazy" onerror="this.style.visibility='hidden'">`;
+
+// ================== 라우팅 ==================
+function setHash(h){ if(location.hash!==h) history.replaceState(null,'',h); }
+function route(){
+  const h=location.hash.replace(/^#\/?/,'').split('/');
+  if(h[0]==='c'&&byId[h[1]]){ openCompany(h[1],h[2]||S.tab); }
+  else if(h[0]==='tl'){ renderTimeline(); }
+  else if(h[0]==='links'){ renderMyLinks(); }
+  else renderHome();
+}
+window.addEventListener('hashchange',route);
+const nav = h => { location.hash=h; };
+document.getElementById('goHome').onclick=()=>nav('#/');
+document.getElementById('nHome').onclick=()=>nav('#/');
+document.getElementById('nTL').onclick=()=>nav('#/tl');
+function markNav(){ ['nHome','nTL'].forEach(id=>document.getElementById(id).classList.remove('on')); const m={home:'nHome',tl:'nTL'}[S.view]; if(m) document.getElementById(m).classList.add('on'); }
+
+// ================== 가계도 연동 ==================
+function siteHref(id,hash){ const p=(window.SITE&&SITE.pages||[]).find(x=>x.id===id); return (p?p.href:({familytree:'familytree.html',succession:'succession.html',home:'index.html'})[id]||'#')+(hash||''); }
+function ftButtons(c){ const fs=FTMAP[c.id]||[]; if(!fs.length) return ''; return `<div class="ftb">${fs.map(f=>`<a class="ftlink" href="${siteHref('familytree','#f='+f)}" title="대기업 가계도에서 보기">가계도: ${esc(FTF[f]||f)} →</a>`).join('')}</div>`; }
+function personize(text,c){ let s=esc(text); const fs=FTMAP[c.id]||[]; if(!fs.length) return s; const ppl=FTP.filter(p=>fs.includes(p[2])).sort((a,b)=>b[0].length-a[0].length); const used=[];
+  ppl.forEach(([n,id])=>{ if(n.length<3||used.some(u=>u.includes(n))||!s.includes(n)) return; used.push(n); s=s.split(n).join(`\u0001${id}\u0002${n}\u0003`); });
+  return s.replace(/\u0001(\d+)\u0002([^\u0003]+)\u0003/g,(m,id,n)=>`<a class="pl" href="${siteHref('familytree','#p='+id)}" title="가계도에서 ${n} 보기">${n}</a>`); }
+function evSearch(c,e){ const base=c.n.split(/[ ·(]/)[0]; const key=String(e[3]).replace(/\([^)]*\)|['"‘’“”—–]/g,' ').split(/\s+/).filter(Boolean).slice(0,5).join(' ');
+  return (c.r==='KR'?'https://search.naver.com/search.naver?where=news&query=':'https://news.google.com/search?q=')+encodeURIComponent(base+' '+key+' '+e[0]); }
+// ================== HOME ==================
+function allTypes(){ const m={}; D.forEach(c=>c.types.forEach(t=>m[t]=(m[t]||0)+1)); return Object.entries(m).sort((a,b)=>b[1]-a[1]); }
+function filtered(){ return D.filter(c=>(S.fReg==='ALL'||grpOf(c)===S.fReg)&&(!S.fConf||isConflict(c))&&(!S.fType||c.types.includes(S.fType))); }
+function card(c){
+  const nl=linksOf(c.id).length;
+  const cf=isConflict(c);
+  return `<div class="gcard ${cf?'cf':''}" data-c="${c.id}" style="--cc:${c.color}">${cf?'<span class="cfb">갈등·분쟁</span>':''}
+   ${ciRow(c,'sm')}
+   <h3><span class="no">${c.no}</span>${esc(c.n)}</h3>
+   <div class="hl">${esc(c.hl)}</div>
+   <div class="ps">${esc(c.pre)} → <b>${esc(c.suc)}</b></div>
+   <div class="tags">${regTag(c)}${c.types.slice(0,3).map(t=>`<span class="tag">${esc(t)}</span>`).join('')}</div>
+   <div class="cnt"><span>이벤트 <b>${c.ev.length}</b></span><span>차트 <b>${c.charts.length}</b></span><span>외부링크 <b>${c.links.length}</b></span>${FTMAP[c.id]?`<span style="color:var(--link)">가계도 <b style="color:var(--link)">연결</b></span>`:''}${nl?`<span style="color:#7c3aed">내 링크 <b style="color:#7c3aed">${nl}</b></span>`:''}<span style="margin-left:auto">${c.ev.length?c.ev[0][0]+'–'+c.ev[c.ev.length-1][0]:''}</span></div></div>`;
+}
+function renderHome(){
+  S.view='home'; markNav(); setHash('#/');
+  const list=filtered();
+  const grs=[['ALL','전체',D.length],['KR','국내',D.filter(c=>c.r==='KR').length],['GL','해외',D.filter(c=>c.r!=='KR').length]];
+  const groups=(S.fReg==='ALL'?['KR','GL']:[S.fReg]).map(k=>[k,list.filter(c=>grpOf(c)===k)]).filter(g=>g[1].length);
+  const evs=D.reduce((a,c)=>a+c.ev.length,0); const ncf=D.filter(isConflict).length;
+  view.innerHTML=`<div class="home">
+   <div class="hrow"><h1>기업 승계 사례</h1><button class="tlbtn" id="toTL">연도별 지배구조 타임라인 →</button><a class="tlbtn o" href="${siteHref('familytree')}" style="display:inline-flex;align-items:center;text-decoration:none">대기업 가계도 →</a></div>
+   <div class="frow"><span class="lbl">구분</span>${grs.map(r=>`<button class="fchip ${S.fReg===r[0]?'on':''}" data-reg="${r[0]}">${r[1]}<span class="n">${r[2]}</span></button>`).join('')}<button class="fchip cfchip ${S.fConf?'on':''}" id="fconf">갈등·분쟁 사례만<span class="n">${ncf}</span></button></div>
+   <div class="frow"><span class="lbl">유형</span><button class="fchip ${!S.fType?'on':''}" data-type="">전체</button>${allTypes().filter(t=>t[1]>=2||t[0]===S.fType).map(t=>`<button class="fchip ${S.fType===t[0]?'on':''}" data-type="${esc(t[0])}">${esc(t[0])}<span class="n">${t[1]}</span></button>`).join('')}
+     <select id="tsel" class="fchip" style="height:27px"><option value="">기타 유형 ▾</option>${allTypes().filter(t=>t[1]<2).map(t=>`<option value="${esc(t[0])}" ${S.fType===t[0]?'selected':''}>${esc(t[0])}</option>`).join('')}</select></div>
+   ${list.length?groups.map(([k,arr])=>`<div class="sect">${GRP[k]}<small>${arr.length}건 · 갈등·분쟁 ${arr.filter(isConflict).length}건</small></div><div class="grid">${arr.map(card).join('')}</div>`).join(''):'<div class="empty">조건에 맞는 사례가 없습니다.</div>'}
+   <div class="stats" style="margin-top:34px"><div class="stat"><b>${D.length}</b><span>전체 사례</span></div><div class="stat"><b>${D.filter(c=>c.cat==='case').length}</b><span>사례집 수록</span></div><div class="stat"><b>${D.filter(c=>c.cat==='conflict'||c.cat==='exit').length}</b><span>갈등·매각 추가</span></div><div class="stat"><b>${D.filter(c=>c.r!=='KR').length}</b><span>해외 사례</span></div><div class="stat"><b>${evs}</b><span>지배구조 이벤트</span></div><div class="stat"><b>${D.reduce((a,c)=>a+c.charts.length,0)}</b><span>지분·구조 차트</span></div></div>
+  </div>`;
+  document.getElementById('toTL').onclick=()=>nav('#/tl');
+  view.querySelectorAll('[data-reg]').forEach(b=>b.onclick=()=>{S.fReg=b.dataset.reg; renderHome();});
+  document.getElementById('fconf').onclick=()=>{S.fConf=!S.fConf; renderHome();};
+  view.querySelectorAll('[data-type]').forEach(b=>b.onclick=()=>{S.fType=b.dataset.type; renderHome();});
+  document.getElementById('tsel').onchange=e=>{S.fType=e.target.value; renderHome();};
+  view.querySelectorAll('.gcard').forEach(el=>el.onclick=()=>nav('#/c/'+el.dataset.c));
+}
+
+// ================== COMPANY ==================
+function openCompany(id,tab){
+  const c=byId[id]; S.view='c'; S.c=id; S.tab=['ov','ch','ev','lk'].includes(tab)?tab:'ov'; markNav();
+  setHash(`#/c/${id}/${S.tab}`);
+  const tabs=[['ov','개요·분석'],['ch','지분·구조 차트',c.charts.length],['ev','지배구조 이벤트',c.ev.length],['lk','링크 (외부·내 조사)',c.links.length+linksOf(id).length]];
+  view.innerHTML=`<div class="fhead" style="border-top:3px solid ${c.color}"><div class="row1">${ciRow(c,'lg')}
+     <div><h2>${esc(c.n)} ${isConflict(c)?'<span class="cfb" style="position:static">갈등·분쟁</span>':''}</h2></div>${ftButtons(c)}
+     <select class="famsel" id="famsel">${['KR','GL'].map(k=>`<optgroup label="${GRP[k]}">${D.filter(x=>grpOf(x)===k).map(x=>`<option value="${x.id}" ${x.id===id?'selected':''}>${x.no}. ${esc(x.n)}</option>`).join('')}</optgroup>`).join('')}</select></div>
+     <div class="subt">"${esc(c.hl)}"</div>
+     <div class="ps">${regTag(c)} &nbsp;${esc(c.pre)} → <b>${esc(c.suc)}</b> &nbsp;·&nbsp; ${c.types.map(t=>`<span class="tag">${esc(t)}</span>`).join(' ')}</div>
+     <div class="tabs">${tabs.map(t=>`<button class="tab ${S.tab===t[0]?'on':''}" data-t="${t[0]}">${t[1]}${t[2]?`<span class="n">${t[2]}</span>`:''}</button>`).join('')}</div></div>
+   <div class="pane" id="pane" style="--cc:${c.color}"><div class="wrap" id="pw"></div></div>`;
+  document.getElementById('famsel').onchange=e=>nav('#/c/'+e.target.value+'/'+S.tab);
+  view.querySelectorAll('.tab').forEach(b=>b.onclick=()=>nav(`#/c/${id}/${b.dataset.t}`));
+  const pw=document.getElementById('pw');
+  ({ov:paneOv,ch:paneCh,ev:paneEv,lk:paneLk})[S.tab](c,pw);
+}
+function miniTL(c){
+  if(!c.ev.length) return '';
+  const y0=Math.min(...c.ev.map(e=>e[0])), y1=Math.max(NOW,...c.ev.map(e=>e[0]));
+  const W=1000,H=64,pad=24,X=y=>pad+(y-y0)/(Math.max(1,y1-y0))*(W-pad*2);
+  let s=`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="이벤트 미니 타임라인"><line x1="${pad}" x2="${W-pad}" y1="30" y2="30" stroke="var(--line2)" stroke-width="2"/>`;
+  const step=(y1-y0)>60?20:(y1-y0)>25?10:5;
+  for(let y=Math.ceil(y0/step)*step;y<=y1;y+=step) s+=`<line x1="${X(y)}" x2="${X(y)}" y1="26" y2="34" stroke="var(--ink3)"/><text x="${X(y)}" y="54" font-size="12" text-anchor="middle" fill="var(--ink3)">${y}</text>`;
+  c.ev.forEach((e,i)=>{ const x=X(e[0]+((e[1]||6)-1)/12); s+=`<g class="mtl" data-i="${i}" style="cursor:pointer"><rect x="${x-6}" y="24" width="12" height="12" transform="rotate(45 ${x} 30)" fill="${kc(e[2])}" stroke="var(--panel)" stroke-width="1.5"/><title>${esc(when(e)+' · '+e[2]+'\n'+e[3])}</title></g>`; });
+  return s+'</svg>';
+}
+function paneOv(c,pw){
+  const ns=c.ev.filter(e=>['경영승계','상속','증여','분할','계열분리','지주전환','매각'].includes(e[2]));
+  pw.innerHTML=`<div class="box"><h4>지배구조 이벤트 한눈에 <span class="note" style="font-weight:500">◆ 클릭 → 이벤트 탭</span></h4>${miniTL(c)}
+     <div class="legend">${[...new Set(c.ev.map(e=>e[2]))].map(k=>`<span><i style="background:${kc(k)}"></i>${k}</span>`).join('')}</div></div>
+   <div class="two"><div class="box"><h4>핵심 요약</h4><ul>${c.sum.map(s=>`<li>${personize(s,c)}</li>`).join('')}</ul></div>
+     <div class="box"><h4>승계 개요</h4><dl class="kv"><dt>지역</dt><dd>${REG[c.r][0]}</dd><dt>구분</dt><dd>${CATS[c.cat]}</dd><dt>선대</dt><dd>${esc(c.pre)}</dd><dt>후계</dt><dd>${esc(c.suc)}</dd><dt>유형</dt><dd>${c.types.map(esc).join(', ')}</dd><dt>주요 변동</dt><dd style="font-weight:500">${ns.slice(-4).map(e=>`${when(e)} ${esc(e[2])}`).join('<br>')||'-'}</dd></dl></div></div>
+   <div class="imp"><b>시사점</b><p>${esc(c.imp)}</p></div>
+   <div class="box"><h4>보강 분석</h4>${c.bo.map(b=>`<div class="bo"><b>▸ ${esc(b[0])}</b><p>${esc(b[1])}</p></div>`).join('')}</div>
+   ${c.charts.length?`<div class="box"><h4>대표 차트 <button class="btn o" style="height:26px;margin-left:auto;font-size:12px" id="toCh">차트 전체 보기</button></h4><div class="charts">${chartHTML(c.charts[0],c)}</div></div>`:''}`;
+  pw.querySelectorAll('.mtl').forEach(g=>g.onclick=()=>nav(`#/c/${c.id}/ev`));
+  const tc=document.getElementById('toCh'); if(tc) tc.onclick=()=>nav(`#/c/${c.id}/ch`);
+}
+function paneCh(c,pw){
+  pw.innerHTML=c.charts.length?`<div class="charts">${c.charts.map(ch=>chartHTML(ch,c)).join('')}</div><div class="note" style="margin-top:10px">수치는 사례집 및 언론 보도 기준이며, "개념값" 표시는 비율 서술을 시각화한 것입니다.</div>`:`<div class="empty">이 사례는 공개된 지분 수치가 제한적이어서 차트 대신 이벤트 타임라인으로 정리했습니다.</div>`;
+}
+function paneEv(c,pw){
+  const kinds=[...new Set(c.ev.map(e=>e[2]))];
+  pw.innerHTML=`<div class="box"><h4>지배구조 변동 이벤트 (${c.ev.length}건) <button class="btn o" style="height:26px;margin-left:auto;font-size:12px" id="toTL2">전체 타임라인에서 보기</button></h4>
+    <div class="legend">${kinds.map(k=>`<span><i style="background:${kc(k)}"></i>${k} ${c.ev.filter(e=>e[2]===k).length}</span>`).join('')}</div></div>
+    <div class="vtl">${c.ev.map(e=>`<div class="ev" style="--kc:${kc(e[2])}"><span class="w">${when(e)}</span><span class="kind">${esc(e[2])}</span><a class="srch" href="${evSearch(c,e)}" target="_blank" rel="noopener" title="관련 기사 검색">기사 검색 ↗</a><p>${personize(e[3],c)}</p></div>`).join('')}</div>
+    ${FTMAP[c.id]?'<div class="note">밑줄 친 인물명을 누르면 대기업 가계도의 해당 인물로 이동합니다.</div>':''}`;
+  document.getElementById('toTL2').onclick=()=>{ TL.focus(c.idx); nav('#/tl'); };
+}
+function paneLk(c,pw){
+  const mine=linksOf(c.id);
+  pw.innerHTML=`<div class="two"><div class="box"><h4>외부 소스 (${c.links.length})</h4>${c.links.map(l=>`<a class="lk" href="${esc(l[1])}" target="_blank" rel="noopener">${favi(l[1])}<div><div class="ttl">${esc(l[0])}</div><div class="u">${esc(l[1])}</div></div><span class="ex">↗</span></a>`).join('')}
+     <div class="note">위키·뉴스 링크는 검색 결과 페이지로 연결됩니다. 기업 공시는 <a href="https://dart.fss.or.kr" target="_blank" rel="noopener">DART 전자공시</a>에서 확인할 수 있습니다.</div></div>
+   <div class="box"><h4>내가 조사한 링크 (${mine.length})</h4>
+     ${storeOK?'':'<div class="warn">이 환경에서는 브라우저 저장소를 쓸 수 없어 새로고침하면 사라집니다. "JSON 내보내기"로 백업하세요.</div>'}
+     <div class="form" id="lf"><input id="lt" placeholder="제목 (예: 2026 항소심 기사)"><input id="lu" placeholder="URL (https://...)"><textarea id="lm" placeholder="메모 (선택) — 핵심 내용, 확인할 점 등"></textarea>
+       <div class="act"><button class="btn" id="la">링크 추가</button><span class="note">이 브라우저에 저장됩니다 · 다른 PC로 옮기려면 내보내기/가져오기</span></div></div>
+     <div style="margin-top:12px" id="ml">${mine.length?mine.map((l,i)=>`<div class="lk">${favi(l.u)}<div style="min-width:0"><a class="ttl" href="${esc(l.u)}" target="_blank" rel="noopener">${esc(l.t)}</a><div class="u">${esc(l.u)}${l.d?' · '+esc(l.d):''}</div>${l.m?`<div class="m">${esc(l.m)}</div>`:''}</div><button class="del" data-i="${i}">삭제</button></div>`).join(''):'<div class="note">아직 추가한 링크가 없습니다.</div>'}</div>
+     <div class="act" style="display:flex;gap:8px;margin-top:10px"><button class="btn o" id="lx">JSON 내보내기</button><button class="btn o" id="lc">JSON 복사</button><button class="btn o" id="li">JSON 가져오기</button><button class="btn o" id="lall">전체 기업 링크 모아보기</button></div></div></div>`;
+  document.getElementById('lall').onclick=()=>nav('#/links');
+  document.getElementById('la').onclick=()=>{ const u=normUrl(document.getElementById('lu').value); if(!u){ toast('올바른 URL을 입력하세요'); return; } const t=document.getElementById('lt').value.trim()||host(u)||u; addLink(c.id,t,u,document.getElementById('lm').value.trim()); toast('링크를 추가했습니다'); openCompany(c.id,'lk'); };
+  document.getElementById('lu').onkeydown=e=>{ if(e.key==='Enter') document.getElementById('la').click(); };
+  pw.querySelectorAll('.del').forEach(b=>b.onclick=()=>{ if(!confirmDel()) return; delLink(c.id,+b.dataset.i); openCompany(c.id,'lk'); });
+  document.getElementById('lx').onclick=exportLinks; document.getElementById('lc').onclick=copyLinks;
+  document.getElementById('li').onclick=()=>document.getElementById('impFile').click();
+}
+let delArm=0; function confirmDel(){ const t=Date.now(); if(t-delArm<2500){ delArm=0; return true; } delArm=t; toast('한 번 더 누르면 삭제됩니다'); return false; }
+
+// ================== 차트 (SVG) ==================
+const PAL=['#16325c','#e08a00','#2f9a5c','#c8102e','#7c3aed','#0891b2','#be185d','#65a30d'];
+const PALD=['#6ea8ff','#f0a83a','#4cc485','#ff5a6e','#a78bfa','#22b8d8','#f06aa8','#9ad14b'];
+const pal = i => (root.classList.contains('dark')?PALD:PAL)[i%PAL.length];
+const fmt = v => (Math.round(v*100)/100).toLocaleString('ko-KR');
+function chartHTML(ch,c){
+  let body='';
+  if(ch.t==='bar') body=barSVG(ch);
+  else if(ch.t==='compare') body=cmpSVG(ch);
+  else if(ch.t==='pie') body=pieSVG(ch);
+  else if(ch.t==='steps') body=`<div class="steps">${ch.data.map((s,i)=>`${i?'<span class="ar">→</span>':''}<div class="st"><small>STEP ${i+1}</small>${esc(s)}</div>`).join('')}</div>`;
+  else if(ch.t==='gantt') body=ganttSVG(ch);
+  return `<div class="chart" data-ch="1"><h5>${esc(ch.title)}</h5>${body}${ch.note?`<div class="cn">※ ${esc(ch.note)}</div>`:''}</div>`;
+}
+function barSVG(ch){
+  const n=ch.data.length, LW=190, W=560, RH=34, H=n*RH+8, max=ch.max||Math.max(...ch.data.map(d=>d[1]))*1.18||1;
+  let s=`<svg viewBox="0 0 ${W} ${H}">`;
+  ch.data.forEach((d,i)=>{ const y=i*RH+4, w=Math.max(d[1]>0?2:0,(W-LW-70)*d[1]/max);
+    s+=`<text x="${LW-10}" y="${y+RH/2+1}" font-size="13" text-anchor="end" dominant-baseline="middle" fill="var(--ink)">${esc(d[0])}</text>
+    <rect x="${LW}" y="${y+6}" width="${W-LW-70}" height="${RH-14}" rx="4" fill="var(--soft)"/>
+    <rect x="${LW}" y="${y+6}" width="${w}" height="${RH-14}" rx="4" fill="${pal(i)}"/>
+    <text x="${LW+w+6}" y="${y+RH/2+1}" font-size="13" font-weight="700" dominant-baseline="middle" fill="var(--ink)">${fmt(d[1])}${esc(ch.unit||'')}</text>`; });
+  return s+'</svg>';
+}
+function cmpSVG(ch){
+  const n=ch.data.length, LW=170, W=560, GH=58, H=n*GH+6, max=ch.max||Math.max(...ch.data.flatMap(d=>[d[1],d[2]]))*1.18||1;
+  let s=`<div class="legend">${ch.s.map((x,i)=>`<span><i style="background:${i?'var(--s2)':'var(--s1)'}"></i>${esc(x)}</span>`).join('')}</div><svg viewBox="0 0 ${W} ${H}">`;
+  ch.data.forEach((d,i)=>{ const y=i*GH+4;
+    s+=`<text x="${LW-10}" y="${y+GH/2-2}" font-size="13" text-anchor="end" dominant-baseline="middle" fill="var(--ink)">${esc(d[0])}</text>`;
+    [d[1],d[2]].forEach((v,k)=>{ const w=Math.max(v>0?2:0,(W-LW-80)*v/max), yy=y+4+k*24;
+      s+=`<rect x="${LW}" y="${yy}" width="${w}" height="18" rx="3" fill="${k?'var(--s2)':'var(--s1)'}"/><text x="${LW+w+6}" y="${yy+10}" font-size="12.5" font-weight="700" dominant-baseline="middle" fill="var(--ink)">${fmt(v)}${esc(ch.unit||'')}</text>`; }); });
+  return s+'</svg>';
+}
+function pieSVG(ch){
+  const sum=ch.data.reduce((a,d)=>a+d[1],0), total=ch.total||sum, rest=Math.max(0,total-sum);
+  const segs=ch.data.map((d,i)=>[d[0],d[1],pal(i)]); if(rest>0.0001) segs.push([ch.rest||'기타',rest,'var(--line2)']);
+  const R=80, r=48, cx=100, cy=100; let a0=-Math.PI/2, s=`<svg viewBox="0 0 560 210"><g>`;
+  segs.forEach(g=>{ const a1=a0+2*Math.PI*g[1]/total; const big=(a1-a0)>Math.PI?1:0;
+    if(g[1]/total>0.9999){ s+=`<circle cx="${cx}" cy="${cy}" r="${(R+r)/2}" fill="none" stroke="${g[2]}" stroke-width="${R-r}"/>`; }
+    else { const p=(a,rad)=>[cx+rad*Math.cos(a),cy+rad*Math.sin(a)]; const [x0,y0]=p(a0,R),[x1,y1]=p(a1,R),[x2,y2]=p(a1,r),[x3,y3]=p(a0,r);
+      s+=`<path d="M${x0},${y0}A${R},${R} 0 ${big} 1 ${x1},${y1}L${x2},${y2}A${r},${r} 0 ${big} 0 ${x3},${y3}Z" fill="${g[2]}" stroke="var(--panel)" stroke-width="1.5"><title>${esc(g[0])} ${fmt(g[1])}${esc(ch.unit)}</title></path>`; }
+    a0=a1; });
+  s+=`</g><text x="${cx}" y="${cy-4}" text-anchor="middle" font-size="18" font-weight="800" fill="var(--ink)">${fmt(total)}${esc(ch.unit||'')}</text><text x="${cx}" y="${cy+15}" text-anchor="middle" font-size="11" fill="var(--ink3)">합계</text>`;
+  segs.forEach((g,i)=>{ const y=22+i*(segs.length>6?24:28); s+=`<rect x="228" y="${y-9}" width="12" height="12" rx="3" fill="${g[2]}"/><text x="248" y="${y+1}" font-size="13" dominant-baseline="middle" fill="var(--ink)">${esc(g[0])}</text><text x="550" y="${y+1}" font-size="13" font-weight="700" text-anchor="end" dominant-baseline="middle" fill="var(--ink)">${fmt(g[1])}${esc(ch.unit||'')} <tspan fill="var(--ink3)" font-weight="500">(${fmt(g[1]/total*100)}%)</tspan></text>`; });
+  return s+'</svg>';
+}
+function ganttSVG(ch){
+  const y0=Math.min(...ch.data.map(d=>d[1])), y1=Math.max(...ch.data.map(d=>d[2])), LW=120, W=560, RH=32, H=ch.data.length*RH+30, X=y=>LW+(y-y0)/Math.max(1,y1-y0)*(W-LW-20);
+  let s=`<svg viewBox="0 0 ${W} ${H}">`; const step=(y1-y0)>40?10:(y1-y0)>12?5:1;
+  for(let y=Math.ceil(y0/step)*step;y<=y1;y+=step) s+=`<line x1="${X(y)}" x2="${X(y)}" y1="0" y2="${H-24}" stroke="var(--grid)"/><text x="${X(y)}" y="${H-8}" font-size="11" text-anchor="middle" fill="var(--ink3)">${y}</text>`;
+  ch.data.forEach((d,i)=>{ const y=i*RH+4; s+=`<text x="${LW-10}" y="${y+RH/2-2}" font-size="13" text-anchor="end" dominant-baseline="middle" fill="var(--ink)">${esc(d[0])}</text><rect x="${X(d[1])}" y="${y+4}" width="${Math.max(4,X(d[2])-X(d[1]))}" height="${RH-14}" rx="4" fill="${pal(i)}"><title>${d[1]}–${d[2]}</title></rect><text x="${X(d[1])+6}" y="${y+RH/2-2}" font-size="11" fill="#fff" dominant-baseline="middle" font-weight="700">${d[1]}–${d[2]}</text>`; });
+  return s+'</svg>';
+}
+function rerenderCharts(){ if(S.view==='c') openCompany(S.c,S.tab); }
+
+// ================== 내 조사 링크 페이지 ==================
+function renderMyLinks(){
+  S.view='links'; markNav(); setHash('#/links');
+  const L=loadLinks(); const ids=Object.keys(L).filter(id=>L[id].length);
+  view.innerHTML=`<div class="home"><div class="hrow"><button class="tlbtn o" onclick="history.length>1?history.back():nav('#/')">← 뒤로</button><h1>내 조사 링크 (전체 기업)</h1><button class="tlbtn o" id="bx">JSON 내보내기</button><button class="tlbtn o" id="bc">JSON 복사</button><button class="tlbtn o" id="bi">JSON 가져오기</button></div>
+   <div class="lead">기업별로 직접 조사한 기사·공시·보고서 링크를 모아봅니다. 링크는 이 브라우저에 저장되며, 다른 PC나 동료와 공유하려면 JSON 파일로 내보낸 뒤 가져오기 하세요.</div>
+   ${storeOK?'':'<div class="warn">이 환경에서는 브라우저 저장소를 쓸 수 없어 새로고침하면 사라집니다. JSON 내보내기로 백업하세요.</div>'}
+   <div class="box" style="max-width:1100px"><h4>빠른 추가</h4><div class="form"><select id="qc">${['KR','GL'].map(k=>`<optgroup label="${GRP[k]}">${D.filter(x=>grpOf(x)===k).map(x=>`<option value="${x.id}">${x.no}. ${esc(x.n)}</option>`).join('')}</optgroup>`).join('')}<option value="_common">공통 / 제도·법령 자료</option></select><input id="qu" placeholder="URL (https://...)"><input id="qt" placeholder="제목" style="grid-column:1/-1"><textarea id="qm" placeholder="메모 (선택)"></textarea><div class="act"><button class="btn" id="qa">추가</button></div></div></div>
+   <div style="max-width:1100px">${ids.length?ids.map(id=>{ const c=byId[id]; return `<div class="box"><h4>${c?ciRow(c,'sm')+' '+esc(c.n):'공통 / 제도·법령 자료'} <span class="note" style="font-weight:500">${L[id].length}건</span>${c?`<button class="btn o" style="height:26px;margin-left:auto;font-size:12px" data-go="${id}">사례 보기</button>`:''}</h4>${L[id].map((l,i)=>`<div class="lk">${favi(l.u)}<div style="min-width:0"><a class="ttl" href="${esc(l.u)}" target="_blank" rel="noopener">${esc(l.t)}</a><div class="u">${esc(l.u)}${l.d?' · '+esc(l.d):''}</div>${l.m?`<div class="m">${esc(l.m)}</div>`:''}</div><button class="del" data-id="${id}" data-i="${i}">삭제</button></div>`).join('')}</div>`; }).join(''):'<div class="empty">아직 추가한 링크가 없습니다. 위 "빠른 추가" 또는 각 기업 상세의 "링크" 탭에서 추가하세요.</div>'}</div></div>`;
+  document.getElementById('bx').onclick=exportLinks; document.getElementById('bc').onclick=copyLinks;
+  document.getElementById('bi').onclick=()=>document.getElementById('impFile').click();
+  document.getElementById('qa').onclick=()=>{ const u=normUrl(document.getElementById('qu').value); if(!u){ toast('올바른 URL을 입력하세요'); return; } addLink(document.getElementById('qc').value,document.getElementById('qt').value.trim()||host(u)||u,u,document.getElementById('qm').value.trim()); toast('추가했습니다'); renderMyLinks(); };
+  view.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>nav(`#/c/${b.dataset.go}/lk`));
+  view.querySelectorAll('.del').forEach(b=>b.onclick=()=>{ if(!confirmDel()) return; delLink(b.dataset.id,+b.dataset.i); renderMyLinks(); });
+}
+
+// ================== 검색 ==================
+const qEl=document.getElementById('q'), rEl=document.getElementById('results'); let rSel=-1, rItems=[];
+function hlTxt(t,q){ const i=t.toLowerCase().indexOf(q.toLowerCase()); if(i<0) return esc(t.slice(0,90)); const a=Math.max(0,i-30); return (a?'…':'')+esc(t.slice(a,i))+'<em>'+esc(t.slice(i,i+q.length))+'</em>'+esc(t.slice(i+q.length,i+q.length+60))+'…'; }
+function search(q){
+  q=q.trim(); if(!q){ rEl.classList.remove('on'); return; } const lq=q.toLowerCase(); const out=[];
+  D.forEach(c=>{
+    const nm=(c.n+' '+c.ci.map(x=>x[0]).join(' ')).toLowerCase().includes(lq);
+    if(nm) out.push({c,tab:'ov',sub:esc(c.hl),s:3});
+    const e=c.ev.find(e=>e[3].toLowerCase().includes(lq)||e[2]===q); if(e) out.push({c,tab:'ev',sub:`<b>${when(e)} ${esc(e[2])}</b> · `+hlTxt(e[3],q),s:2});
+    const txt=[c.hl,c.pre,c.suc,...c.sum,...c.bo.map(b=>b[0]+' '+b[1]),c.imp,...c.types].find(t=>t.toLowerCase().includes(lq));
+    if(!nm&&!e&&txt) out.push({c,tab:'ov',sub:hlTxt(txt,q),s:1});
+  });
+  out.sort((a,b)=>b.s-a.s); rItems=out.slice(0,30); rSel=-1;
+  rEl.innerHTML=`<div class="hd">"${esc(q)}" 검색 결과 ${out.length}건</div>`+(rItems.map((r,i)=>`<div class="res" data-i="${i}">${ciImg(r.c.ci[0][0],r.c.ci[0][1],r.c.ci[0][2])}<div style="min-width:0"><div class="nm">${esc(r.c.n)}</div><div class="sub">${r.sub}</div></div><span class="fam">${r.tab==='ev'?'이벤트':CATS[r.c.cat]}</span></div>`).join('')||'<div class="empty">결과 없음</div>');
+  rEl.classList.add('on');
+  rEl.querySelectorAll('.res').forEach(el=>el.onmousedown=e=>{ e.preventDefault(); go(+el.dataset.i); });
+}
+function go(i){ const r=rItems[i]; if(!r) return; rEl.classList.remove('on'); qEl.blur(); nav(`#/c/${r.c.id}/${r.tab}`); }
+qEl.oninput=()=>search(qEl.value);
+qEl.onfocus=()=>{ if(qEl.value.trim()) search(qEl.value); };
+qEl.onblur=()=>setTimeout(()=>rEl.classList.remove('on'),150);
+qEl.onkeydown=e=>{ const els=rEl.querySelectorAll('.res'); if(e.key==='ArrowDown'){ rSel=Math.min(els.length-1,rSel+1); } else if(e.key==='ArrowUp'){ rSel=Math.max(0,rSel-1); } else if(e.key==='Enter'){ go(rSel<0?0:rSel); return; } else if(e.key==='Escape'){ rEl.classList.remove('on'); return; } else return; e.preventDefault(); els.forEach((x,i)=>x.classList.toggle('sel',i===rSel)); if(els[rSel]) els[rSel].scrollIntoView({block:'nearest'}); };
+
+// ================== 연도별 지배구조 타임라인 ==================
+const TL=(()=>{
+  const T={reg:'ALL',cat:'ALL',conf:false,kinds:new Set(Object.keys(KIND)),y0:1940,y1:NOW,ppy:14,cur:NOW,sort:'no',focus:null,pick:null};
+  const $=id=>document.getElementById('tl_'+id);
+  const tip=document.getElementById('tltip');
+  const showTip=(h,e)=>{ tip.innerHTML=h; tip.style.display='block'; mv(e); };
+  function mv(e){ let x=e.clientX+14,y=e.clientY+14; const r=tip.getBoundingClientRect(); if(x+r.width>innerWidth-8) x=e.clientX-r.width-14; if(y+r.height>innerHeight-8) y=e.clientY-r.height-14; tip.style.left=x+'px'; tip.style.top=y+'px'; }
+  const hideTip=()=>tip.style.display='none';
+  const vis=()=>D.filter(c=>(T.reg==='ALL'||grpOf(c)===T.reg)&&(!T.conf||isConflict(c)));
+  const evOk=e=>T.kinds.has(e[2])||(!KIND[e[2]]&&T.kinds.has('기타'));
+  const xy=e=>e[0]+((e[1]||7)-1)/12;
+  const STATEK=['경영승계','상속','증여','분할','합병','지주전환','계열분리','매각','지분변동'];
+  function ordered(list){ if(T.sort==='recent') return list.slice().sort((a,b)=>(b.ev.length?b.ev[b.ev.length-1][0]:0)-(a.ev.length?a.ev[a.ev.length-1][0]:0)); if(T.sort==='first') return list.slice().sort((a,b)=>(a.ev[0]?a.ev[0][0]:9999)-(b.ev[0]?b.ev[0][0]:9999)); return list; }
+  function draw(){
+    if(!$('sc')) return;
+    $('curv').textContent=T.cur+'년'; $('cur').value=T.cur;
+    const list=vis(); const LW=230, ppy=T.ppy, W=(T.y1-T.y0+1)*ppy+40, X=y=>20+(y-T.y0)*ppy;
+    const step=ppy>=16?5:10, RH=30, GH=26;
+    const groups=T.sort==='no'?['KR','GL'].map(k=>[k,list.filter(c=>grpOf(c)===k)]).filter(g=>g[1].length):[['ALL',ordered(list)]];
+    let H=0; groups.forEach(g=>H+=(T.sort==='no'?GH:0)+g[1].length*RH); H=Math.max(H,40);
+    let ax=`<svg width="${W}" height="34" id="tl_axsvg" style="display:block;cursor:crosshair">`;
+    for(let y=Math.ceil(T.y0/step)*step;y<=T.y1;y+=step) ax+=`<line x1="${X(y)}" x2="${X(y)}" y1="22" y2="34" stroke="var(--ink3)"/><text x="${X(y)}" y="17" font-size="11" text-anchor="middle" fill="var(--ink3)">${y}</text>`;
+    ax+=`<line x1="${X(T.cur+.5)}" x2="${X(T.cur+.5)}" y1="0" y2="34" stroke="var(--accent)" stroke-width="2"/></svg>`;
+    let labs='', bs=`<svg width="${W}" height="${H}" id="tl_bsvg" style="display:block">`, y=0;
+    for(let yy=Math.ceil(T.y0/step)*step;yy<=T.y1;yy+=step) bs+=`<line x1="${X(yy)}" x2="${X(yy)}" y1="0" y2="${H}" stroke="var(--grid)"/>`;
+    bs+=`<rect x="${X(T.cur)}" y="0" width="${ppy}" height="${H}" fill="var(--accent)" opacity=".08"/>`;
+    groups.forEach(([k,arr])=>{
+      if(T.sort==='no'){ labs+=`<div class="gh">${GRP[k]} · ${arr.length}</div>`; bs+=`<rect x="0" y="${y}" width="${W}" height="${GH}" fill="var(--soft)"/>`; y+=GH; }
+      arr.forEach((c,ri)=>{
+        const fo=T.focus===c.idx;
+        labs+=`<div class="r ${isConflict(c)?'cfr':''}" data-c="${c.idx}" style="${fo?'background:var(--soft);box-shadow:inset 3px 0 0 var(--accent)':''}"><span class="rg" style="background:${REG[c.r][1]}">${REG[c.r][0]}</span><span class="tci">${ciImg(c.ci[0][0],c.ci[0][1],c.ci[0][2])}</span><b title="${esc(c.n)}">${esc(c.n)}</b></div>`;
+        if(ri%2) bs+=`<rect x="0" y="${y}" width="${W}" height="${RH}" fill="var(--rowalt)"/>`;
+        if(fo) bs+=`<rect x="0" y="${y}" width="${W}" height="${RH}" fill="var(--accent)" opacity=".06"/>`;
+        const evs=c.ev.filter(evOk).filter(e=>e[0]>=T.y0&&e[0]<=T.y1);
+        if(c.ev.length){ const a=Math.max(T.y0,c.ev[0][0]); bs+=`<line x1="${X(a)}" x2="${X(T.y1)+ppy}" y1="${y+RH/2}" y2="${y+RH/2}" stroke="${c.color}" stroke-width="2" opacity=".22"/>`; }
+        evs.forEach(e=>{ const i=c.ev.indexOf(e); const cx=X(xy(e))+ppy/2, cy=y+RH/2, on=e[0]<=T.cur, s=ppy>=12?6:5;
+          bs+=`<path class="evm" data-c="${c.idx}" data-e="${i}" d="M${cx},${cy-s-1}L${cx+s},${cy}L${cx},${cy+s+1}L${cx-s},${cy}Z" fill="${kc(e[2])}" stroke="var(--panel)" stroke-width="1.2" opacity="${on?1:.35}" style="cursor:pointer"/>`; });
+        y+=RH; });
+    });
+    bs+=`<line x1="${X(T.cur+.5)}" x2="${X(T.cur+.5)}" y1="0" y2="${H}" stroke="var(--accent)" stroke-width="2" opacity=".85"/></svg>`;
+    const sc=$('sc'); const keep=[sc.scrollLeft,sc.scrollTop];
+    sc.innerHTML=list.length?`<div class="axis" style="width:${LW+W}px"><div class="lab ax" style="width:${LW}px">기업 (빨간 줄 = 갈등·분쟁)</div>${ax}</div><div class="body" style="width:${LW+W}px"><div class="lab" style="width:${LW}px">${labs}</div>${bs}</div>`:'<div class="empty">표시할 기업이 없습니다.</div>';
+    sc.scrollLeft=keep[0]; sc.scrollTop=keep[1];
+    if(!list.length){ $('side').innerHTML=''; return; }
+    const setYear=(e,el)=>{ const r=el.getBoundingClientRect(); T.cur=Math.max(T.y0,Math.min(NOW,Math.floor(T.y0+(e.clientX-r.left-20)/ppy))); T.pick=null; draw(); };
+    $('axsvg').onclick=e=>setYear(e,e.currentTarget);
+    $('bsvg').onclick=e=>{ if(e.target.closest('.evm')) return; setYear(e,e.currentTarget); };
+    sc.querySelectorAll('.lab .r').forEach(el=>{ const c=D[+el.dataset.c]; el.onclick=()=>nav('#/c/'+c.id+'/ev'); el.onmouseenter=ev=>showTip(`<b>${esc(c.n)}</b> — ${esc(c.hl)}\n${esc(c.pre)} → ${esc(c.suc)}\n이벤트 ${c.ev.length}건 · 클릭하면 상세`,ev); el.onmousemove=mv; el.onmouseleave=hideTip; });
+    sc.querySelectorAll('.evm').forEach(el=>{ const c=D[+el.dataset.c], e=c.ev[+el.dataset.e];
+      el.onmouseenter=ev=>showTip(`<b>${esc(c.n)}</b> · ${when(e)} · ${esc(e[2])}\n${esc(e[3])}`,ev); el.onmousemove=mv; el.onmouseleave=hideTip;
+      el.onclick=ev=>{ ev.stopPropagation(); T.cur=e[0]; T.pick=[c.idx,+el.dataset.e]; draw(); }; });
+    if(T.focus!=null){ const row=sc.querySelector(`.lab .r[data-c="${T.focus}"]`); if(row){ sc.scrollTop=Math.max(0,row.offsetTop-80); } const c=D[T.focus]; if(c&&c.ev.length) sc.scrollLeft=Math.max(0,X(Math.max(T.y0,c.ev[0][0]))-60); T.focus=null; }
+    side(list);
+  }
+  function side(list){
+    const yr=T.cur; let h=`<h2>${yr}년</h2><div class="tnote">표시 중인 ${list.length}개 기업 기준 · 유형 필터 적용</div>`;
+    if(T.pick){ const c=D[T.pick[0]], e=c.ev[T.pick[1]]; h+=`<div class="detail" style="margin-top:12px">${ciRow(c,'sm')}<h4>${esc(c.n)}</h4><span class="kind" style="--kc:${kc(e[2])}">${esc(e[2])}</span> <b>${when(e)}</b><p>${esc(e[3])}</p><button class="btn o" style="height:28px;font-size:12px" id="tl_open">사례 상세 보기 →</button></div>`; }
+    const inYear=[]; list.forEach(c=>c.ev.forEach((e,i)=>{ if(e[0]===yr&&evOk(e)) inYear.push([c,e,i]); }));
+    h+=`<h3>${yr}년 이벤트<span class="cnt">${inYear.length}건</span></h3>`;
+    h+=inYear.length?inYear.map(([c,e,i])=>`<div class="sev" style="--kc:${kc(e[2])}" data-c="${c.idx}" data-e="${i}"><span class="co">${esc(c.n)}</span><span class="d">${when(e)}</span> <span class="kind" style="--kc:${kc(e[2])};font-size:10px">${esc(e[2])}</span><br>${esc(e[3])}</div>`).join(''):'<div class="tnote">이 해에는 기록된 이벤트가 없습니다. ◀ ▶ 버튼으로 이벤트가 있는 해로 이동하세요.</div>';
+    const st=list.map(c=>{ const p=c.ev.filter(e=>e[0]<=yr&&STATEK.includes(e[2])); return [c,p[p.length-1]]; }).filter(x=>x[1]);
+    h+=`<h3>${yr}년 시점 지배구조 최신 상태<span class="cnt">${st.length}개사</span></h3><div class="tnote" style="margin-bottom:4px">각 기업의 기준연도 이전 마지막 지배구조 변동(승계·상속·분할·지분 등)</div>`;
+    h+=st.map(([c,e])=>`<div class="stt" data-cid="${c.id}"><span class="co">${esc(c.n)}</span><span><span class="d">${when(e)} · ${esc(e[2])}</span><br>${esc(e[3])}</span></div>`).join('')||'<div class="tnote">해당 시점 이전 기록 없음</div>';
+    $('side').innerHTML=h;
+    $('side').querySelectorAll('.sev').forEach(el=>el.onclick=()=>{ T.pick=[+el.dataset.c,+el.dataset.e]; draw(); });
+    $('side').querySelectorAll('.stt').forEach(el=>el.onclick=()=>nav('#/c/'+el.dataset.cid+'/ev'));
+    const o=$('open'); if(o) o.onclick=()=>nav('#/c/'+D[T.pick[0]].id+'/ev');
+  }
+  function yearsWithEv(){ const s=new Set(); vis().forEach(c=>c.ev.forEach(e=>{ if(evOk(e)) s.add(e[0]); })); return [...s].sort((a,b)=>a-b); }
+  function chips(){
+    const regs=[['ALL','전체'],['KR','국내'],['GL','해외']];
+    $('reg').innerHTML=regs.map(r=>`<button class="fchip ${T.reg===r[0]?'on':''}" data-r="${r[0]}">${r[1]}</button>`).join('')+`<button class="fchip cfchip ${T.conf?'on':''}" id="tl_conf">갈등·분쟁 사례만</button>`;
+    $('cat').innerHTML='';
+    const cnt={}; D.forEach(c=>c.ev.forEach(e=>cnt[e[2]]=(cnt[e[2]]||0)+1));
+    $('kinds').innerHTML=Object.keys(KIND).filter(k=>cnt[k]).map(k=>`<button class="kc ${T.kinds.has(k)?'':'off'}" data-kind="${k}"><i style="background:${kc(k)}"></i>${k} <span class="tnote">${cnt[k]}</span></button>`).join('')+`<button class="tb" id="tl_kall">전체</button><button class="tb" id="tl_kgov">지배구조 핵심만</button>`;
+    $('reg').querySelectorAll('[data-r]').forEach(b=>b.onclick=()=>{T.reg=b.dataset.r; chips(); draw();});
+    $('conf').onclick=()=>{T.conf=!T.conf; chips(); draw();};
+    $('kinds').querySelectorAll('[data-kind]').forEach(b=>b.onclick=()=>{ const k=b.dataset.kind; T.kinds.has(k)?T.kinds.delete(k):T.kinds.add(k); chips(); draw(); });
+    $('kall').onclick=()=>{ T.kinds=new Set(Object.keys(KIND)); chips(); draw(); };
+    $('kgov').onclick=()=>{ T.kinds=new Set(['경영승계','상속','증여','분할','합병','지주전환','계열분리','매각','지분변동']); chips(); draw(); };
+  }
+  function init(){
+    if(!T._fit){ T._fit=1; const w=($('sc')?$('sc').clientWidth:900)-230-50; T.ppy=Math.max(5,Math.min(30,Math.floor(w/(T.y1-T.y0+1)))); }
+    $('y0').value=T.y0; $('y1').value=T.y1; $('ppy').value=T.ppy; $('cur').min=1900; $('cur').max=NOW; $('cur').value=T.cur; $('sort').value=T.sort;
+    chips();
+    $('y0').onchange=()=>{ T.y0=Math.max(1850,Math.min(+$('y0').value,T.y1-10)); $('y0').value=T.y0; if(T.cur<T.y0) T.cur=T.y0; draw(); };
+    $('y1').onchange=()=>{ T.y1=Math.min(NOW,Math.max(+$('y1').value,T.y0+10)); $('y1').value=T.y1; draw(); };
+    $('ppy').oninput=()=>{ T.ppy=+$('ppy').value; draw(); };
+    $('cur').oninput=()=>{ T.cur=Math.max(T.y0,+$('cur').value); T.pick=null; draw(); };
+    $('sort').onchange=()=>{ T.sort=$('sort').value; draw(); };
+    $('prev').onclick=()=>{ const ys=yearsWithEv().filter(y=>y<T.cur&&y>=T.y0); if(ys.length){ T.cur=ys[ys.length-1]; T.pick=null; draw(); } };
+    $('next').onclick=()=>{ const ys=yearsWithEv().filter(y=>y>T.cur); if(ys.length){ T.cur=ys[0]; T.pick=null; draw(); } };
+    $('p2000').onclick=()=>{ T.y0=1995; $('y0').value=1995; T.ppy=22; $('ppy').value=22; draw(); };
+    $('pall').onclick=()=>{ T.y0=1850; $('y0').value=1850; T.ppy=6; $('ppy').value=6; draw(); };
+    draw(); }
+  return {init,draw,focus:i=>{ T.focus=i; const c=D[i]; if(c){ T.reg='ALL'; T.cat='ALL'; if(c.ev.length&&c.ev[0][0]<T.y0){ T.y0=Math.max(1850,Math.floor(c.ev[0][0]/10)*10); } } }};
+})();
+function renderTimeline(){
+  S.view='tl'; markNav(); setHash('#/tl');
+  view.innerHTML=`<div id="tlv"><div class="tlhead"><button class="tlbtn o" id="backH">← 기업 목록</button><h2>연도별 지배구조 이벤트 타임라인</h2><small>◆ 이벤트 클릭 → 우측 상세 · 축/빈 곳 클릭 → 기준연도 이동 · 기업명 클릭 → 사례 상세</small></div>
+   <div class="ctrl">
+    <div class="row"><span class="lbl">구분</span><span id="tl_reg" class="row"></span><span id="tl_cat"></span></div>
+    <div class="row"><span class="lbl">이벤트</span><span id="tl_kinds" class="row"></span></div>
+    <div class="row"><span class="lbl">보기</span>
+     <span class="tnote">정렬</span><select id="tl_sort"><option value="no">국내·해외 / 사례번호순</option><option value="recent">최근 이벤트순</option><option value="first">최초 이벤트순</option></select>
+     <span class="tnote" style="margin-left:10px">기간</span><input type="number" id="tl_y0"> ~ <input type="number" id="tl_y1"><button class="tb" id="tl_p2000">1995년 이후 확대</button><button class="tb" id="tl_pall">전체 기간</button>
+     <span class="tnote" style="margin-left:10px">배율</span><input type="range" id="tl_ppy" min="4" max="30" step="1" style="width:100px">
+     <span class="tnote" style="margin-left:10px">기준연도</span><button class="tb" id="tl_prev" title="이전 이벤트 연도">◀</button><input type="range" id="tl_cur" style="width:200px"><button class="tb" id="tl_next" title="다음 이벤트 연도">▶</button><span class="yr" id="tl_curv"></span>
+    </div></div>
+   <div class="tmain"><div class="sc" id="tl_sc"></div><aside class="side" id="tl_side"></aside></div></div>`;
+  document.getElementById('backH').onclick=()=>nav('#/');
+  TL.init();
+}
+route();
+
+</script>
+<script>(function(){var el=document.getElementById('siteNav'); if(el&&window.SITE) el.innerHTML=SITE.nav('succession'); else if(el) el.innerHTML='<span class="snav"><a href="index.html">홈</a><a href="familytree.html">대기업 가계도</a><a href="succession.html">기업 승계 사례</a></span>';})();</script>
+</body>
+</html>
