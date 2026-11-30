@@ -545,7 +545,7 @@ function setZoom(f,z,ev){ const sc=document.getElementById('sc'); if(!sc) return
   S.zoom=+z.toFixed(2); document.getElementById('zl').textContent=Math.round(S.zoom*100)+'%'; drawTree(f); sc.scrollLeft=cx*S.zoom-ax; sc.scrollTop=cy*S.zoom-ay; }
 // layout
 function computeLayout(f){
-  const z=S.zoom, W=52*z, CW=2*W-8*z, GW=150*z, GAP=18*z, RGAP=56*z, GH=128*z, TOP=(f.headers.length&&S.layout==='excel'?78:44)*z, LEFT=88*z;
+  const z=S.zoom*1.3, W=52*z, CW=2*W-8*z, GW=150*z, GAP=18*z, RGAP=56*z, GH=128*z, TOP=(f.headers.length&&S.layout==='excel'?78:44)*z, LEFT=88*z;
   const pos={}; let vis=[];
   if(S.layout==='excel'){
     const RH=GH+30*z, ms=f.gens.map((_,g)=>Math.max(0,...f.blood.filter(p=>p.g===g).map(p=>p.sb||0)));
